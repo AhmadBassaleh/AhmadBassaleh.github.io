@@ -280,3 +280,8 @@ footer.site-footer .divider { margin: 0 0.4rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Nine navigation links */
+@media(min-width:820px){
+  nav.site-nav {font-size:.765rem;column-gap:.62rem;justify-content:space-between}
+}
