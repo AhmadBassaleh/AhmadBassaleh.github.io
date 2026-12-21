@@ -3,95 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work Experience — Ahmad Bassaleh</title>
-<meta name="description" content="Ahmad Bassaleh — Ph.D. Student in Industrial, Systems, and Manufacturing Engineering, Wichita State University.">
+<title>Industry Experience — Ahmad Bassaleh</title>
+<meta name="description" content="Industry Experience — Ahmad Bassaleh · Wichita State University">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="header-inner">
-    <div class="site-title-row">
-      <p class="site-title"><a href="index.html">Ahmad Bassaleh</a></p>
-    </div>
-    <p class="site-subtitle">Ph.D. Student, Industrial, Systems, and Manufacturing Engineering &middot; Wichita State University</p>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="projects.html">VRP Solver</a>
-<a href="education.html">Education</a>
-<a href="work-experience.html" class="active">Work Experience</a>
-<a href="teaching.html">Teaching</a>
-<a href="publications.html">Publications</a>
-<a href="service-awards.html">Service & Awards</a>
-<a href="skills.html">Skills</a>
-<a href="certificates.html">Certificates</a>
-
-    </nav>
-  </div>
-  <svg class="route-line" viewBox="0 0 780 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true">
-  <line x1="0" y1="7" x2="780" y2="7" stroke="#3A4250" stroke-width="1"/>
-  <circle cx="20" cy="7" r="3.5" fill="#B8862B"/>
-  <circle cx="180" cy="7" r="3.5" fill="#2F6F64"/>
-  <circle cx="340" cy="7" r="3.5" fill="#B8862B"/>
-  <circle cx="500" cy="7" r="3.5" fill="#2F6F64"/>
-  <circle cx="660" cy="7" r="3.5" fill="#B8862B"/>
-  <circle cx="760" cy="7" r="3.5" fill="#2F6F64"/>
+<link rel="stylesheet" href="portfolio.css">
+<style>
+.industry article{padding-top:1.6rem;border-top:1px solid #c9c5b8}
+.industry article+article{margin-top:2.4rem}
+.industry header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.industry h2{font-size:1.65rem;line-height:1.2;margin:0 0 .25rem}
+.industry header p{margin:0}
+.industry .org{color:var(--teal);font-weight:600;font-size:1rem}
+.industry .where{font:400 .83rem/1.55 var(--font-mono);color:#515b60;margin-top:.38rem}
+.scene{width:25%;max-width:168px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .gold{stroke:var(--amber);stroke-width:3}
+.scene .dot{fill:var(--amber);stroke:var(--amber)}
+.industry dl{display:grid;grid-template-columns:1.05fr 1fr .93fr;background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;padding:1.15rem 0;margin:1.25rem 0}
+.industry dl div{display:flex;flex-direction:column-reverse;justify-content:end;padding:0 1rem}
+.industry dl div+div{border-left:1px solid var(--line)}
+.industry dd{margin:0;font:600 1.85rem/1.25 var(--font-display);color:var(--teal)}
+.industry dt{font-size:.83rem;line-height:1.4;margin-top:.25rem}
+.industry small{font:500 .78rem var(--font-mono)}
+.industry article>p{font-size:1rem;margin:0 0 .8rem}
+@media(max-width:690px){
+.industry{padding:1.65rem 1rem 3rem}
+.industry h1{font-size:clamp(1.65rem,7vw,2rem)}
+.industry h2{font-size:1.32rem}
+.industry .org{font-size:.9rem}
+.industry .where{font-size:.74rem}
+.scene{flex:none;width:22%}
+.industry dl{grid-template-columns:1fr;padding:.3rem .85rem}
+.industry dl div{flex-direction:row;justify-content:space-between;align-items:center;padding:.65rem 0;gap:10px}
+.industry dl div+div{border-left:none;border-top:1px solid var(--line)}
+.industry dt{margin:0}
+.industry dd{font-size:1.32rem;white-space:nowrap}
+.industry small{font-size:.68rem}
+}
+#itac dl div{justify-content:flex-end}
+#itac dl{grid-template-columns:.88fr 1fr 1.2fr}
+#itac details{margin:1rem 0 1.25rem;border-block:1px solid var(--line);padding:.7rem 0;font-size:.88rem}
+#itac summary{color:var(--teal);cursor:pointer;font-weight:600}
+.cat{margin-top:1rem;font-weight:600}
+.pair{display:grid;grid-template-columns:7.5rem 1fr 5.4rem;gap:.45rem;align-items:center;font-size:.8rem}
+.pair b{text-align:right;font-weight:500}
+.pair i{display:block;height:.5rem;background:var(--teal);border-radius:2px}
+.pair+.pair i{background:var(--amber)}
+#itac details p{margin:1rem 0 0;font-size:.8rem;color:#515b60}
+@media(max-width:690px){#itac dl div{justify-content:space-between}#itac dl{grid-template-columns:1fr}.pair{grid-template-columns:6.2rem 1fr 4.9rem;font-size:.75rem}}
+#itac .facilities{margin-top:-1.25rem;border-top:0}
+.facilities table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;margin-top:.8rem}
+.facilities th,.facilities td{padding:.47rem .25rem;text-align:right;border-bottom:1px solid var(--line)}
+.facilities th:first-child{text-align:left}
+.facilities tbody th{font-weight:500}
+.facilities thead{color:var(--teal)}
+@media(max-width:640px){
+.facilities thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.facilities table,.facilities tbody,.facilities tr,.facilities tbody th{display:block}
+.facilities tr{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.facilities tbody th{color:var(--teal);font-weight:600}
+.facilities td,.facilities tbody th{border:0;padding:.12rem}
+.facilities td{display:flex;justify-content:space-between}
+.facilities td:before{content:attr(data-key)}
+}
+#itac .credential{display:flex;align-items:center;gap:1rem;background:var(--paper-raised);border-left:3px solid var(--amber);margin:1.4rem 0 0;padding:1rem;font:600 1.06rem/1.45 var(--font-display);color:var(--teal)}
+#itac .credential svg{flex:none;color:#996c1c}
+#spirit .spirit-result{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;padding:.85rem 1rem;border:1px solid var(--line);background:var(--paper-raised);border-radius:6px;font-size:.96rem;line-height:1.45}
+#spirit strong{font:600 2rem var(--font-display);color:var(--teal);padding-right:1rem;border-right:1px solid var(--line)}
+</style></head><body class="p-work-experience"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><path d="M4 27 14 7h9l9 20H4L23 7" stroke="#91c7b8" stroke-width="2"/><circle cx="4" cy="27" r="3.6" fill="#efba55"/><circle cx="14" cy="7" r="3.6" fill="#efba55"/><circle cx="23" cy="7" r="3.6" fill="#efba55"/><circle cx="32" cy="27" r="3.6" fill="#efba55"/></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html">VRP Solver</a><a href="work-experience.html" aria-current="page">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content" class="industry">
+<h1 class="page-title">Industry Experience</h1>
+<article id="itac">
+<header>
+<div><h2>Energy Auditor</h2>
+<p class="org">U.S. Department of Energy · <a href="https://itac.university/">ITAC</a></p>
+<p class="where">Wichita State University · Wichita, KS<br>Aug 2024 – Present</p></div>
+<svg class="scene" aria-hidden="true" viewBox="0 0 172 94">
+<path d="M3 86h166M14 86V44l35-18v18l34-18v18l34-18v60M126 86V56h30v30M131 56l3-43h12l4 43M134 21h12M133 27h14M27 86V65h27v21M28 71h25m-25 6h25M67 86V65h36v21M74 65v21m9-21v21m10-21v21"/>
+<path class="gold" d="M24 53h16m14 0h16m14 0h16M135 67h13m-13 8h13"/>
+<path stroke-dasharray="3 5" d="M5 34 45 13h37L102 5h17"/><circle class="dot" cx="119" cy="5" r="3"/>
 </svg>
 </header>
-<main>
-
-<h1 class="page-title">Work Experience</h1>
-  
-<div class="entry">
-  <div class="entry-title">Instructor</div>
-  <span class="entry-meta">Wichita State University, Wichita, KS &middot; Aug 2024 &ndash; Present</span>
-  <ul>
-    <li>Instructor for undergraduate and graduate students in Operations Research II and Engineering Economy, teaching 100+ students per semester.</li>
-    <li>Earned consistently strong student evaluations (<a href="teaching.html#evaluations">4.39/5 across six sections</a>) and received the Graduate Teaching Assistant Award (2025) for instructional excellence.</li>
-  </ul>
-</div>
-
-<div class="entry">
-  <div class="entry-title">Teaching Assistant</div>
-  <span class="entry-meta">Wichita State University, Wichita, KS &middot; Aug 2024 &ndash; Present</span>
-  <ul>
-    <li>Teaching Assistant for Supply Chain Management (883) and Supply Chain Analytics (IME 783), supporting course instruction, student learning, and assessment activities.</li>
-  </ul>
-</div>
-  
-
-
-  
-<div class="entry">
-  <div class="entry-title">Energy Auditor, Department of Energy (ITAC)</div>
-  <span class="entry-meta">Wichita State University, Wichita, KS &middot; Aug 2024 &ndash; Present</span>
-  <ul>
-    <li>Led a multidisciplinary team of 8 in conducting energy and operational assessments at manufacturing facilities, developing 40+ recommendations that identified more than $350,000 in annual cost savings and 25,000 MMBtu in energy reductions. Assessed systems included compressed air, HVAC, industrial ovens, and boilers.</li>
-    <li>Developed a Python-based web scraping and outreach automation system that identified grant-qualified companies, generated personalized emails, and automated contact-form submissions, enabling outreach to 1,000+ businesses and helping secure 30+ clients.</li>
-  </ul>
-</div>
-
-
-
-<div class="entry">
-  <div class="entry-title">Operations Researcher, SystemOptima</div>
-  <span class="entry-meta">Istanbul, T&uuml;rkiye &middot; Sep 2022 &ndash; Jun 2024</span>
-  <ul>
-    <li>Developed mathematical models and metaheuristics for logistics optimization, achieving an average 5.13% cost reduction across operations serving 700+ customers and 5,500 orders.</li>
-    <li>Deployed decision-support tools managing a heterogeneous fleet of 700 trucks, improving large-scale routing and operational planning.</li>
-  </ul>
-</div>
-
-<div class="entry">
-  <div class="entry-title">Teaching Assistant</div>
-  <span class="entry-meta">Ozyegin University, Istanbul, T&uuml;rkiye &middot; Aug 2022 &ndash; Jun 2024</span>
-  <ul>
-    <li>Delivered recitation classes, prepared and graded homework and exams for Integer Programming, Operations Research II, and Probability and Statistics.</li>
-  </ul>
-</div>
-
+<dl>
+<div><dt>Assessments completed</dt><dd>8</dd></div>
+<div><dt>Potential annual savings</dt><dd>$803,582</dd></div>
+<div><dt>Estimated annual savings from implemented measures</dt><dd>$402,751</dd></div>
+</dl>
+<p>I led a multidisciplinary team of eight in industrial energy assessments. The eight assessments covered <b>1.67 million ft²</b> of manufacturing space in Kansas. Our team proposed <b>58 measures</b>, including recovering waste heat, repairing compressed air leaks and upgrading motors and lighting.</p>
+<details><summary>Annual savings by category</summary><div class="cat">Electricity consumption</div><div class="pair"><span>Recommended</span><div><i style="width:100.000%"></i></div><b>$423,632</b></div><div class="pair"><span>Implemented</span><div><i style="width:44.533%"></i></div><b>$188,657</b></div><div class="cat">Electricity demand</div><div class="pair"><span>Recommended</span><div><i style="width:50.775%"></i></div><b>$215,101</b></div><div class="pair"><span>Implemented</span><div><i style="width:37.909%"></i></div><b>$160,595</b></div><div class="cat">Natural gas</div><div class="pair"><span>Recommended</span><div><i style="width:17.103%"></i></div><b>$72,454</b></div><div class="pair"><span>Implemented</span><div><i style="width:5.438%"></i></div><b>$23,035</b></div><div class="cat">Productivity</div><div class="pair"><span>Recommended</span><div><i style="width:10.948%"></i></div><b>$46,378</b></div><div class="pair"><span>Implemented</span><div><i style="width:7.191%"></i></div><b>$30,464</b></div><div class="cat">Waste reduction</div><div class="pair"><span>Recommended</span><div><i style="width:10.862%"></i></div><b>$46,017</b></div><div class="pair"><span>Implemented</span><div><i style="width:0.000%"></i></div><b>Unreported</b></div><p>Estimated annual energy savings total <b>116,510 MMBtu</b> for recommended measures and <b>50,979 MMBtu</b> for implemented measures. Both figures include electricity measured at the source.</p><p>ITAC estimates as of December 21, 2026. Recommendations cover eight assessments. Implementation reports cover six.</p></details>
+<details class="facilities"><summary>Assessments by industry</summary>
+<table aria-label="Annual savings estimates by manufacturing assessment">
+<thead><tr><th>Manufacturing sector</th><th>Measures</th><th>Potential</th><th>Implemented</th></tr></thead><tbody><tr><th scope="row">Aircraft parts finishing</th><td data-key="Measures">7</td><td data-key="Potential">$148,439</td><td data-key="Implemented">—</td></tr>
+<tr><th scope="row">Industrial burners</th><td data-key="Measures">4</td><td data-key="Potential">$50,340</td><td data-key="Implemented">—</td></tr>
+<tr><th scope="row">Aircraft parts machining</th><td data-key="Measures">9</td><td data-key="Potential">$60,687</td><td data-key="Implemented">$29,944</td></tr>
+<tr><th scope="row">RV climate control</th><td data-key="Measures">8</td><td data-key="Potential">$64,431</td><td data-key="Implemented">$28,794</td></tr>
+<tr><th scope="row">Propane cylinders</th><td data-key="Measures">10</td><td data-key="Potential">$150,163</td><td data-key="Implemented">$137,099</td></tr>
+<tr><th scope="row">Iron castings</th><td data-key="Measures">6</td><td data-key="Potential">$17,830</td><td data-key="Implemented">$13,351</td></tr>
+<tr><th scope="row">Titanium aerospace components</th><td data-key="Measures">7</td><td data-key="Potential">$63,420</td><td data-key="Implemented">—</td></tr>
+<tr><th scope="row">Fabricated metal products</th><td data-key="Measures">7</td><td data-key="Potential">$248,272</td><td data-key="Implemented">$193,563</td></tr>
+</tbody></table>
+<p>Amounts are estimated annual savings. ITAC lists six implementation reports. Five assessments show dollar amounts for implemented measures. A dash indicates no amount was listed.</p>
+<p>The recommended measures had a combined estimated cost of <b>$3,556,630</b>. For the five assessments with implementation figures, the estimated cost was <b>$968,435</b>. Dividing this by $402,751 in estimated annual savings gives a simple payback of <b>2.4 years</b>.</p></details>
+<p>I built a Python tool that scraped websites to identify grant-eligible businesses, personalized outreach emails and automated contact form submissions. It helped the team reach <b>1,000+ businesses</b> and secure <b>30+ clients</b>.</p>
+<div class="proof"><a class="photo" href="itac-certificate.webp" target="_blank" rel="noopener" aria-label="Open ITAC Certificate of Achievement for Ahmad Bassaleh in a new tab"><img src="itac-certificate.webp" alt="ITAC Certificate of Achievement for Ahmad Bassaleh"></a>
+<div><a class="name" href="itac-certificate.webp" target="_blank" rel="noopener">U.S. Department of Energy ITAC Energy Assessment &amp; Industrial Efficiency Certification</a>
+<div class="issued">Oklahoma State University · November 2025</div><div class="view"><a href="itac-certificate.webp" target="_blank" rel="noopener">View certificate ↗</a></div></div></div>
+</article>
+<article id="spirit">
+<header>
+<div><h2>Smart Manufacturing Project</h2>
+<p class="org">Spirit AeroSystems</p>
+<p class="where">Wichita, KS<br>Aug 2025 – Dec 2025</p></div>
+<svg class="scene" aria-hidden="true" viewBox="0 0 172 94">
+<path d="M3 86h166M11 86V10h90v76M11 72h90M20 63V20h57v43ZM39 20v12h19V20M44 32v7h9v-7M48 39v6M26 63V52h45v11M85 21h8v12h-8zM107 23h57v40h-57zM107 55h57M131 63v9h-9 27-9v-9"/>
+<path class="gold" d="M115 43h8l5-11 7 17 6-12 5 6h10M86 42h6m-6 6h6M39 52v-5h19v5"/>
+<path stroke-dasharray="3 5" d="M90 9V4h45v12"/><circle class="dot" cx="135" cy="16" r="3"/>
+</svg>
+</header>
+<p class="spirit-result"><strong>10%</strong> reduction in machine setup and response time</p>
+<p>I integrated a Haas TM-1 CNC mill with Ignition SCADA to monitor machine performance in real time. I led a team of five that built dashboards to show where the machine was losing productive time and help operators respond to disruptions.</p>
+<p>We tracked overall equipment effectiveness (OEE), assessed process capability (Cp and Cpk), and used Pareto charts, the 5 Whys and fishbone diagrams to investigate the causes of performance losses.</p>
+<div class="proof"><a class="photo" href="lean-knowledge.png" target="_blank" rel="noopener" aria-label="Open Ahmad Bassaleh’s Lean Knowledge Certificate in a new tab"><img src="lean-knowledge.png" alt="Lean Knowledge Certificate for Ahmad Bassaleh"></a>
+<div><a class="name" href="lean-knowledge.png" target="_blank" rel="noopener">Lean Knowledge Certificate</a>
+<div class="issued">AME · Shingo Institute · SME<br>Nov 21, 2025 – Nov 20, 2028</div>
+<div class="view"><a href="lean-knowledge.png" target="_blank" rel="noopener">View certificate ↗</a></div></div></div>
+</article>
+<article id="systemoptima">
+<header>
+<div><h2>Operations Researcher</h2>
+<p class="org">SystemOptima</p>
+<p class="where">Istanbul, Türkiye<br>Sep 2022 – Jun 2024</p></div>
+<svg class="scene" aria-hidden="true" viewBox="0 0 172 94">
+<path d="M3 86h166M14 69V33h94v36H61m-38 0h-9M115 69V44h21l14 17v8h-6m-16 0h-13M122 50h11l8 11h-19zM64 75h61m22 0h9v-6h-6M23 40h76v22H23z"/>
+<circle cx="34" cy="77" r="9"/><circle cx="53" cy="77" r="9"/><circle cx="136" cy="77" r="9"/>
+<path class="gold" d="M29 51h48m-6-6 7 6-7 6"/>
+<path stroke-dasharray="3 5" d="M17 21h39Q65 21 65 13T75 5h44Q129 5 129 15t10 10h16"/>
+<g class="dot"><circle cx="17" cy="21" r="3"/><circle cx="155" cy="25" r="3"/><circle cx="34" cy="77" r="2"/><circle cx="53" cy="77" r="2"/><circle cx="136" cy="77" r="2"/></g>
+</svg>
+</header>
+<dl>
+<div><dt>Average cost reduction</dt><dd>5.13%</dd></div>
+<div><dt>Customers served</dt><dd>700+</dd></div>
+<div><dt>Orders</dt><dd>5,500</dd></div>
+</dl>
+<p>Developed mathematical models and metaheuristics to reduce logistics costs across distribution operations.</p>
+<p>Deployed decision-support tools that helped planners assign deliveries and build routes for a fleet of <b>700 trucks</b> of different types.</p>
+</article>
 </main>
 <footer class="site-footer">
   <div>Wichita, KS &middot; <a href="mailto:ahbassaleh@shockers.wichita.edu">ahbassaleh@shockers.wichita.edu</a></div>
@@ -100,6 +157,10 @@
     <a href="https://scholar.google.com/citations?user=FCv26XEAAAAJ&hl=en">Google Scholar</a><span class="divider">&middot;</span>
     <a href="https://orcid.org/0009-0000-7100-8614">ORCID</a>
   </div>
-</footer>
-</body>
-</html>
+</footer><script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script></body></html>
