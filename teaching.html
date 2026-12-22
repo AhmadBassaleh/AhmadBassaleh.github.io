@@ -65,6 +65,23 @@ tfoot th,tfoot td{font-weight:600;color:var(--teal);border-bottom:none}
 .honor{display:flex;align-items:center;gap:.9rem;margin:1.2rem 0;padding:1rem;background:var(--paper-raised);border-left:3px solid var(--amber);font:600 1.07rem/1.45 var(--font-display)}
 .honor svg{flex:none;color:#996c1c}
 .honor span{display:block;margin-top:.25rem;font:400 .8rem var(--font-mono);color:#515b60}
+/* Instructor table: keep the topic lists readable on narrow screens. */
+.course-table th,.course-table td{vertical-align:top}
+.course-table thead th:last-child,.course-table .course-topics{text-align:left;padding-left:1rem}
+.course-table .course-topics{width:49%;font-size:.87rem;line-height:1.55;color:#39494d}
+.course-table tbody th{width:29%}
+.course-table tbody th small{display:block;margin:0 0 .24rem}
+@media(max-width:650px){
+ .course-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .course-table tbody,.course-table tfoot{display:block}
+ .course-table tbody tr,.course-table tfoot tr{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+ .course-table tbody th,.course-table tbody .course-topics{grid-column:1/-1;width:auto}
+ .course-table tbody th,.course-table td,.course-table tfoot th{border:0;padding:0;text-align:left}
+ .course-table td[data-label]::before{content:attr(data-label);display:block;font:500 .72rem var(--font-mono);color:var(--teal);margin-bottom:.15rem}
+ .course-table tbody .course-topics{padding:0;margin-top:.3rem}
+ .course-table tfoot tr{border:0;grid-template-columns:1fr auto}
+ .course-table tfoot td:last-child{display:none}
+}
 </style><link rel="canonical" href="https://ahmadbassaleh.github.io/teaching.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmad Bassaleh">
@@ -77,13 +94,13 @@ tfoot th,tfoot td{font-weight:600;color:var(--teal);border-bottom:none}
 </head><body class="p-teaching"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html">VRP Solver</a><a href="work-experience.html">Industry</a><a href="teaching.html" aria-current="page">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content">
 <h1 class="page-title">Teaching Experience</h1>
 <h3>Instructor <span>· Wichita State University</span></h3>
-<table aria-label="Instructor experience at Wichita State University">
-<thead><tr><th>Course</th><th>Semesters</th><th>Students</th></tr></thead>
+<table class="course-table" aria-label="Instructor experience at Wichita State University">
+<thead><tr><th scope="col">Course</th><th scope="col">Semesters</th><th scope="col">Students</th><th scope="col">Topics Covered</th></tr></thead>
 <tbody>
-<tr><th scope="row"><small>IME 255</small> Engineering Economy</th><td>5</td><td>128</td></tr>
-<tr><th scope="row"><small>IME 650</small> Operations Research II</th><td>1</td><td>26</td></tr>
+<tr><th scope="row"><small>IME 255</small> Engineering Economy</th><td data-label="Semesters">5</td><td data-label="Students">128</td><td class="course-topics" data-label="Topics Covered">Time Value of Money, Interest Rates, Present/Future/Annual Worth Analysis, Rate of Return, Benefit–Cost Analysis, Depreciation, After-Tax Analysis, Inflation, Replacement Analysis, Breakeven Analysis</td></tr>
+<tr><th scope="row"><small>IME 650</small> Operations Research II</th><td data-label="Semesters">1</td><td data-label="Students">26</td><td class="course-topics" data-label="Topics Covered">Decision-Making Under Uncertainty, Utility Theory, Game Theory, Queueing Theory, Markov Chains, Robust Optimization, Chance-Constrained Programming, Two-Stage Stochastic Programming, Optimization Using Excel Solver</td></tr>
 </tbody>
-<tfoot><tr><th scope="row" colspan="2">Total student enrollments</th><td>154</td></tr></tfoot></table>
+<tfoot><tr><th scope="row" colspan="2">Total student enrollments</th><td>154</td><td></td></tr></tfoot></table>
 <div class="proof"><a class="photo" href="teaching-award.webp" target="_blank" rel="noopener" aria-label="Open 2025 Dwane and Velma Wallace Graduate Teaching Assistant Award plaque for Ahmad Bassaleh in a new tab"><img src="teaching-award.webp" alt="2025 Dwane and Velma Wallace Graduate Teaching Assistant Award plaque for Ahmad Bassaleh"></a>
 <div><a class="name" href="teaching-award.webp" target="_blank" rel="noopener">Graduate Teaching Assistant Award for Excellence in Teaching</a>
 <div class="issued">Wichita State University · 2025</div><div class="view"><a href="teaching-award.webp" target="_blank" rel="noopener">View award ↗</a><a href="https://www.wichita.edu/academics/engineering/about/wallace-awards-faculty.php">WSU award page</a></div></div></div>
