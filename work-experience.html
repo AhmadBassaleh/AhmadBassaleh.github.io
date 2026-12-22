@@ -27,6 +27,10 @@
 .industry dt{font-size:.83rem;line-height:1.4;margin-top:.25rem}
 .industry small{font:500 .78rem var(--font-mono)}
 .industry article>p{font-size:1rem;margin:0 0 .8rem}
+.industry .responsibilities{margin:1.1rem 0 1.25rem;padding-left:1.3rem;list-style-type:disc;font-size:1rem;line-height:1.65}
+.industry .responsibilities li{padding-left:.25rem;margin-bottom:.65rem}
+.industry .responsibilities li:last-child{margin-bottom:0}
+.industry .responsibilities li::marker{color:var(--teal)}
 @media(max-width:690px){
 .industry{padding:1.65rem 1rem 3rem}
 .industry h1{font-size:clamp(1.65rem,7vw,2rem)}
@@ -71,7 +75,7 @@
 #itac .credential svg{flex:none;color:#996c1c}
 #spirit .spirit-result{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;padding:.85rem 1rem;border:1px solid var(--line);background:var(--paper-raised);border-radius:6px;font-size:.96rem;line-height:1.45}
 #spirit strong{font:600 2rem var(--font-display);color:var(--teal);padding-right:1rem;border-right:1px solid var(--line)}
-</style></head><body class="p-work-experience"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><path d="M4 27 14 7h9l9 20H4L23 7" stroke="#91c7b8" stroke-width="2"/><circle cx="4" cy="27" r="3.6" fill="#efba55"/><circle cx="14" cy="7" r="3.6" fill="#efba55"/><circle cx="23" cy="7" r="3.6" fill="#efba55"/><circle cx="32" cy="27" r="3.6" fill="#efba55"/></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html">VRP Solver</a><a href="work-experience.html" aria-current="page">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content" class="industry">
+</style></head><body class="p-work-experience"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html">Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html">VRP Solver</a><a href="work-experience.html" aria-current="page">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content" class="industry">
 <h1 class="page-title">Industry Experience</h1>
 <article id="itac">
 <header>
@@ -89,7 +93,11 @@
 <div><dt>Potential annual savings</dt><dd>$803,582</dd></div>
 <div><dt>Estimated annual savings from implemented measures</dt><dd>$402,751</dd></div>
 </dl>
-<p>I led a multidisciplinary team of eight in industrial energy assessments. The eight assessments covered <b>1.67 million ft²</b> of manufacturing space in Kansas. Our team proposed <b>58 measures</b>, including recovering waste heat, repairing compressed air leaks and upgrading motors and lighting.</p>
+<ul class="responsibilities">
+<li>Led a multidisciplinary team of eight in conducting industrial energy assessments across <b>1.67 million ft²</b> of manufacturing space in Kansas.</li>
+<li>Developed <b>58 recommendations</b> covering waste heat recovery, compressed air systems, motors, lighting and other industrial efficiency measures.</li>
+<li>Developed a Python-based web scraping and outreach automation system to identify grant-eligible businesses, generate personalized emails and automate contact form submissions, helping the team reach <b>1,000+ businesses</b> and secure <b>30+ clients</b>.</li>
+</ul>
 <details><summary>Annual savings by category</summary><div class="cat">Electricity consumption</div><div class="pair"><span>Recommended</span><div><i style="width:100.000%"></i></div><b>$423,632</b></div><div class="pair"><span>Implemented</span><div><i style="width:44.533%"></i></div><b>$188,657</b></div><div class="cat">Electricity demand</div><div class="pair"><span>Recommended</span><div><i style="width:50.775%"></i></div><b>$215,101</b></div><div class="pair"><span>Implemented</span><div><i style="width:37.909%"></i></div><b>$160,595</b></div><div class="cat">Natural gas</div><div class="pair"><span>Recommended</span><div><i style="width:17.103%"></i></div><b>$72,454</b></div><div class="pair"><span>Implemented</span><div><i style="width:5.438%"></i></div><b>$23,035</b></div><div class="cat">Productivity</div><div class="pair"><span>Recommended</span><div><i style="width:10.948%"></i></div><b>$46,378</b></div><div class="pair"><span>Implemented</span><div><i style="width:7.191%"></i></div><b>$30,464</b></div><div class="cat">Waste reduction</div><div class="pair"><span>Recommended</span><div><i style="width:10.862%"></i></div><b>$46,017</b></div><div class="pair"><span>Implemented</span><div><i style="width:0.000%"></i></div><b>Unreported</b></div><p>Estimated annual energy savings total <b>116,510 MMBtu</b> for recommended measures and <b>50,979 MMBtu</b> for implemented measures. Both figures include electricity measured at the source.</p><p>ITAC estimates as of December 21, 2026. Recommendations cover eight assessments. Implementation reports cover six.</p></details>
 <details class="facilities"><summary>Assessments by industry</summary>
 <table aria-label="Annual savings estimates by manufacturing assessment">
@@ -104,7 +112,6 @@
 </tbody></table>
 <p>Amounts are estimated annual savings. ITAC lists six implementation reports. Five assessments show dollar amounts for implemented measures. A dash indicates no amount was listed.</p>
 <p>The recommended measures had a combined estimated cost of <b>$3,556,630</b>. For the five assessments with implementation figures, the estimated cost was <b>$968,435</b>. Dividing this by $402,751 in estimated annual savings gives a simple payback of <b>2.4 years</b>.</p></details>
-<p>I built a Python tool that scraped websites to identify grant-eligible businesses, personalized outreach emails and automated contact form submissions. It helped the team reach <b>1,000+ businesses</b> and secure <b>30+ clients</b>.</p>
 <div class="proof"><a class="photo" href="itac-certificate.webp" target="_blank" rel="noopener" aria-label="Open ITAC Certificate of Achievement for Ahmad Bassaleh in a new tab"><img src="itac-certificate.webp" alt="ITAC Certificate of Achievement for Ahmad Bassaleh"></a>
 <div><a class="name" href="itac-certificate.webp" target="_blank" rel="noopener">U.S. Department of Energy ITAC Energy Assessment &amp; Industrial Efficiency Certification</a>
 <div class="issued">Oklahoma State University · November 2025</div><div class="view"><a href="itac-certificate.webp" target="_blank" rel="noopener">View certificate ↗</a></div></div></div>
@@ -121,8 +128,10 @@
 </svg>
 </header>
 <p class="spirit-result"><strong>10%</strong> reduction in machine setup and response time</p>
-<p>I integrated a Haas TM-1 CNC mill with Ignition SCADA to monitor machine performance in real time. I led a team of five that built dashboards to show where the machine was losing productive time and help operators respond to disruptions.</p>
-<p>We tracked overall equipment effectiveness (OEE), assessed process capability (Cp and Cpk), and used Pareto charts, the 5 Whys and fishbone diagrams to investigate the causes of performance losses.</p>
+<ul class="responsibilities">
+<li>Integrated a Haas TM-1 CNC mill with Ignition SCADA to monitor machine performance in real time.</li>
+<li>Led a team of five to develop performance dashboards and apply Lean tools, including OEE, Cp/Cpk, Pareto analysis, 5 Whys and fishbone diagrams, to identify performance losses and support faster responses to disruptions.</li>
+</ul>
 <div class="proof"><a class="photo" href="lean-knowledge.png" target="_blank" rel="noopener" aria-label="Open Ahmad Bassaleh’s Lean Knowledge Certificate in a new tab"><img src="lean-knowledge.png" alt="Lean Knowledge Certificate for Ahmad Bassaleh"></a>
 <div><a class="name" href="lean-knowledge.png" target="_blank" rel="noopener">Lean Knowledge Certificate</a>
 <div class="issued">AME · Shingo Institute · SME<br>Nov 21, 2025 – Nov 20, 2028</div>
@@ -146,8 +155,10 @@
 <div><dt>Customers served</dt><dd>700+</dd></div>
 <div><dt>Orders</dt><dd>5,500</dd></div>
 </dl>
-<p>Developed mathematical models and metaheuristics to reduce logistics costs across distribution operations.</p>
-<p>Deployed decision-support tools that helped planners assign deliveries and build routes for a fleet of <b>700 trucks</b> of different types.</p>
+<ul class="responsibilities">
+<li>Developed mathematical models and implemented Simulated Annealing and Migrating Birds Optimization (MBO) algorithms to reduce logistics costs across distribution operations.</li>
+<li>Deployed decision-support tools for delivery assignment and route planning across a heterogeneous fleet of <b>700 trucks</b>.</li>
+</ul>
 </article>
 </main>
 <footer class="site-footer">
