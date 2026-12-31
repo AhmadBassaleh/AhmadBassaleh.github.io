@@ -7,7 +7,7 @@
 <meta name="description" content="Ahmad Bassaleh’s teaching at Wichita State University: Engineering Economy, Operations Research II, course evaluations, student testimonials and teaching recognition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
 <style>
 main {font-variant-numeric:tabular-nums}
@@ -24,14 +24,7 @@ th small{margin-right:.6rem}
 .ta h3{font-size:1.05rem}
 .ta p{margin:.25rem 0}
 .ta b{font-weight:600;color:var(--ink)}
-section{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.55rem}
 h2{margin-bottom:.7rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:1.25rem 0 1.55rem;font-size:.85rem;line-height:1.4}
-.stats div{padding:0 1rem;border-left:1px solid var(--line)}
-.stats div:first-child{border:0;padding-left:0}
-.stats div:last-child{padding-right:0}
-strong{display:block;font:600 2.15rem/1.3 var(--font-display);color:var(--teal)}
-em{font:500 1.2rem var(--font-display)}
 .chart,figure{border:1px solid var(--line);background:var(--paper-raised);padding:1.25rem;border-radius:7px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.9rem}
 label{font:600 1.1rem var(--font-display)}
@@ -42,20 +35,12 @@ select{font:500 .875rem var(--font-body);padding:.55rem;color:var(--ink);backgro
 .track,.track div{border-radius:2px;height:.62rem;background:#e4e2d9}
 .track div{background:var(--teal)}
 .chart .note{border-top:1px solid var(--line);padding-top:.8rem}
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
-figure{display:flex;flex-direction:column;justify-content:space-between;margin:0;border-top:2px solid var(--amber)}
-blockquote{margin:0 0 1rem;font:400 1.125rem/1.5 Georgia,serif}
-figcaption{color:var(--teal);font:500 .75rem/1.55 var(--font-mono)}
 @media(max-width:600px){
  main{padding:1.8rem 1rem 3rem}
- .quotes{grid-template-columns:1fr}
  table{font-size:.875rem}
  th small,.row small{display:block;margin:0 0 .15rem}
  td,th{padding:.6rem .18rem}
  thead th{font-size:.7rem}
- .stats div{padding:0 .45rem;font-size:.74rem;overflow-wrap:anywhere}
- strong{font-size:clamp(1.35rem,6vw,2rem)}
- em{font-size:.9rem}
  .chart{padding:.9rem}
  .row{grid-template-columns:5.7rem 1fr 2.2rem;gap:.45rem}
  .row span{display:block}
@@ -82,6 +67,59 @@ tfoot th,tfoot td{font-weight:600;color:var(--teal);border-bottom:none}
  .course-table tfoot tr{border:0;grid-template-columns:1fr auto}
  .course-table tfoot td:last-child{display:none}
 }
+body.p-teaching main{max-width:1190px;padding-top:1.4rem}
+.room{position:relative;padding-bottom:.4rem}
+.front{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:end;max-width:1080px;margin:0 auto}
+.prof{border:0;background:none;padding:0;cursor:pointer;align-self:end;margin-bottom:-6px}.prof svg{display:block;width:100%;overflow:visible}
+.prof .wave{transform-box:fill-box;transform-origin:8% 92%}.prof:hover .wave,.prof.hi .wave{animation:hi .5s ease-in-out 4 alternate}
+@keyframes hi{from{transform:rotate(-9deg)}to{transform:rotate(16deg)}}
+.plaque{align-self:start;margin-top:26px;text-align:center;font-size:.8rem;line-height:1.35;color:#39494d;border:0;display:block}
+.plaque img{display:block;width:104px;margin:0 auto .5rem;border-radius:3px;box-shadow:0 6px 14px #14232c40;transition:transform .25s}.plaque:hover img{transform:rotate(-3deg) scale(1.08)}
+.board{position:relative;min-height:366px;gap:1.1rem;background:radial-gradient(60% 80% at 20% 15%,#ffffff0e,transparent 70%),radial-gradient(50% 60% at 80% 85%,#ffffff0b,transparent 70%),#1e3c35;color:#f4f2e8;border:11px solid #8a6238;border-bottom-width:13px;border-radius:8px;box-shadow:0 12px 26px #14232c33,inset 0 0 40px #0006;padding:1.5rem 1.8rem 1.3rem;display:flex;flex-direction:column}
+.say{flex:1 0 auto}
+.board h1{font:700 clamp(2.7rem,5.4vw,4.3rem)/.95 Caveat,"Segoe Print","Bradley Hand",cursive;color:#f4f2e8;letter-spacing:0;margin:0 0 .5rem}
+.board .line{font-size:1.02rem;color:#d5e2dc;margin:0}.board .line b{font:700 1.75rem/1 Caveat,"Segoe Print",cursive;color:#f5d27c;font-variant-numeric:tabular-nums}
+.board .answer{display:flex;align-items:center;gap:.9rem;font-size:1.15rem;line-height:1.4;max-width:34rem}.board .answer b{font-size:6.4rem;line-height:.85;flex:none}
+.facts4{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin-top:.7rem;color:#d5e2dc;font-size:.95rem}.facts4 span{white-space:nowrap}.facts4 b{font:700 2.3rem/1 Caveat,"Segoe Print",cursive;color:#f5d27c;margin-right:.4rem;font-variant-numeric:tabular-nums}
+.stars{height:44px;width:250px;display:block;margin:.15rem 0 .5rem}
+.versus{display:grid;gap:.15rem;margin-top:.45rem}.versus div{display:grid;grid-template-columns:11.5rem 205px auto;align-items:center;gap:.9rem;font-size:1.02rem;color:#d5e2dc}
+.versus .stars{height:36px;width:205px;margin:0}.versus b{font:700 2rem/1 Caveat,"Segoe Print",cursive;color:#e9ece4}.versus .me{color:#f5d27c;font-weight:600}.versus .me b{font-size:2.6rem;color:#f5d27c}
+.write{animation:write .7s ease-out both}@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -3% -20% 0)}}
+.ask{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.ask>span{font:700 1.5rem/1 Caveat,"Segoe Print",cursive;color:#a9dccb;margin-right:.3rem}
+.chip{background:none;border:1.5px solid #ffffff73;color:#f4f2e8;border-radius:20px;padding:.34rem .85rem;font:500 .88rem var(--font-body);cursor:pointer;transition:background .15s,transform .15s}
+.chip:hover{background:#ffffff1f;transform:translateY(-2px)}.chip[aria-pressed=true]{background:#f5d27c;color:#14232c;border-color:#f5d27c}
+.tray{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;background:#a97b49;border-radius:0 0 8px 8px;margin:-3px 14px 0;padding:.5rem .6rem;box-shadow:0 5px 10px #14232c26}
+.tray button{border:0;border-radius:11px;padding:.36rem .7rem;font:600 .8rem var(--font-body);color:#14232c;cursor:pointer;background:var(--c,#fbfaf4);box-shadow:inset 0 -3px 0 #0000001f;transition:transform .15s}
+.tray button:hover{transform:translateY(-3px)}.tray button[aria-pressed=true]{transform:translateY(-4px);outline:2px solid #14232c}
+.board button:focus-visible,.tray button:focus-visible,.prof:focus-visible,.bubble button:focus-visible{outline:3px solid #f5d27c;outline-offset:2px}.prof:focus-visible{outline-color:#b87a16}
+.seats{display:block;width:100%;height:auto;margin-top:.5rem;overflow:visible;cursor:default}
+.kid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s;cursor:pointer}
+.kid.out{transform:translateY(46px) scale(.2);opacity:0}
+.kid .arm{transform-box:fill-box;transform-origin:35% 100%;transform:scaleY(0);transition:transform .28s cubic-bezier(.3,1.6,.5,1)}
+.kid.up .arm,.kid:hover .arm{transform:scaleY(1)}.kid.hello .arm{transform:scaleY(1);animation:hi .28s ease-in-out 6 alternate}
+.kid .dot{opacity:0;transition:opacity .25s}.kid.has .dot{opacity:1}
+.kid.has .dot{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2.5px)}}
+.kid.talk{transform:translateY(-9px) scale(1.45)}.kid.dim{opacity:.17}.kid:focus{outline:none}.kid:focus-visible .halo,.kid.talk .halo{opacity:1}.halo{opacity:0}
+.kid .mouth{transition:transform .2s;transform-box:fill-box;transform-origin:50% 0}.kid.talk .mouth{animation:chat .22s ease-in-out 9 alternate}@keyframes chat{to{transform:scaleY(2.1)}}
+.kid .lids{transform-box:fill-box}.kid.blink .lids{transform:scaleY(.1)}
+.bubble{position:absolute;z-index:5;width:min(352px,calc(100vw - 40px));background:#fffefa;border:2.5px solid #14232c;border-radius:16px;padding:.85rem 1rem .75rem;box-shadow:0 10px 24px #14232c33;transform-origin:var(--tx) var(--ty);animation:pop .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.bubble p{font:700 1.5rem/1.15 Caveat,"Segoe Print",cursive;margin:0 0 .45rem;color:#14232c}.bubble.short p{font-size:2.3rem}
+.bubble div{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.8rem;color:#505e63}
+.bubble button{border:0;background:#e3eee9;color:var(--teal);font:600 .8rem var(--font-body);border-radius:12px;padding:.32rem .7rem;cursor:pointer;white-space:nowrap}
+.bubble:after,.bubble:before{content:"";position:absolute;left:var(--tx);border:11px solid transparent;transform:translateX(-50%)}
+.bubble:before{border-width:14px;border-top-color:#14232c;top:100%}.bubble:after{border-top-color:#fffefa;top:calc(100% - 1px)}
+.bubble.below:before{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#14232c}.bubble.below:after{top:auto;bottom:calc(100% - 1px);border-top-color:transparent;border-bottom-color:#fffefa}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.5rem;font-size:.88rem;color:#39494d;margin:.5rem 0 0}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
+.facts{max-width:964px;margin:3rem auto 0}.facts>h2{margin-top:2.4rem}
+.facts details{border-top:1px solid var(--line);padding:1rem 0}.facts details:last-child{border-bottom:1px solid var(--line)}.facts summary{cursor:pointer;font:600 1.15rem var(--font-display)}
+.facts details h3{margin:1.6rem 0 0}.facts blockquote{margin:.9rem 0 0;padding-left:1rem;border-left:3px solid var(--amber);font:400 1.02rem/1.55 Georgia,serif}.facts blockquote footer{border:0;padding:.15rem 0 0;text-align:left;font:400 .84rem var(--font-body);color:var(--muted)}
+@media(max-width:1130px){.board{min-height:432px}.facts4{gap:.2rem 1.4rem}}
+@media(max-width:900px){.front{grid-template-columns:104px minmax(0,1fr)}.plaque{display:none}}
+@media(max-width:700px){.front{display:block}.prof{position:absolute;right:6px;top:-6px;width:58px;z-index:2}.board{min-height:470px;border-width:8px;padding:1.2rem 1.1rem;gap:1rem}.board h1{font-size:2.9rem;padding-right:46px}.chip{font-size:.84rem;padding:.36rem .75rem}.tray{margin-inline:6px}.facts4{gap:.2rem 1.3rem}.facts4 b{font-size:2rem}.board .answer{font-size:1rem}.board .answer b{font-size:4.6rem}}
+@media(max-width:360px){.versus .stars{width:165px;height:29px}}
+@media(max-width:560px){.versus{gap:.5rem}.versus div{grid-template-columns:auto 1fr;gap:0 .8rem}.versus span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.write,.bubble,.kid.has .dot,.kid.talk .mouth,.kid.hello .arm,.prof:hover .wave,.prof.hi .wave{animation:none}.kid,.kid .arm,.chip,.tray button{transition:none}}
 </style><link rel="canonical" href="https://ahmadbassaleh.github.io/teaching.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmad Bassaleh">
@@ -92,8 +130,21 @@ tfoot th,tfoot td{font-weight:600;color:var(--teal);border-bottom:none}
 <meta property="og:image:alt" content="Ahmad Bassaleh">
 <meta name="twitter:card" content="summary">
 </head><body class="p-teaching"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html" aria-current="page">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content">
-<h1 class="page-title">Teaching Experience</h1>
-<h3>Instructor <span>· Wichita State University</span></h3>
+<div class="room" id="evaluations">
+  <div class="front">
+    <button type="button" class="prof" id="prof" aria-label="Say hi to the class"></button>
+    <div>
+      <div class="board"><div class="say" id="say" aria-live="polite"><h1>Welcome to class.</h1><p class="line">I teach Engineering Economy and Operations Research II at Wichita State University.</p><div class="facts4"><span><b>154</b>students</span><span><b>6</b>sections</span><span><b>4.39</b>average rating out of 5</span></div></div><div class="ask" id="ask"><span>Ask my students:</span></div></div>
+      <div class="tray" id="tray" role="group" aria-label="Show one class"></div>
+    </div>
+    <a class="plaque" href="teaching-award.webp" target="_blank" rel="noopener"><img src="teaching-award.webp" alt="Graduate Teaching Assistant Award plaque">Excellence in Teaching, 2025</a>
+  </div>
+  <svg class="seats" id="seats" role="group" aria-label="A classroom of 154 students, one for each enrollment"></svg>
+  <div class="bubble" id="bubble" hidden role="status"><p></p><div><span></span><button type="button">Next hand</button></div></div>
+  <div class="key"><span><i style="background:#2f7568"></i>Engineering Economy</span><span><i style="background:#4a6a9c"></i>Operations Research II</span><span><i style="background:#e0a02f"></i>Has something to say</span></div>
+</div>
+<div class="facts">
+<h2>Courses I teach</h2>
 <table class="course-table" aria-label="Instructor experience at Wichita State University">
 <thead><tr><th scope="col">Course</th><th scope="col">Semesters</th><th scope="col">Students</th><th scope="col">Topics Covered</th></tr></thead>
 <tbody>
@@ -101,56 +152,161 @@ tfoot th,tfoot td{font-weight:600;color:var(--teal);border-bottom:none}
 <tr><th scope="row"><small>IME 650</small> Operations Research II</th><td data-label="Semesters">1</td><td data-label="Students">26</td><td class="course-topics" data-label="Topics Covered">Decision-Making Under Uncertainty, Utility Theory, Game Theory, Queueing Theory, Markov Chains, Robust Optimization, Chance-Constrained Programming, Two-Stage Stochastic Programming, Optimization Using Excel Solver</td></tr>
 </tbody>
 <tfoot><tr><th scope="row" colspan="2">Total student enrollments</th><td>154</td><td></td></tr></tfoot></table>
+<h2>Award</h2>
 <div class="proof"><a class="photo" href="teaching-award.webp" target="_blank" rel="noopener" aria-label="Open 2025 Dwane and Velma Wallace Graduate Teaching Assistant Award plaque for Ahmad Bassaleh in a new tab"><img src="teaching-award.webp" alt="2025 Dwane and Velma Wallace Graduate Teaching Assistant Award plaque for Ahmad Bassaleh"></a>
 <div><a class="name" href="teaching-award.webp" target="_blank" rel="noopener">Graduate Teaching Assistant Award for Excellence in Teaching</a>
 <div class="issued">Wichita State University · 2025</div><div class="view"><a href="teaching-award.webp" target="_blank" rel="noopener">View award ↗</a><a href="https://www.wichita.edu/academics/engineering/about/wallace-awards-faculty.php">WSU award page</a></div></div></div>
 <div class="ta"><h3>Teaching Assistant</h3>
 <p><b>Wichita State University</b> · Supply Chain Analytics, Supply Chain Management</p>
 <p><b>Özyeğin University</b> · Integer Programming, Operations Research II, Probability and Statistics</p></div>
-<section id="evaluations">
-<h2>Teaching Evaluations</h2>
-<div class="stats">
-<div><strong>4.39<em>/5</em></strong>Average instructor rating</div>
-<div><strong>93.4%</strong>Well-planned instruction</div>
-<div><strong>91.8%</strong>Support for student success</div>
+<h2>The details</h2>
+<details><summary>All ratings by semester</summary><p class="note">Scores out of 5, from 135 of 154 students. 114 of 122 agreed the course was well planned, and 112 of 122 agreed I supported their efforts to succeed. The last two columns are the average instructor ratings for Wichita State and its College of Engineering that semester.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Section</th><th scope="col">Overall</th><th scope="col">Planning</th><th scope="col">Feedback</th><th scope="col">Support</th><th scope="col">University overall</th><th scope="col">Engineering overall</th></tr></thead><tbody><tr><th scope="row">Fall 2024, IME 255</th><td>4.36</td><td>4.43</td><td>4.13</td><td>4.52</td><td>4.24</td><td>4.03</td></tr><tr><th scope="row">Spring 2025, IME 255</th><td>4.35</td><td>4.41</td><td>4.18</td><td>4.47</td><td>4.27</td><td>4.11</td></tr><tr><th scope="row">Fall 2025, IME 255</th><td>4.25</td><td>4.35</td><td>3.91</td><td>4.48</td><td>4.28</td><td>4.10</td></tr><tr><th scope="row">Spring 2026, IME 255</th><td>4.45</td><td>4.50</td><td>4.45</td><td>4.40</td><td>4.30</td><td>4.15</td></tr><tr><th scope="row">Fall 2026, IME 255</th><td>4.55</td><td>4.59</td><td>4.35</td><td>4.71</td><td>4.26</td><td>4.04</td></tr><tr><th scope="row">Fall 2026, IME 650</th><td>4.36</td><td>4.27</td><td>4.23</td><td>4.59</td><td>4.26</td><td>4.04</td></tr></tbody></table></div></details>
+<details><summary>What students said</summary><p class="note">From anonymous course evaluations, in the students’ own words. Some are excerpts.</p><h3>Was it organized?</h3><blockquote>His class was always very well organized. We always knew what to expect and how to prepare for the next lecture.<footer>Engineering Economy, Fall 2025</footer></blockquote><blockquote>The course was planned out great and we followed the schedule accordingly. Great teacher.<footer>Engineering Economy, Fall 2024</footer></blockquote><blockquote>He was really open about what was important to remember for every test.<footer>Engineering Economy, Spring 2026</footer></blockquote><blockquote>Was always prepared to teach us the content in a timely manner.<footer>Engineering Economy, Fall 2025</footer></blockquote><h3>Did he explain it well?</h3><blockquote>He explained everything in a way that was easy for me to understand<footer>Engineering Economy, Spring 2025</footer></blockquote><blockquote>He is a great professor and teaches things in a way that helps the students understand.<footer>Engineering Economy, Fall 2026</footer></blockquote><blockquote>he showed every single step how the values are coming<footer>Operations Research II, Fall 2026</footer></blockquote><blockquote>The concepts explained in class were easy to understand.<footer>Engineering Economy, Fall 2024</footer></blockquote><blockquote>He did great in teaching the material, and no issues at all.<footer>Engineering Economy, Fall 2025</footer></blockquote><h3>Did he help you?</h3><blockquote>Ahmad was my favorite professor I had this semester. He was very helpful and supportive when I needed guidance.<footer>Engineering Economy, Spring 2025</footer></blockquote><blockquote>He was very helpful during my visits to office hours. He helped me get to the root of the problems I had with some assignments, and clearly knew his stuff.<footer>Engineering Economy, Fall 2024</footer></blockquote><blockquote>He answered his emails quickly and was very helpful.<footer>Engineering Economy, Fall 2025</footer></blockquote><blockquote>he supported me by always be there for me when I had a question or need help.<footer>Engineering Economy, Spring 2026</footer></blockquote><blockquote>Was very open to help whenever needed. Truly wanted his students to succeed.<footer>Engineering Economy, Fall 2026</footer></blockquote><blockquote>I appreciated his patience, availability, and willingness to help.<footer>Operations Research II, Fall 2026</footer></blockquote><h3>Did he care?</h3><blockquote>He cares about students success without carrying them the whole way.<footer>Engineering Economy, Fall 2026</footer></blockquote><blockquote>He took our feedback on how to improve his teaching style to heart and really wanted us to succeed.<footer>Engineering Economy, Fall 2024</footer></blockquote><blockquote>Ahmad cared a lot about the students and gave very practical and focused lectures.<footer>Engineering Economy, Spring 2026</footer></blockquote><blockquote>you can tell he cares about his students.<footer>Operations Research II, Fall 2026</footer></blockquote><blockquote>Taught well and cared about his students.<footer>Engineering Economy, Fall 2025</footer></blockquote><blockquote>Mr. Bassaleh is an amazing teacher.<footer>Engineering Economy, Spring 2026</footer></blockquote><h3>Was it boring?</h3><blockquote>Bro was awesome<footer>Operations Research II, Fall 2026</footer></blockquote><blockquote>amazing professor!! :)<footer>Engineering Economy, Spring 2025</footer></blockquote><blockquote>He was very entertaining during class and had a lot of knowledge on the material.<footer>Engineering Economy, Spring 2026</footer></blockquote><blockquote>He was extremely kind and always made is lectures engaging and interesting.<footer>Operations Research II, Fall 2026</footer></blockquote><blockquote>Always had an upbeat / positive attitude and was very personable which made even the dry content engaging.<footer>Engineering Economy, Fall 2025</footer></blockquote><blockquote>He is a very good professor, and I thoroughly enjoyed his class.<footer>Engineering Economy, Fall 2024</footer></blockquote><blockquote>He is the best instructor.<footer>Engineering Economy, Spring 2026</footer></blockquote><h3>Was it hard?</h3><blockquote>This class was my biggest fear going into the semester, but he made all the material easy to process and learn.<footer>Engineering Economy, Spring 2026</footer></blockquote><blockquote>Operations Research II was one of the most challenging courses for me, but it also became one of the most rewarding.<footer>Operations Research II, Fall 2026</footer></blockquote><blockquote>His guidance encouraged me to change my approach to studying and focus more on understanding the concepts rather than memorizing formulas.<footer>Operations Research II, Fall 2026</footer></blockquote></details>
 </div>
-<div class="chart">
-<div class="top"><label for="criterion">Ratings by semester</label>
-<select id="criterion"><option>Overall instructor rating</option><option>Course planning</option><option>Coursework feedback</option><option>Student support</option></select></div>
-<div id="bars" aria-live="polite" aria-atomic="true"></div>
-<noscript>Overall instructor ratings for IME 255 in chronological order were 4.36, 4.35, 4.25, 4.45 and 4.55. IME 650 received 4.36.</noscript>
-<p class="note">Scores out of 5 · IME 255 Engineering Economy · IME 650 Operations Research II</p>
-</div>
-</section>
-<section><h2>Student Testimonials</h2>
-<div class="quotes"><figure><blockquote>“His guidance encouraged me to change my approach to studying and focus more on understanding the concepts rather than memorizing formulas.”</blockquote><figcaption>Operations Research II · Fall 2026</figcaption></figure>
-<figure><blockquote>“Was very open to help whenever needed. Truly wanted his students to succeed. Should be an example to other teachers of how to conduct a class.”</blockquote><figcaption>Engineering Economy · Fall 2026</figcaption></figure>
-<figure><blockquote>“Operations Research II was one of the most challenging courses for me, but it also became one of the most rewarding. The homework assignments, quizzes, and practice exams helped me develop a better understanding of the material and improve my problem-solving skills.”</blockquote><figcaption>Operations Research II · Fall 2026</figcaption></figure>
-<figure><blockquote>“This class was my biggest fear going into the semester, but he made all the material easy to process and learn.”</blockquote><figcaption>Engineering Economy · Spring 2026</figcaption></figure>
-<figure><blockquote>“His class was always very well organized. We always knew what to expect and how to prepare for the next lecture.”</blockquote><figcaption>Engineering Economy · Fall 2025</figcaption></figure>
-<figure><blockquote>“Ahmad was my favorite professor I had this semester. He was very helpful and supportive when I needed guidance.”</blockquote><figcaption>Engineering Economy · Spring 2025</figcaption></figure>
-<figure><blockquote>“He took our feedback on how to improve his teaching style to heart and really wanted us to succeed.”</blockquote><figcaption>Engineering Economy · Fall 2024</figcaption></figure>
-<figure><blockquote>“He was very helpful during my visits to office hours. He helped me get to the root of the problems I had with some assignments, and clearly knew his stuff.”</blockquote><figcaption>Engineering Economy · Fall 2024</figcaption></figure>
-</div></section>
 </main>
+
 <script>
-const sections = [
-  ['Fall 2024',255,4.36,4.43,4.13,4.52],
-  ['Spring 2025',255,4.35,4.41,4.18,4.47],
-  ['Fall 2025',255,4.25,4.35,3.91,4.48],
-  ['Spring 2026',255,4.45,4.50,4.45,4.40],
-  ['Fall 2026',255,4.55,4.59,4.35,4.71],
-  ['Fall 2026',650,4.36,4.27,4.23,4.59]
-];
-const selector=document.querySelector('#criterion');
-function draw(){
-  document.querySelector('#bars').innerHTML=sections.map(([term,course,...scores])=>{
-    const score=scores[selector.selectedIndex];
-    return '<div class="row"><span>'+term+' <small>IME '+course+'</small></span><div class="track" aria-hidden="true"><div style="width:'+score*20+'%"></div></div><b>'+score.toFixed(2)+'</b></div>';
-  }).join('');
+const Q=[["His class was always very well organized. We always knew what to expect and how to prepare for the next lecture.", 2, "organized"], ["The course was planned out great and we followed the schedule accordingly. Great teacher.", 0, "organized"], ["He was really open about what was important to remember for every test.", 3, "organized"], ["Was always prepared to teach us the content in a timely manner.", 2, "organized"], ["He explained everything in a way that was easy for me to understand", 1, "explain"], ["He is a great professor and teaches things in a way that helps the students understand.", 4, "explain"], ["he showed every single step how the values are coming", 5, "explain"], ["The concepts explained in class were easy to understand.", 0, "explain"], ["He did great in teaching the material, and no issues at all.", 2, "explain"], ["Ahmad was my favorite professor I had this semester. He was very helpful and supportive when I needed guidance.", 1, "help"], ["He was very helpful during my visits to office hours. He helped me get to the root of the problems I had with some assignments, and clearly knew his stuff.", 0, "help"], ["He answered his emails quickly and was very helpful.", 2, "help"], ["he supported me by always be there for me when I had a question or need help.", 3, "help"], ["Was very open to help whenever needed. Truly wanted his students to succeed.", 4, "help"], ["I appreciated his patience, availability, and willingness to help.", 5, "help"], ["He cares about students success without carrying them the whole way.", 4, "care"], ["He took our feedback on how to improve his teaching style to heart and really wanted us to succeed.", 0, "care"], ["Ahmad cared a lot about the students and gave very practical and focused lectures.", 3, "care"], ["you can tell he cares about his students.", 5, "care"], ["Taught well and cared about his students.", 2, "care"], ["Mr. Bassaleh is an amazing teacher.", 3, "care"], ["Bro was awesome", 5, "boring"], ["amazing professor!! :)", 1, "boring"], ["He was very entertaining during class and had a lot of knowledge on the material.", 3, "boring"], ["He was extremely kind and always made is lectures engaging and interesting.", 5, "boring"], ["Always had an upbeat / positive attitude and was very personable which made even the dry content engaging.", 2, "boring"], ["He is a very good professor, and I thoroughly enjoyed his class.", 0, "boring"], ["He is the best instructor.", 3, "boring"], ["This class was my biggest fear going into the semester, but he made all the material easy to process and learn.", 3, "hard"], ["Operations Research II was one of the most challenging courses for me, but it also became one of the most rewarding.", 5, "hard"], ["His guidance encouraged me to change my approach to studying and focus more on understanding the concepts rather than memorizing formulas.", 5, "hard"]],S=[["Fall 2024", 255, 28, [4.36, 4.43, 4.13, 4.52], 22, 21], ["Spring 2025", 255, 21, [4.35, 4.41, 4.18, 4.47], 17, 16], ["Fall 2025", 255, 27, [4.25, 4.35, 3.91, 4.48], 20, 21], ["Spring 2026", 255, 26, [4.45, 4.5, 4.45, 4.4], 19, 17], ["Fall 2026", 255, 26, [4.55, 4.59, 4.35, 4.71], 17, 16], ["Fall 2026", 650, 26, [4.36, 4.27, 4.23, 4.59], 19, 21]],NAMES={"organized": "Was it organized?", "explain": "Did he explain it well?", "help": "Did he help you?", "care": "Did he care?", "boring": "Was it boring?", "hard": "Was it hard?"};
+const AVERAGES=[["Ahmad Bassaleh", 4.39], ["Wichita State University", 4.27], ["College of Engineering", 4.08]];
+const VOTES={organized:[4,'agreed the course was well planned.'],help:[5,'agreed I supported their efforts to succeed.']},ANSWERED=122;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:700px)');
+const make=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
+const course=s=>S[s][1]===650?'Operations Research II':'Engineering Economy';
+let kids=[],theme=null,voices=[],speaking=-1,timers=[],rand=7;
+const rnd=()=>{rand=(rand*16807)%2147483647;return rand/2147483647;},pick=a=>a[Math.floor(rnd()*a.length)];
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),stopAll=()=>{timers.forEach(clearTimeout);timers=[];};
+
+/* ---------- students ---------- */
+const SKIN=['#f2d0b1','#e8b98f','#d19a6b','#b07a4e','#8a5a38','#5f3c26'],HAIR=['#2a1f1a','#3f2a1d','#6b4526','#a87a3d','#1c1c22','#8a3f22'],EE=['#2f7568','#3b8a7a','#245e53','#4f9586'],OR=['#4a6a9c','#5b7db3','#39547f','#6f8cbd'],SCARF=['#c9a24a','#b86a5b','#7a6aa8','#d8d2c0'];
+function person(shirt){
+  const g=make('g',{class:'kid out'}),skin=pick(SKIN),hair=pick(HAIR),kind=Math.floor(rnd()*7),add=(t,a,to=g)=>{const e=make(t,a);to.append(e);return e;};
+  add('circle',{cy:0,r:24,fill:'transparent'});add('circle',{class:'halo',cy:-1,r:23,fill:'#f5d27c55'});
+  const arm=add('g',{class:'arm'});add('path',{d:'M10 12L13.5 0',stroke:shirt,'stroke-width':6,'stroke-linecap':'round'},arm);add('path',{d:'M13.5 0L14 -13',stroke:skin,'stroke-width':4.6,'stroke-linecap':'round'},arm);add('circle',{cx:14,cy:-16,r:3.4,fill:skin},arm);
+  if(kind===1)add('path',{d:'M-11.5 8C-14 -21 14 -21 11.5 8Z',fill:hair});
+  add('path',{d:'M-15 22C-15 9 -8 6 0 6S15 9 15 22Z',fill:shirt});add('rect',{x:-3.2,y:1,width:6.4,height:7,rx:3,fill:skin});
+  if(kind===4)add('path',{d:'M-11.5 7C-14.5 -21 14.5 -21 11.5 7C6 12 -6 12 -11.5 7Z',fill:pick(SCARF)});
+  add('ellipse',{cy:-5,rx:kind===4?7.2:8.8,ry:kind===4?8:9.4,fill:skin});
+  const top=()=>add('path',{d:'M-9.4 -4C-11 -18 11 -18 9.4 -4C7 -9.5 -3 -11.5 -9.4 -4Z',fill:hair});
+  if(kind===0||kind===1)top();if(kind===2){add('circle',{cy:-16.5,r:4.4,fill:hair});top();}
+  if(kind===3)for(const [x,y,r] of [[-7,-10,4.4],[-2.5,-13.5,4.8],[3,-13.5,4.8],[7.4,-10,4.4]])add('circle',{cx:x,cy:y,r,fill:hair});
+  if(kind===5){add('path',{d:'M-9.6 -7C-10 -18 10 -18 9.6 -7Z',fill:pick(['#c94f4f','#e0a02f','#26323a','#5a7fc0'])});add('rect',{x:-11,y:-8.6,width:22,height:2.6,rx:1.3,fill:'#14232c'});}
+  if(kind===6){top();add('path',{d:'M-8.4 -3C-8 7.4 8 7.4 8.4 -3C5 1 -5 1 -8.4 -3Z',fill:hair});}
+  const eyes=add('g',{class:'eyes'}),lids=add('g',{class:'lids'},eyes);for(const x of [-3.2,3.2]){add('circle',{cx:x,cy:-4.6,r:1.9,fill:'#fff'},lids);add('circle',{class:'pupil',cx:x,cy:-4.6,r:1.15,fill:'#14232c'},lids);}
+  add('path',{class:'mouth',d:'M-2.4 .3Q0 2.6 2.4 .3',fill:'none',stroke:kind===6?'#f2d0b1':'#14232c','stroke-width':1.1,'stroke-linecap':'round'});
+  const dot=add('g',{class:'dot'});add('circle',{cx:-12,cy:-17,r:5.6,fill:'#e0a02f',stroke:'#fffefa','stroke-width':1.4},dot);for(const x of [-14.4,-12,-9.6])add('circle',{cx:x,cy:-17,r:.95,fill:'#fff'},dot);
+  g.pupils=$$('.pupil',lids);return g;
 }
-selector.addEventListener('change',draw);
-draw();
+function seat(){
+  const svg=$('#seats'),phone=small.matches,rows=phone?Array(11).fill(14):[16,18,20,22,24,26,28],W=phone?480:1160,right=phone?[2,2,2,2,2,2,2,3,3,3,3]:[3,3,3,4,4,4,5];
+  svg.replaceChildren();kids=[];rand=7;let y=phone?30:36;const spots=[];
+  rows.forEach((n,r)=>{const s=phone?.84+r*.02:.76+r*.07,gap=phone?33:40*(.86+r*.0235),bend=phone?8:26;
+    for(let k=0;k<n;k++){const x=W/2+(k-(n-1)/2)*gap,d=(x-W/2)/(W/2);spots.push({x,y:y-bend*d*d,s,r,or:k>=n-right[r],f:(k+.5)/(n-right[r])});}y+=(phone?35:39)*s+3;});
+  svg.setAttribute('viewBox','0 0 '+W+' '+(y-2));
+  // Each semester sits together, left to right.
+  const ee=spots.filter(s=>!s.or).sort((a,b)=>a.f-b.f||a.r-b.r);let at=0;for(let s=0;s<5;s++)for(let k=0;k<S[s][2];k++)ee[at++].sec=s;spots.filter(s=>s.or).forEach(s=>s.sec=5);
+  for(const p of spots){const holder=make('g',{transform:`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${p.s.toFixed(3)})`}),g=person(pick(p.or?OR:EE));holder.append(g);svg.append(holder);const kid={...p,g,q:-1};g.onclick=()=>tap(kid);kids.push(kid);}
+  // Give every comment to a student from the class that wrote it, spread out.
+  const taken=[];Q.forEach((q,i)=>{const free=kids.filter(k=>k.sec===q[1]&&k.q<0);let best=free[0],far=-1;for(const k of free){const d=Math.min(999,...taken.map(t=>Math.hypot(t.x-k.x,(t.y-k.y)*1.5)))+rnd()*14+(k.r>0?12:0);if(d>far){far=d;best=k;}}best.q=i;taken.push(best);
+    const g=best.g;g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label','Hear a student from '+course(q[1])+', '+S[q[1]][0]);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(best);}};});
+}
+function tap(kid){
+  finish();if(kid.q<0){kid.g.classList.add('hello');setTimeout(()=>kid.g.classList.remove('hello'),1700);return;}
+  if(theme&&!voices.includes(kid)){theme=null;voices=kids.filter(k=>k.q>=0);setHands(voices);press();}
+  if(!voices.includes(kid)){voices=kids.filter(k=>k.q>=0);kids.forEach(k=>k.g.classList.remove('dim'));setHands(voices);press();}
+  speak(voices.indexOf(kid));
+}
+const setHands=(list,talkers=list)=>kids.forEach(k=>{k.g.classList.toggle('up',list.includes(k));k.g.classList.toggle('has',talkers.includes(k));});
+
+/* ---------- speech bubble ---------- */
+const bubble=$('#bubble');
+function hush(){speaking=-1;bubble.hidden=true;kids.forEach(k=>k.g.classList.remove('talk'));}
+function speak(i){
+  if(!voices.length)return;speaking=(i+voices.length)%voices.length;const kid=voices[speaking],[text,sec]=Q[kid.q];
+  kids.forEach(k=>k.g.classList.toggle('talk',k===kid));kid.g.parentNode.parentNode.append(kid.g.parentNode);
+  $('p',bubble).textContent='“'+text+'”';$('span',bubble).textContent=course(sec)+', '+S[sec][0];$('button',bubble).hidden=voices.length<2;
+  bubble.classList.toggle('short',text.length<30);bubble.hidden=false;bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='';
+  const room=$('.room').getBoundingClientRect(),svg=$('#seats'),box=svg.getBoundingClientRect(),k=box.width/svg.viewBox.baseVal.width,x=box.left-room.left+kid.x*k,y=box.top-room.top+kid.y*k,s=kid.s*k,w=bubble.offsetWidth,h=bubble.offsetHeight,below=y-h-52*s<box.top-room.top-70;
+  const left=Math.max(4,Math.min(room.width-w-4,x-w/2));bubble.style.left=left+'px';bubble.style.top=(below?y+34*s:y-h-46*s)+'px';bubble.classList.toggle('below',below);
+  bubble.style.setProperty('--tx',Math.max(26,Math.min(w-26,x-left))+'px');bubble.style.setProperty('--ty',below?'0':'100%');
+  const seen=bubble.getBoundingClientRect();if(seen.top<8||seen.bottom>innerHeight-8)scrollBy({top:seen.top+seen.height/2-innerHeight/2,behavior:calm?'auto':'smooth'});
+}
+$('button',bubble).onclick=()=>speak(speaking+1);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hush();});
+$('#seats').addEventListener('click',e=>{if(!e.target.closest('.kid'))hush();});
+
+/* ---------- board ---------- */
+const say=$('#say'),el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+function write(title,...rest){const h=el('h1','write',title);say.replaceChildren(h,...rest);}
+const stat=(n,t)=>{const s=el('span');s.append(el('b','',n),t);return s;};
+function press(q=null,sec=null){$$('#ask .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===q));$$('#tray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===String(sec)));}
+function welcome(){
+  stopAll();hush();theme=null;press(null,'all');const f=el('div','facts4');f.append(stat('154','students'),stat('6','sections'),stat('4.39','average rating out of 5'));
+  write('Welcome to class.',el('p','line','I teach Engineering Economy and Operations Research II at Wichita State University. Click a raised hand, or ask everyone a question.'),f);
+  kids.forEach(k=>k.g.classList.remove('out','dim'));voices=kids.filter(k=>k.q>=0);setHands(voices);
+}
+function ask(q){
+  finish();stopAll();hush();theme=q;press(q);kids.forEach(k=>k.g.classList.remove('dim'));voices=kids.filter(k=>k.q>=0&&Q[k.q][2]===q).sort((a,b)=>a.q-b.q);setHands([]);
+  const vote=VOTES[q],line=el('p','line answer');let hands=voices.slice();
+  if(vote){for(let s=0;s<6;s++){const need=S[s][vote[0]]-voices.filter(k=>k.sec===s).length,rest=kids.filter(k=>k.sec===s&&!voices.includes(k)).map(k=>[Math.sin(k.x*13.7+k.y*7.1+s),k]).sort((a,b)=>a[0]-b[0]);hands.push(...rest.slice(0,need).map(r=>r[1]));}
+    line.append(el('b','','0'),' of the '+ANSWERED+' who answered '+vote[1]);}
+  else line.append(el('b','','0'),' of them had something to say about it. Click a hand to hear more.');
+  write(NAMES[q],line);const n=line.firstChild,span=calm?0:vote?1300:450;hands.sort((a,b)=>a.x-b.x);
+  hands.forEach((k,i)=>later(()=>{k.g.classList.add('up');if(voices.includes(k))k.g.classList.add('has');n.textContent=i+1;},span*i/hands.length+250));
+  later(()=>speak(0),span+750);
+}
+let clips=0;
+function starRow(v,color){
+  const star=make('svg',{class:'stars write',viewBox:'0 0 250 44',role:'img','aria-label':v.toFixed(2)+' out of 5'}),d=i=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?8.6:20;p+=(k?'L':'M')+(25+i*50+q*Math.cos(a)).toFixed(1)+' '+(23+q*Math.sin(a)).toFixed(1);}return p+'Z';};
+  for(let i=0;i<5;i++){const part=Math.max(0,Math.min(1,v-i)),id='st'+clips++,c=make('clipPath',{id});c.append(make('rect',{x:5+i*50,y:0,width:40*part,height:44}));star.append(c,make('path',{d:d(i),fill:color,'clip-path':'url(#'+id+')'}),make('path',{d:d(i),fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round'}));}
+  return star;
+}
+function compare(){
+  finish();stopAll();hush();theme=null;press('compare');kids.forEach(k=>k.g.classList.remove('dim'));voices=kids.filter(k=>k.q>=0);setHands(voices);
+  const list=el('div','versus');AVERAGES.forEach(([name,v],i)=>{const row=el('div',i?'':'me'),stars=starRow(v,i?'#e9ece4':'#f5d27c');stars.style.animationDelay=.25+i*.4+'s';row.append(el('span','',name),stars,el('b','',v.toFixed(2)));list.append(row);});
+  write('How does he compare?',el('p','line','Average rating across all six classes, out of 5'),list);
+}
+function term(s){
+  finish();stopAll();hush();theme=null;press(null,s);const [name,,n,r]=S[s],f=el('div','facts4');
+  const star=starRow(r[0],'#f5d27c');
+  f.append(stat(r[0].toFixed(2),'overall'),stat(r[1].toFixed(2),'planning'),stat(r[2].toFixed(2),'feedback'),stat(r[3].toFixed(2),'support'));
+  write(name,star,el('p','line',n+' students in '+course(s)+', rated out of 5'),f);
+  voices=kids.filter(k=>k.sec===s&&k.q>=0);kids.forEach(k=>k.g.classList.toggle('dim',k.sec!==s));setHands(voices);
+}
+for(const q in NAMES){const b=el('button','chip',NAMES[q]);b.type='button';b.dataset.q=q;b.onclick=()=>ask(q);$('#ask').append(b);}
+{const b=el('button','chip','How does he compare?');b.type='button';b.dataset.q='compare';b.onclick=compare;$('#ask').append(b);}
+S.forEach((s,i)=>{const b=el('button','',s[0]+(s[1]===650?', OR II':''));b.type='button';b.dataset.s=i;b.style.setProperty('--c',s[1]===650?'#b9cdea':'#a9dccb');b.onclick=()=>term(i);$('#tray').append(b);});
+{const b=el('button','','Everyone');b.type='button';b.dataset.s='all';b.onclick=()=>{finish();welcome();};$('#tray').append(b);}
+
+/* ---------- professor ---------- */
+$('#prof').innerHTML=`<svg viewBox="0 0 150 330" aria-hidden="true"><path d="M52 206L48 318M88 206L94 318" stroke="#26323a" stroke-width="25" stroke-linecap="round"/><path d="M34 324h25M84 324h27" stroke="#14232c" stroke-width="12" stroke-linecap="round"/><path d="M33 130C31 110 48 101 70 101S109 110 107 130L103 214H37Z" fill="#fbfaf4" stroke="#14232c" stroke-width="2.5"/><path d="M58 102L70 121L82 102" fill="#e8b98f" stroke="#14232c" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 128C24 152 24 172 34 196" stroke="#14232c" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M37 128C24 152 24 172 34 196" stroke="#e8b98f" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M36 126C30 136 27 144 27 152" stroke="#14232c" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M36 126C30 136 27 144 27 152" stroke="#fbfaf4" stroke-width="19" stroke-linecap="round" fill="none"/><g class="wave"><path d="M103 126L124 100L132 62" stroke="#14232c" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M103 126L124 100L132 62" stroke="#e8b98f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M102 127L116 110" stroke="#14232c" stroke-width="24" stroke-linecap="round"/><path d="M102 127L116 110" stroke="#fbfaf4" stroke-width="19" stroke-linecap="round"/><circle cx="133" cy="54" r="10" fill="#e8b98f" stroke="#14232c" stroke-width="2.5"/><rect x="127" y="34" width="6" height="17" rx="2.5" fill="#fff" stroke="#14232c" stroke-width="1.6" transform="rotate(12 130 42)"/></g><rect x="61" y="86" width="18" height="20" fill="#dba87c"/><path d="M41 60C36 20 104 20 99 60C106 64 100 76 97 74C93 98 47 98 43 74C40 76 34 64 41 60Z" fill="#e8b98f" stroke="#14232c" stroke-width="2.5"/><path d="M43 66C45 100 95 100 97 66C92 78 82 77 70 77S48 78 43 66Z" fill="#241a16"/><path d="M60 84Q70 91 80 84" stroke="#f7e6d6" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M38 58C28 30 42 12 58 16C66 6 92 8 97 22C110 28 106 46 101 58C98 46 92 41 84 37C70 44 50 40 44 44C42 48 40 52 38 58Z" fill="#241a16"/><path d="M50 50q6-4 12 0M78 50q6-4 12 0" stroke="#241a16" stroke-width="3.4" stroke-linecap="round" fill="none"/><g><circle cx="57" cy="59" r="5" fill="#fff"/><circle cx="83" cy="59" r="5" fill="#fff"/><circle class="pp" cx="57" cy="59" r="3" fill="#241a16"/><circle class="pp" cx="83" cy="59" r="3" fill="#241a16"/></g></svg>`;
+$('#prof').onclick=()=>{finish();const p=$('#prof');p.classList.add('hi');setTimeout(()=>p.classList.remove('hi'),2200);if(!calm)kids.forEach(k=>setTimeout(()=>{k.g.classList.add('hello');setTimeout(()=>k.g.classList.remove('hello'),1500);},k.x*.8+k.r*30));};
+
+/* ---------- everyone watches the pointer, and blinks ---------- */
+let mouse=null,moving=0;
+function look(){
+  moving=0;const box=$('#seats').getBoundingClientRect(),k=box.width/$('#seats').viewBox.baseVal.width;
+  for(const kid of kids){let t='';if(mouse){const dx=mouse[0]-box.left-kid.x*k,dy=mouse[1]-box.top-(kid.y-5)*k,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/40)*.95;t=`translate(${(dx/d*m).toFixed(2)} ${(dy/d*m).toFixed(2)})`;}for(const p of kid.g.pupils)p.setAttribute('transform',t);}
+  const pb=$('#prof').getBoundingClientRect();if(pb.width)for(const p of $$('.pp')){if(!mouse)continue;const dx=mouse[0]-pb.left-pb.width*.47,dy=mouse[1]-pb.top-pb.height*.18,d=Math.hypot(dx,dy)||1;p.setAttribute('transform',`translate(${(dx/d*2).toFixed(2)} ${(dy/d*2).toFixed(2)})`);}
+}
+if(!calm){addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY];if(!moving)moving=requestAnimationFrame(look);},{passive:true});
+  setInterval(()=>{if(document.hidden)return;for(let i=0;i<5;i++){const g=kids[Math.floor(Math.random()*kids.length)].g;g.classList.add('blink');setTimeout(()=>g.classList.remove('blink'),130);}},700);}
+
+/* ---------- the room fills up, one semester at a time ---------- */
+let arriving=false;
+function finish(){if(arriving){arriving=false;welcome();}}
+function arrive(){
+  if(calm)return welcome();arriving=true;let done=0,t=350;const order=[0,1,2,3,4,5];
+  order.forEach(s=>{const group=kids.filter(k=>k.sec===s).sort((a,b)=>b.r-a.r||a.x-b.x);
+    later(()=>{const line=el('p','line');line.append(el('b','',done),' students so far');line.id='sofar';write(S[s][0],line,el('p','line',course(s)));press(null,s);},t);
+    group.forEach((k,i)=>later(()=>{k.g.classList.remove('out');done++;const b=$('#sofar b');if(b)b.textContent=done;},t+120+i*20));t+=950;});
+  later(()=>{if(arriving){arriving=false;welcome();}},t+250);
+}
+seat();
+if(location.hash==='#evaluations'){welcome();}else arrive();
+small.addEventListener('change',()=>{stopAll();arriving=false;seat();welcome();});
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;if(speaking>=0)speak(speaking);}});
+
 </script>
 <footer class="site-footer">
   <div>Wichita, KS &middot; <a href="mailto:ahbassaleh@shockers.wichita.edu">ahbassaleh@shockers.wichita.edu</a></div>
