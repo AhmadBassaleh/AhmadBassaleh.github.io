@@ -1,0 +1,16 @@
+#scene{display:block;width:100%;height:clamp(290px,44vw,470px);cursor:grab;touch-action:pan-y}
+#scene:active{cursor:grabbing}#scene:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
+.views{display:flex;flex-wrap:wrap;gap:.4rem}.lab .views button{padding:.3rem .65rem;font-size:.84rem}
+.info{padding:.6rem 1rem;border-top:1px solid var(--line);font-size:.86rem;color:#39494d;min-height:2.6rem;font-variant-numeric:tabular-nums}
+#trucks select{font:500 .88rem var(--font-body);padding:.3rem .5rem;border:1px solid #858b85;border-radius:4px;background:#fff;color:var(--ink)}
+.size-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.6rem}
+.size-grid label{font-size:.8rem}.size-grid .wide{grid-column:1/-1}
+.size-grid input{width:100%;font:400 .92rem var(--font-body);padding:.45rem .5rem;margin-top:.2rem;border:1px solid #858b85;border-radius:4px;background:#fff;color:var(--ink)}
+.box-scroll{max-height:470px;overflow:auto}.lab .box-scroll thead th{position:sticky;top:0;background:var(--paper-raised);z-index:1;white-space:nowrap}
+.lab .box-scroll th,.lab .box-scroll td{padding:.35rem .35rem}.lab .box-scroll td input{min-width:4.3rem}
+.box-name{display:flex;align-items:center;gap:.5rem}.box-name i{flex:none;width:12px;height:12px;border-radius:3px}.lab .box-name input{min-width:8.5rem}
+.lab .tick{text-align:center}.lab .box-scroll .tick input{width:1.05rem;min-width:0;height:1.05rem;accent-color:var(--teal)}
+.row-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.paste-box{margin-top:1rem;font-size:.92rem}.paste-box summary{cursor:pointer;font-weight:600}.paste-box label{display:block;margin:.6rem 0 .4rem;color:#39494d}
+.paste-box textarea{display:block;width:100%;font:400 .92rem/1.5 var(--font-body);padding:.6rem;border:1px solid #858b85;border-radius:4px;background:#fff;color:var(--ink);margin-bottom:.6rem}
+@media(max-width:700px){.size-grid input,.lab .box-scroll td input,.paste-box textarea{font-size:16px}}
