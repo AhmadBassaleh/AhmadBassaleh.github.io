@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Solve the knapsack problem in your browser. Slide the capacity, watch items move into the van, and compare greedy, dynamic programming and branch and bound.">
+<meta name="description" content="Find the most valuable load you can carry. Enter or paste your packages, set the capacity and get a proven best packing in your browser.">
 <title>Knapsack — Ahmad Bassaleh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="lab/lab.css">
-<link rel="stylesheet" href="lab/knapsack.css">
+<link rel="stylesheet" href="lab/knapsack.css?v=3">
 <link rel="canonical" href="https://ahmadbassaleh.github.io/knapsack.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmad Bassaleh">
 <meta property="og:title" content="Knapsack — Ahmad Bassaleh">
-<meta property="og:description" content="Solve the knapsack problem in your browser. Slide the capacity, watch items move into the van, and compare greedy, dynamic programming and branch and bound.">
+<meta property="og:description" content="Find the most valuable load you can carry. Enter or paste your packages, set the capacity and get a proven best packing in your browser.">
 <meta property="og:url" content="https://ahmadbassaleh.github.io/knapsack.html">
 <meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
 <meta property="og:image:alt" content="Ahmad Bassaleh">
@@ -26,64 +26,58 @@
 <main id="content">
   <div class="crumb"><a href="projects.html">← Optimization Lab</a></div>
   <h1>Knapsack</h1>
-  <p class="lede">A van can only carry so much. Choose the packages that earn the most. Slide the capacity to see the best packing change, or click or tap a package to move it yourself.</p>
+  <p class="lede">Enter your packages and how much you can carry, and get the most valuable load. Click or tap a package to move it yourself.</p>
   <div class="bench">
     <div class="stage">
       <div class="stage-top"><strong id="title"></strong><span id="titleValue"></span></div>
-      <div class="cap-row"><label for="cap">Van capacity</label><input type="range" id="cap" min="0" max="40" value="25"><output id="capText" for="cap"></output></div>
       <div class="yard-wrap"><div class="yard" id="yard"><div class="yard-head">Packages</div><div id="vanText"></div><div id="van"><span id="free"></span></div></div></div>
-      <div class="scale">Less value per kg <span><i style="background:#dcebe5"></i><i style="background:#b5d6cb"></i><i style="background:#7fb5a5"></i><i style="background:#3f8474"></i><i style="background:#14493f"></i></span> more value per kg</div>
       <div class="player" id="player" hidden><button type="button" id="play">Replay</button><input type="range" id="step" min="0" value="0" aria-label="Solution step"><output id="stepText"></output></div>
     </div>
     <div class="controls">
       <fieldset>
         <label class="lab-label" for="set">Packages</label>
-        <select id="set"><option value="van">Delivery van, 12 packages</option><option value="trap">Where greedy goes wrong</option><option value="10">Random, 10 packages</option><option value="16">Random, 16 packages</option><option value="24">Random, 24 packages</option></select>
+        <select id="set"><option value="van">Example, 12 packages</option><option value="20">Random, 20 packages</option><option value="40">Random, 40 packages</option><option value="empty">Start empty</option><option value="own">My packages</option></select>
         <button type="button" id="shuffle" style="width:100%;margin-top:.6rem" hidden>New packages</button>
-        <p class="hint">Block height shows weight.</p>
+        <p class="hint">Edit, add or paste packages below.</p>
+      </fieldset>
+      <fieldset>
+        <label class="lab-label" for="capNumber">Capacity (kg)</label>
+        <input type="number" id="capNumber" min="0" step="any" value="23">
+        <input type="range" id="cap" min="0" max="40" value="23" aria-label="Capacity slider">
       </fieldset>
       <fieldset>
         <legend>Method</legend>
-        <label class="choice"><input type="radio" name="method" value="greedy"><span>Greedy<small>Pack the best value per kg first</small></span></label>
-        <label class="choice"><input type="radio" name="method" value="dp" checked><span>Dynamic programming<small>Exact, builds the answer item by item</small></span></label>
-        <label class="choice"><input type="radio" name="method" value="bnb"><span>Branch and bound<small>Exact, skips choices that cannot win</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="greedy"><span>Greedy<small>Quick estimate, not always the best</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="dp" checked><span>Dynamic programming<small>Exact, best for whole-number weights</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="bnb"><span>Branch and bound<small>Exact, best for large capacities</small></span></label>
       </fieldset>
-      <button type="button" class="go" id="solve">Solve step by step</button>
+      <button type="button" id="solve" style="width:100%">Show the steps</button>
       <p class="status-line" id="status" role="status" aria-live="polite"></p>
     </div>
   </div>
   <div class="readout">
     <div><b id="rValue">–</b>value packed</div>
-    <div><b id="rWeight">–</b>weight used</div>
-    <div><b id="rGap">–</b>below the best possible</div>
-    <div><b id="rBound">–</b>upper bound, if packages could be split</div>
+    <div><b id="rWeight">–</b><span id="rWeightText">packed</span></div>
+    <div><b id="rCount">–</b>packages loaded</div>
+    <div><b id="rGap">–</b><span id="rGapText">below the best possible</span></div>
   </div>
-  <section class="box"><h2>Best value for every capacity</h2>
-    <p>Click the chart to set the capacity. Flat stretches are extra capacity that earns nothing.</p>
-    <div class="legend"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#0a7a66" stroke-width="3"/></svg>Best possible</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#b87a16" stroke-width="3" stroke-dasharray="5 3"/></svg>Greedy</span></div>
-    <p class="readline" id="curveText"></p>
-    <svg id="curve" role="img" aria-label="Best and greedy value for each van capacity"></svg><p class="axis-note">Van capacity (kg)</p>
-    <details class="sub-details"><summary>View as a table</summary><div class="scroll"><table><thead><tr><th>Capacity</th><th>Best</th><th>Greedy</th></tr></thead><tbody id="curveRows"></tbody></table></div></details>
+  <section class="box"><h2>Packages</h2><p id="itemCount"></p>
+    <div class="scroll item-scroll"><table><thead><tr><th>Name</th><th>Weight (kg)</th><th>Value ($)</th><th>Packed</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+    <div class="row-actions"><button type="button" id="add">Add a package</button><button type="button" id="download">Download packing list</button></div>
+    <details id="pasteBox" class="paste-box"><summary>Paste a list from Excel</summary><label for="paste">One package per line: name, weight, value. This replaces the current list.</label><textarea id="paste" rows="6" placeholder="Laptops, 5, 95&#10;Coffee, 4, 52"></textarea><button type="button" id="usePaste">Use this list</button> <span id="pasteText" class="status-line bad" role="alert"></span></details>
   </section>
-  <section class="box" id="gridBox"><h2>How dynamic programming got there</h2>
-    <p>Each row adds one package. Each cell is the most value possible with that much capacity. The outlined cells trace the chosen packages back from the answer.</p>
-    <div class="scroll" id="gridScroll"><canvas id="grid" role="img" aria-label="Dynamic programming table"></canvas></div><p class="readline" id="gridText" style="margin-top:.6rem"></p>
-  </section>
-  <div class="cols">
-    <section class="box"><h2>Compare the methods</h2><p>All three run every time you change something.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Value</th><th>Gap</th><th>Work</th></tr></thead><tbody id="compare"></tbody></table></div></section>
-    <details class="box"><summary>Edit packages</summary><p id="itemCount"></p><div class="scroll"><table><thead><tr><th>Name</th><th>Weight (kg)</th><th>Value ($)</th><th></th></tr></thead><tbody id="items"></tbody></table></div><button type="button" id="add" style="margin-top:.8rem">Add a package</button></details>
-  </div>
+  <section class="box"><h2>Compare the methods</h2><div class="scroll"><table><thead><tr><th>Method</th><th>Value</th><th>Gap</th><th>Work</th></tr></thead><tbody id="compare"></tbody></table></div></section>
   <details class="box"><summary>See the math</summary>
     <p>Let <i>x<sub>i</sub></i> be 1 if package <i>i</i> goes in the van, with value <i>v<sub>i</sub></i> and weight <i>w<sub>i</sub></i>. <i>W</i> is the capacity.</p>
     <div class="math"><div>maximize &nbsp; Σ<sub>i</sub> v<sub>i</sub> x<sub>i</sub></div><div>Σ<sub>i</sub> w<sub>i</sub> x<sub>i</sub> ≤ W</div><div>x<sub>i</sub> ∈ {0, 1}</div></div>
     <p><strong>Greedy</strong> sorts by v<sub>i</sub> / w<sub>i</sub> and packs whatever still fits. It is fast but can miss the best packing, because it never looks back.</p>
     <p><strong>Dynamic programming</strong> stores the best value f(k, c) using only the first k packages and capacity c:</p>
     <div class="math"><div>f(k, c) = max { f(k−1, c), &nbsp; v<sub>k</sub> + f(k−1, c − w<sub>k</sub>) } &nbsp;&nbsp; if w<sub>k</sub> ≤ c</div><div>f(k, c) = f(k−1, c) &nbsp;&nbsp; otherwise</div></div>
-    <p>It fills about n × W cells, so it is exact and quick when the capacity is a modest whole number. The last row gives the best value for every capacity, which is the line in the chart above.</p>
+    <p>It fills about n × W cells, so it is exact and quick when the capacity is a modest whole number. Weights with decimals are scaled up to whole numbers first, and very large tables switch to branch and bound.</p>
     <p><strong>Branch and bound</strong> tries packing or leaving each package. At each point it computes an upper bound by letting packages be split (0 ≤ x<sub>i</sub> ≤ 1). If that bound cannot beat the best packing found so far, the whole branch is dropped.</p>
   </details>
 </main>
-<script type="module" src="lab/knapsack-app.mjs?v=1"></script>
+<script type="module" src="lab/knapsack-app.mjs?v=3"></script>
 <script>
 const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
 function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
