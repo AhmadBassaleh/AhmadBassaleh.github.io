@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="lab/lab.css">
-<link rel="stylesheet" href="lab/ev.css?v=1">
+<link rel="stylesheet" href="lab/ev.css?v=2">
 <link rel="canonical" href="https://ahmadbassaleh.github.io/ev-fleet.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmad Bassaleh">
@@ -38,21 +38,21 @@
     <div class="controls">
       <fieldset>
         <label class="battery-label" for="battery"><span class="lab-label">Battery</span><output id="batteryText"></output></label>
-        <input type="range" id="battery" min="40" max="200" step="1" value="89">
+        <input type="range" id="battery" min="20" max="150" step="1" value="34">
         <label class="choice"><input type="checkbox" id="cold"><span>Cold day<small>Uses 35% more energy per mile</small></span></label>
       </fieldset>
       <fieldset><legend>Fleet</legend>
-        <div class="duo"><label>Vans<input type="number" id="vans" min="1" max="8" step="1" value="3"></label><label>Load limit (lb)<input type="number" id="capacity" min="1" value="3000"></label><label>Depot opens<input type="time" id="open" value="06:30"></label><label>Depot closes<input type="time" id="close" value="19:30"></label></div>
+        <div class="duo"><label>Vans<input type="number" id="vans" min="1" max="8" step="1" value="2"></label><label>Load limit (lb)<input type="number" id="capacity" min="1" value="3000"></label><label>Depot opens<input type="time" id="open" value="07:30"></label><label>Depot closes<input type="time" id="close" value="13:30"></label></div>
       </fieldset>
       <details class="more-set"><summary>Energy and costs</summary>
-        <div class="duo"><label>kWh per mile<input type="number" id="perMile" min="0.01" step="any" value="0.56"></label><label>Keep in reserve (%)<input type="number" id="reserve" min="0" max="70" step="any" value="10"></label><label>Van’s fastest charge (kW)<input type="number" id="vanKw" min="1" step="any" value="120"></label><label>Depot power ($/kWh)<input type="number" id="depotPrice" min="0" step="any" value="0.13"></label><label>Driver ($/hour)<input type="number" id="wage" min="0" step="any" value="25"></label><label>Diesel ($/gallon)<input type="number" id="diesel" min="0" step="any" value="3.7"></label><label>Diesel van (mpg)<input type="number" id="mpg" min="1" step="any" value="17"></label><label>Search time<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="20">20 seconds</option></select></label></div>
+        <div class="duo"><label>kWh per mile<input type="number" id="perMile" min="0.01" step="any" value="0.56"></label><label>Keep in reserve (%)<input type="number" id="reserve" min="0" max="70" step="any" value="10"></label><label>Van’s fastest charge (kW)<input type="number" id="vanKw" min="1" step="any" value="115"></label><label>Depot power ($/kWh)<input type="number" id="depotPrice" min="0" step="any" value="0.13"></label><label>Driver ($/hour)<input type="number" id="wage" min="0" step="any" value="25"></label><label>Diesel ($/gallon)<input type="number" id="diesel" min="0" step="any" value="3.7"></label><label>Diesel van (mpg)<input type="number" id="mpg" min="1" step="any" value="17"></label><label>Search time<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="20">20 seconds</option></select></label></div>
       </details>
       <button type="button" class="go" id="solve">Plan the charging</button>
       <p class="status-line" id="status" role="status" aria-live="polite"></p>
       <p class="hint">Locations are sent to the public OSRM service to look up roads.</p>
     </div>
   </div>
-  <div class="reach" id="reach" hidden><p><strong>Out of reach: <span id="reachText"></span></strong><span id="reachWhy"></span></p><button type="button" id="find">Find the best place for a charger</button></div>
+  <div class="reach" id="reach" hidden><p><strong><span id="reachHead"></span><span id="reachText"></span></strong><span id="reachWhy"></span></p><button type="button" id="find">Find the best place for a charger</button></div>
   <div class="readout">
     <div><b id="rServed">–</b><span id="rServedText"></span></div>
     <div><b id="rOut">–</b><span id="rOutText"></span></div>
@@ -71,10 +71,10 @@
     <div class="math"><div>minimize &nbsp; driver time cost + depot energy cost + public charging cost</div><div>Σ<sub>j</sub> x<sub>ij</sub> = 1 &nbsp;&nbsp; for every stop i that is served</div><div>y<sub>j</sub> ≤ y<sub>i</sub> + q<sub>i</sub> − h d<sub>ij</sub> + M (1 − x<sub>ij</sub>)</div><div>y<sub>i</sub> ≥ R, &nbsp;&nbsp; y<sub>i</sub> + q<sub>i</sub> ≤ 0.8 B &nbsp; when charging at i</div><div>t<sub>i</sub> + s<sub>i</sub> + 5 + q<sub>i</sub> / power<sub>i</sub> + τ<sub>ij</sub> ≤ t<sub>j</sub> + M (1 − x<sub>ij</sub>) &nbsp;&nbsp; at a charger</div><div>open<sub>i</sub> ≤ t<sub>i</sub> ≤ close<sub>i</sub>, &nbsp;&nbsp; Σ load ≤ van limit</div></div>
     <p>Serving a stop always comes before saving money. The planner removes groups of stops and puts them back where they cost least, sometimes keeping a worse plan to escape dead ends. For each order of stops, a labeling search picks the chargers and how much to charge. A separate check verifies every rule before a finished plan is shown. The answer is very good but not proven to be the best possible.</p>
     <p>“Without charging” plans the same day as if the vans were diesel, then follows the battery along those routes. Vans leave the depot full, public charging stops at 80%, and each charging stop adds 5 minutes to plug in.</p>
-    <p>The example uses 89 kWh, the usable battery of a <a href="https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2025/specs/2025-Transit-Technical-Specs.pdf">2025 Ford E-Transit</a>, and public fast chargers named in the <a href="https://www.ksdot.gov/home/showpublisheddocument/13905/638943902515354033">Kansas DOT charging plan</a>. Charger positions are approximate, the deliveries are invented, and prices and charging speeds are assumptions you can change. It does not model queues at chargers, hills, wind or cargo weight. Check a charger’s status before relying on it.</p>
+    <p>The example uses a small 34 kWh battery so you can see vans run short on local routes. A <a href="https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2025/specs/2025-Transit-Technical-Specs.pdf">2025 Ford E-Transit</a> has 89 kWh, so move the slider to compare. The example uses public fast chargers named in the <a href="https://www.ksdot.gov/home/showpublisheddocument/13905/638943902515354033">Kansas DOT charging plan</a>. Charger positions are approximate, the deliveries are invented, and prices and charging speeds are assumptions you can change. It does not model queues at chargers, hills, wind or cargo weight. Check a charger’s status before relying on it.</p>
   </details>
 </main>
-<script type="module" src="lab/ev-app.mjs?v=1"></script>
+<script type="module" src="lab/ev-app.mjs?v=2"></script>
 <script>
 const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
 function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
