@@ -192,7 +192,7 @@ function drawPlane(f,late){
 }
 function initMap(){
   if(map)return;
-  map=L.map('roadMap',{scrollWheelZoom:false});
+  map=L.map('roadMap',{scrollWheelZoom:false,doubleClickZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Routes: <a href="https://project-osrm.org/">OSRM</a>'}).addTo(map);
   layer=L.layerGroup().addTo(map);arrows=L.layerGroup().addTo(map);map.on('zoomend moveend resize',drawArrows);map.setView([37.6872,-97.3375],11);
   map.on('click',e=>addPoint(Math.round(e.latlng.lng*1e6)/1e6,Math.round(e.latlng.lat*1e6)/1e6));

@@ -120,7 +120,10 @@ const units=()=>heterogeneous()?'USD':road()?(objective()==='distance'?'mi':'min
 const coordsKey=()=>JSON.stringify(pts.map(p=>[p.x,p.y]));
 const pointValid=(x,y)=>!road()||(x>=-180&&x<=180&&y>=-85.05&&y<=85.05);
 const precise=n=>Math.round(n*1e6)/1e6;
-function problemError(){const c=config();if(road()&&!network)return 'Build or import a road cost matrix before optimizing.';if(timed()&&!road()&&(!(Number($('minutesPerUnit').value)>0)||!Number.isFinite(Number($('minutesPerUnit').value))))return 'Set a positive travel time per distance unit.';return c.multi?mdInputError(pts,c.multi,costMatrix(),timeData(),c.access):c.fleet?fleetInputError(pts,c.fleet,costMatrix(),timeData(),c.access):inputError(pts,c.capacity,c.vehicles,costMatrix(),timeData());}
+// Road distances are looked up when the solver runs, so other input problems
+// are checked with placeholder travel times until then.
+const needsRoads=()=>road()&&!network;
+function problemError(){const c=config(),time=timeData();if(time&&needsRoads())time.travel=pts.map(()=>pts.map(()=>0));if(needsRoads()&&(pts.length<2||pts.length>25))return pts.length<2?'Click the map to add at least one customer.':'Live road lookups support up to 25 stops in total. Remove some stops or import a road matrix.';if(timed()&&!road()&&(!(Number($('minutesPerUnit').value)>0)||!Number.isFinite(Number($('minutesPerUnit').value))))return 'Set a positive travel time per distance unit.';return c.multi?mdInputError(pts,c.multi,costMatrix(),time,c.access):c.fleet?fleetInputError(pts,c.fleet,costMatrix(),time,c.access):inputError(pts,c.capacity,c.vehicles,costMatrix(),time);}
 function invalidateNetwork(){cancelGeometry();networkEpoch++;network=null;fitPending=false;updateNetworkUI();}
 function updateNetworkUI(){
  $('roadControls').hidden=!road();$('geoMap').hidden=!road();$('map').hidden=road();$('depotMode').hidden=!road();$('geoStatus').hidden=!road();
@@ -129,9 +132,9 @@ function updateNetworkUI(){
  $('colX').textContent=road()?'Lon':'X';$('colY').textContent=road()?'Lat':'Y';
  $('metricCostLabel').textContent=road()?(objective()==='distance'?'Total road distance':'Total driving time'):'Total distance';
  $('metricCostUnit').textContent=road()?(objective()==='distance'?'miles':'minutes'):'distance units';
- $('matrixLabel').textContent=network?'Road costs ready':'Road costs required';
- $('matrixInfo').textContent=network?network.provider+' · '+pts.length+' stops · '+(network.retrieved||'imported'):'Locations changed. Build or import the directed matrix.';
- $('buildMatrix').disabled=fetching;$('exportMatrix').disabled=!network;updateTimingUI();updateFleetUI();
+ $('matrixLabel').textContent=network?'Road distances ready':fetching?'Looking up roads…':'Road distances';
+ $('matrixInfo').textContent=network?network.provider+' · '+pts.length+' stops · '+(network.retrieved||'imported'):'Looked up automatically when you run.';
+ $('buildMatrix').disabled=fetching;$('topSolve').disabled=fetching;$('exportMatrix').disabled=!network;updateTimingUI();updateFleetUI();
 }
 function routeLabel(r,i){return road()?fmt(routeDistance(r,pts,network.distance,home(i)),1)+' mi · '+fmt(routeDistance(r,pts,network.duration,home(i)),1)+' min':fmt(routeDistance(r,pts,null,home(i)),1)+' units';}
 function setMode(){
@@ -139,7 +142,7 @@ function setMode(){
  $('instance').innerHTML=road()?'<option value="wichita">Wichita · 8 customers</option><option value="blank">Start empty plan</option><option value="custom">Custom locations</option>':'<option value="cluster">Clustered · 16 customers</option><option value="random">Random · 20 customers</option><option value="small">Small · 7 customers</option><option value="custom">Custom instance</option>';
  updateNetworkUI();setInstance(road()?'wichita':'cluster');setPlacement(null);renderFleetTypes();
 }
-function setPlacement(v){placement=v;addMode=v==='customer';$('addMode').textContent=v==='customer'?'Cancel add':'+ Add stop';$('depotMode').textContent=v==='depot'?'Cancel depot':multiEnabled()?'Set primary depot':'Set depot';$('addDepot').textContent=v==='addDepot'?'Cancel depot':'+ Depot';$('mapHint').textContent=v?'Click map to '+(v==='depot'?'set the depot':v==='addDepot'?'place a new depot':'place a customer'):'Click a stop to edit information';$('map').style.cursor=v?'crosshair':'pointer';$('geoMap').classList.toggle('crosshair',!!v);}
+function setPlacement(v){placement=v;addMode=v==='customer';$('addMode').textContent=v==='customer'?'Cancel add':'+ Add stop';$('depotMode').textContent=v==='depot'?'Cancel depot':multiEnabled()?'Set primary depot':'Set depot';$('addDepot').textContent=v==='addDepot'?'Cancel depot':'+ Depot';$('mapHint').textContent=v?'Click map to '+(v==='depot'?'set the depot':v==='addDepot'?'place a new depot':'place a customer'):'Click the map to add a customer. Drag a stop to move it.';$('map').style.cursor='crosshair';$('geoMap').classList.add('crosshair');}
 function placeDepot(x,y,name){if(!pointValid(x,y))return;pts[0]={...pts[0],x:precise(x),y:precise(y),name:name||'Depot'};$('instance').value='custom';invalidateNetwork();selected=0;updateInstance();setPlacement(null);}
 
 const coord=(v)=>Math.round(v*10)/10;
@@ -161,7 +164,7 @@ function setInstance(type){if(type==='custom')return;setPlacement(null);if(road(
 function updateInfo(){updateAccessUI();const c=config(),total=customerIds().reduce((a,i)=>a+pts[i].demand,0),fleet=fleetCapacity(),pct=fleet>0?100*total/fleet:Infinity;
  $('instanceInfo').textContent=(multiEnabled()?depotIds().length+' depots · ':'')+customerCount()+' customers · '+fmt(total,0)+' total demand';
  $('capacityPct').textContent=Number.isFinite(pct)?fmt(pct,0)+'%':'—';$('capacityBar').style.width=Math.min(100,pct)+'%';$('capacityBar').style.background=pct>100?'#cc5747':'#2b9b88';
- const err=problemError();if(err)status(err,'error');else if(!running&&!result)status('Ready to optimize.','');
+ const err=problemError();if(err)status(err,'error');else if(!running&&!fetching&&!result)status(needsRoads()?'Stops changed. Road distances will be looked up when you run.':'Ready to optimize.','');
 }
 function status(s,type=''){$('status').textContent=s;$('status').className='status '+type;}
 function elapsed(){return activeRun?(performance.now()-activeRun.started)/1000:0;}
@@ -186,8 +189,10 @@ function cancel(){
  else result={method:c.method,status:'Stopped · no feasible solution yet',runtime:t,routes:null,verified:false};
  finish();renderResults();status(inc?'Stopped. Best verified solution retained.':'Stopped before a feasible solution was found.',inc?'good':'');autoRoadShapes();
 }
-function run(){
- if(running)return;const c=config(),err=problemError();
+async function run(){
+ if(running||fetching)return;
+ if(needsRoads()){const early=problemError();if(early){status(early,'error');return;}if(!await buildMatrix())return;}
+ const c=config(),err=problemError();
  if(err){status(err,'error');return;}
  if(!Number.isSafeInteger(c.seconds)||c.seconds<1||!Number.isInteger(c.seed)||c.seed<0||c.seed>1000000000){status('Enter a positive whole number of seconds and an integer seed from 0 to 1,000,000,000.','error');return;}
  if(c.method==='mip'&&customerCount()>40){status('Limit MIP runs to 40 customers in this browser demo. SA supports up to 100.','error');return;}
@@ -261,7 +266,7 @@ $('solve').onclick=run;$('topSolve').onclick=()=>{if(running)cancel();else{run()
 document.querySelectorAll('input[name=method]').forEach(v=>v.onchange=()=>{clearResult();updateInfo();});
 $('mode').onchange=setMode;$('objective').onchange=()=>{clearResult();updateNetworkUI();updateInfo();};
 function nextId(){let n=1;while(pts.some(p=>p.id==='C'+n))n++;return 'C'+n;}
-function addPoint(x,y,name){if(customerCount()>=100){status('This demo supports up to 100 customers.','error');return;}if(!pointValid(x,y)){status('Coordinates outside map range.','error');return;}pts.push({id:nextId(),x:road()?precise(x):coord(x),y:road()?precise(y):coord(y),demand:5,...(name?{name}:{})});if(road())invalidateNetwork();$('instance').value='custom';selected=pts.length-1;updateInstance();selectCustomer(selected);}
+function addPoint(x,y,name){if(customerCount()>=100){status('This demo supports up to 100 customers.','error');return;}if(!pointValid(x,y)){status('Coordinates outside map range.','error');return;}pts.push({id:nextId(),x:road()?precise(x):coord(x),y:road()?precise(y):coord(y),demand:5,...(name?{name}:{})});if(road())invalidateNetwork();$('instance').value='custom';selected=pts.length-1;const note=coverDemand();updateInstance();if(note)status(note,'good');}
 function addDepot(x,y,name){
  if(!multiEnabled()||depotIds().length>=8){status('Enable multiple depots (maximum 8).','error');return;}
  if(!pointValid(x,y)){status('Invalid coordinates.','error');return;}
@@ -270,12 +275,13 @@ function addDepot(x,y,name){
  if(road())invalidateNetwork();$('instance').value='custom';selected=pts.length-1;updateInstance();selectCustomer(selected);
 }
 $('addDepot').onclick=()=>setPlacement(placement==='addDepot'?null:'addDepot');
-$('addRow').onclick=()=>road()?setPlacement('customer'):addPoint(50,50);
+$('addRow').onclick=()=>{setPlacement(null);selected=-1;renderCustomers();$('map').parentNode.scrollIntoView({behavior:'smooth',block:'center'});};
 $('addMode').onclick=()=>setPlacement(placement==='customer'?null:'customer');
 $('depotMode').onclick=()=>setPlacement(placement==='depot'?null:'depot');
 $('resetView').onclick=()=>{selectedRoute=-1;selected=-1;fitPending=true;drawMap();renderRouteTable();renderCustomers();};
-function selectCustomer(i){selected=i;drawMap();renderCustomers();const row=$('customers').children[i];if(row)row.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function selectCustomer(i){selected=i;drawMap();renderCustomers();}
 function renderCustomers(){
+ renderStopCard();
  const header=$('customerHeader');header.querySelectorAll('.access-col').forEach(el=>el.remove());
  if(siteEnabled())fleetTypes.forEach((f,i)=>{const th=document.createElement('th');th.scope='col';th.className='access-col';th.textContent=f.name||('Type '+(i+1));th.title='Customer access · '+th.textContent;header.insertBefore(th,header.lastElementChild);});
  const tbody=$('customers');tbody.replaceChildren();pts.forEach((p,i)=>{const tr=document.createElement('tr');tr.classList.toggle('depot-row',isDepot(i));if(i===selected)tr.classList.add('highlight');
@@ -300,7 +306,7 @@ function renderCustomers(){
    box.onchange=()=>{const deny=new Set(p.blockedTypes||[]);if(box.checked)deny.delete(j);else deny.add(j);p.blockedTypes=[...deny];state.textContent=box.checked?'✓':'–';label.title=box.checked?'Allowed':'Prohibited';$('instance').value='custom';clearResult();updateInfo();};
    label.append(box,state);td.append(label);tr.append(td);
  });
- const td=document.createElement('td');if(i){const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Delete '+p.id);b.onclick=()=>{pts.splice(i,1);if(road())invalidateNetwork();selected=-1;$('instance').value='custom';updateInstance();};td.append(b);}tr.append(td);tbody.append(tr);});}
+ const td=document.createElement('td');if(i){const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Delete '+p.id);b.onclick=()=>removePoint(i);td.append(b);}tr.append(td);tbody.append(tr);});}
 function canvasSetup(canvas){const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:rect.width,h:rect.height};}
 function drawMap(){if(road()){drawGeo();return;}const {ctx,w,h}=canvasSetup($('map'));if(w<10||h<10)return;ctx.clearRect(0,0,w,h);
  const minX=Math.min(0,...pts.map(p=>p.x)),maxX=Math.max(100,...pts.map(p=>p.x)),minY=Math.min(0,...pts.map(p=>p.y)),maxY=Math.max(100,...pts.map(p=>p.y));
@@ -319,8 +325,44 @@ function drawMap(){if(road()){drawGeo();return;}const {ctx,w,h}=canvasSetup($('m
  else{ctx.beginPath();ctx.arc(x,y,selected===i?7:5.5,0,Math.PI*2);ctx.fillStyle=routeBy.has(i)?colors[routeBy.get(i)%colors.length]:'#409a9a';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();if(selected===i){ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.strokeStyle='#17394d';ctx.lineWidth=1;ctx.stroke();}}
  ctx.fillStyle='#304b5b';ctx.font=(isDepot(i)?'bold ':'')+'10px system-ui';ctx.fillText(p.id,x+9,y-7);ctx.globalAlpha=1;});
 }
-$('map').onclick=e=>{if(!transform)return;const rect=$('map').getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,{s,ox,oy}=transform;if(placement==='addDepot'){addDepot((x-ox)/s,(oy-y)/s);setPlacement(null);return;}if(addMode){addPoint((x-ox)/s,(oy-y)/s);setPlacement(null);return;}
- let best=-1,dist=15;pts.forEach((p,i)=>{const d=Math.hypot(ox+p.x*s-x,oy-p.y*s-y);if(d<dist){best=i;dist=d;}});if(best>=0)selectCustomer(best);};
+const canvasPoint=e=>{const rect=$('map').getBoundingClientRect(),{s,ox,oy}=transform,px=e.clientX-rect.left,py=e.clientY-rect.top;return {x:(px-ox)/s,y:(oy-py)/s,px,py};};
+function canvasHit(px,py){let best=-1,dist=15;const {s,ox,oy}=transform;pts.forEach((p,i)=>{const d=Math.hypot(ox+p.x*s-px,oy-p.y*s-py);if(d<dist){best=i;dist=d;}});return best;}
+let drag=null,dragEnded=0;
+$('map').onpointerdown=e=>{if(!transform||placement)return;const q=canvasPoint(e),i=canvasHit(q.px,q.py);if(i>=0){drag={i,x:e.clientX,y:e.clientY,moved:false,from:[pts[i].x,pts[i].y]};$('map').setPointerCapture(e.pointerId);}};
+$('map').onpointermove=e=>{if(!drag||(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4))return;if(!drag.moved){drag.moved=true;clearResult();}const q=canvasPoint(e);pts[drag.i].x=Math.min(100,Math.max(0,q.x));pts[drag.i].y=Math.min(100,Math.max(0,q.y));drawMap();};
+$('map').onpointerup=()=>{if(!drag)return;const d=drag;drag=null;dragEnded=Date.now();if(d.moved)movePoint(d.i,pts[d.i].x,pts[d.i].y);else selectCustomer(d.i);};
+$('map').onpointercancel=()=>{if(drag?.moved){[pts[drag.i].x,pts[drag.i].y]=drag.from;updateInstance();}drag=null;};
+// Keep the page still while a stop is dragged on a touch screen.
+$('map').addEventListener('touchstart',e=>{if(!transform||placement||e.touches.length!==1)return;const q=canvasPoint(e.touches[0]);if(canvasHit(q.px,q.py)>=0)e.preventDefault();},{passive:false});
+$('map').onclick=e=>{if(!transform||Date.now()-dragEnded<60)return;const q=canvasPoint(e);mapClick(q.x,q.y);};
+function mapClick(x,y){
+ if(placement==='depot')placeDepot(x,y);
+ else if(placement==='addDepot'){addDepot(x,y);setPlacement(null);}
+ else{addPoint(x,y);setPlacement(null);}
+}
+function movePoint(i,x,y){
+ if(!pointValid(x,y)){drawMap();return;}
+ const p=pts[i];p.x=road()?precise(x):coord(x);p.y=road()?precise(y):coord(y);if(!isDepot(i))delete p.name;else if(p.name)p.name='Depot';
+ if(road())invalidateNetwork();$('instance').value='custom';selected=i;updateInstance();
+}
+function removePoint(i){pts.splice(i,1);if(road())invalidateNetwork();selected=-1;$('instance').value='custom';updateInstance();}
+// Small editor on the map for the selected stop.
+function renderStopCard(){
+ const card=$('stopCard'),p=pts[selected];card.hidden=!p;$('mapHint').hidden=!!p;if(!p)return;
+ const depot=isDepot(selected);$('cardTitle').textContent=p.id+(p.name&&p.name!==p.id?' · '+p.name:'');
+ $('cardDemandRow').hidden=depot;$('cardDemand').value=p.demand;$('cardRemove').hidden=selected===0;
+}
+$('cardDemand').onchange=()=>{const p=pts[selected],n=Number($('cardDemand').value);if(!p)return;if(!(n>0)||!Number.isFinite(n)){$('cardDemand').value=p.demand;status('Demand must be a positive number.','error');return;}p.demand=n;$('instance').value='custom';const note=coverDemand();updateInstance();if(note)status(note,'good');};
+$('cardRemove').onclick=()=>{if(selected>0)removePoint(selected);};
+$('cardDetails').onclick=()=>$('customers').children[selected]?.scrollIntoView({block:'center',behavior:'smooth'});
+$('cardClose').onclick=()=>{selected=-1;drawMap();renderCustomers();};
+// With one vehicle type and one depot, add vehicles when new demand no longer fits.
+function coverDemand(){
+ if(heterogeneous()||multiEnabled())return '';
+ const cap=Number($('capacity').value),had=Number($('vehicles').value),total=customerIds().reduce((a,i)=>a+pts[i].demand,0);let k=had;
+ if(!(cap>0)||pts.some(p=>p.demand>cap))return '';while(k<60&&total>cap*k+1e-7)k++;
+ if(k===had)return '';$('vehicles').value=k;return 'Demand no longer fit, so max vehicles was raised to '+k+'.';
+}
 function drawChart(){const {ctx,w,h}=canvasSetup($('chart'));if(w<10||h<10)return;ctx.clearRect(0,0,w,h);const data=history.filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.cost));if(data.length<1){ctx.fillStyle='#8396a2';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('No optimization history yet',w/2,h/2);ctx.textAlign='left';return;}
  const left=45,right=12,top=12,bottom=24,pw=w-left-right,ph=h-top-bottom,lo=data.reduce((v,p)=>Math.min(v,p.cost),Infinity),hi=data.reduce((v,p)=>Math.max(v,p.cost),-Infinity),range=Math.max((hi-lo)*1.2,hi*.025,1),low=lo-range*.1,high=low+range,xt=data.reduce((v,p)=>Math.max(v,p.t),.1),px=t=>left+t/xt*pw,py=c=>top+(high-c)/range*ph;
  ctx.font='10px system-ui';ctx.fillStyle='#7b8d99';ctx.strokeStyle='#e4eaee';for(let i=0;i<4;i++){let yy=top+i*ph/3;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();ctx.fillText(fmt(high-i*range/3,0),3,yy+3);}
@@ -383,7 +425,7 @@ $('exportSolution').onclick=()=>{
  });
  download('routeopt-solution.csv',(road()?'vehicle,sequence,stop'+(multiEnabled()?',home_depot':'')+',lon,lat,demand,route_miles,route_drive_minutes':'vehicle,sequence,stop'+(multiEnabled()?',home_depot':'')+',x,y,demand,route_distance')+(heterogeneous()?',vehicle_type,vehicle_capacity,vehicle_fixed_cost,cost_per_distance_unit,route_total_cost':'')+extra+'\n'+rows.join('\n'),'text/csv');
 };
-$('exportLP').onclick=()=>{const c=config(),err=problemError();if(err){status(err,'error');return;}download(c.multi?'routeopt-mdvrp.lp':c.fleet?(siteEnabled()?(timed()?'routeopt-sdvrptw.lp':'routeopt-sdvrp.lp'):(timed()?'routeopt-hfvrptw.lp':'routeopt-hfvrp.lp')):(timed()?'routeopt-vrptw.lp':'routeopt-cvrp.lp'),c.multi?buildMDLP(pts,c.multi,costMatrix(),timeData(),c.access):c.fleet?buildFleetLP(pts,c.fleet,costMatrix(),timeData(),c.access):buildLP(pts,c.capacity,c.vehicles,costMatrix(),timeData()));};
+$('exportLP').onclick=async()=>{const early=problemError();if(!early&&needsRoads()&&!await buildMatrix())return;const c=config(),err=problemError();if(err){status(err,'error');return;}download(c.multi?'routeopt-mdvrp.lp':c.fleet?(siteEnabled()?(timed()?'routeopt-sdvrptw.lp':'routeopt-sdvrp.lp'):(timed()?'routeopt-hfvrptw.lp':'routeopt-hfvrp.lp')):(timed()?'routeopt-vrptw.lp':'routeopt-cvrp.lp'),c.multi?buildMDLP(pts,c.multi,costMatrix(),timeData(),c.access):c.fleet?buildFleetLP(pts,c.fleet,costMatrix(),timeData(),c.access):buildLP(pts,c.capacity,c.vehicles,costMatrix(),timeData()));};
 $('importButton').onclick=()=>$('importFile').click();
 function parseCSV(line){let cols=[],value='',quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===','&&!quoted){cols.push(value.trim());value='';}else value+=ch;}cols.push(value.trim());return cols;}
 $('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)return;try{const lines=(await file.text()).trim().split(/\r?\n/).filter(x=>x.trim()),header=parseCSV(lines.shift()).map(x=>x.toLowerCase());const idx=k=>header.indexOf(k),xk=road()?'lon':'x',yk=road()?'lat':'y';const timeCols=['window_start','window_end','service_minutes'],haveTime=timeCols.every(k=>idx(k)>=0),haveAccess=idx('blocked_vehicle_types')>=0,haveMD=idx('stop_type')>=0;if(haveAccess&&(!fleetTypes||fleetError(fleetTypes)))throw Error('Configure or import the matching fleet before importing accessibility columns.');if(timeCols.some(k=>idx(k)>=0)&&!haveTime)throw new Error('Time-window CSV requires window_start,window_end,service_minutes together.');if(['id',xk,yk,'demand'].some(k=>idx(k)<0))throw new Error('CSV must have headers '+['id',xk,yk,'demand'].join(',')+'. First row is the depot with demand 0.');const p=lines.map((line,i)=>{const a=parseCSV(line);if([xk,yk,'demand'].some(k=>a[idx(k)]==null||a[idx(k)]===''))throw new Error('Missing numeric value in CSV.');let blockedTypes=[];
@@ -391,7 +433,7 @@ $('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)
  const depot=haveMD?a[idx('stop_type')]==='depot':i===0;if(haveMD&&!['depot','customer'].includes(a[idx('stop_type')]))throw Error('stop_type must be depot or customer.');
  let vehicleCount,counts;if(haveMD&&depot&&idx('depot_vehicle_counts')>=0){const qty=JSON.parse(a[idx('depot_vehicle_counts')]||'{}');if(!qty||Array.isArray(qty)||typeof qty!=='object'||Object.values(qty).some(n=>!Number.isInteger(n)||n<0))throw Error('Invalid depot_vehicle_counts.');if(Object.keys(qty).length===1&&Object.hasOwn(qty,'Vehicle')&&!heterogeneous())vehicleCount=qty.Vehicle;else if(Object.keys(qty).length){if(!heterogeneous()||!fleetTypes||Object.keys(qty).some(n=>!fleetTypes.some(f=>f.name===n)))throw Error('Enable and configure the matching vehicle types before importing a multi-depot fleet.');counts=fleetTypes.map(f=>qty[f.name]??0);}}
  return {id:a[idx('id')],depot,vehicleCount,counts,blockedTypes:[...new Set(blockedTypes)],x:Number(a[idx(xk)]),y:Number(a[idx(yk)]),demand:Number(a[idx('demand')]),name:a[idx('name')]||'',...(haveTime?{early:parseMinute(a[idx('window_start')]),late:parseMinute(a[idx('window_end')]),service:a[idx('service_minutes')]===''||a[idx('service_minutes')]==null?NaN:Number(a[idx('service_minutes')])}:{})};});
- if(p.length<2||p.filter(q=>q.depot).length>8||(p.filter(q=>!q.depot).length<1||p.filter(q=>!q.depot).length>100)||!p[0].depot||p[0].demand!==0||new Set(p.map(x=>x.id)).size!==p.length||p.some((x,i)=>!x.id||!Number.isFinite(x.x)||!Number.isFinite(x.y)||!pointValid(x.x,x.y)||!Number.isFinite(x.demand)||(x.depot?x.demand!==0:x.demand<=0)))throw new Error('Use 1–100 unique customers, valid coordinates, positive demands and a first-row depot with demand 0.');if(haveTime&&p.some((q,i)=>!Number.isFinite(q.early)||!Number.isFinite(q.late)||q.early>q.late||!Number.isFinite(q.service)||q.service<0||q.service>1439||(q.depot&&q.service!==0)))throw new Error('Invalid time-window columns: use HH:MM, opening ≤ closing, and nonnegative service minutes (zero at depot).');if(haveAccess&&p.some(q=>q.depot&&q.blockedTypes.length))throw Error('All vehicle types must be permitted at the depot.');pts=p;$('multiEnabled').checked=haveMD||p.filter(q=>q.depot).length>1;if(haveTime)$('windowsEnabled').checked=true;if(haveAccess){$('fleetEnabled').checked=true;$('siteEnabled').checked=true;updateNetworkUI();renderFleetTypes();}if(road())invalidateNetwork();updateNetworkUI();renderFleetTypes();fitPending=true;selected=-1;$('instance').value='custom';updateInstance();status('Imported '+customerCount()+' customers. '+(road()?'Build or import the road matrix.':''));}catch(e){status(e.message,'error');}finally{$('importFile').value='';}};
+ if(p.length<2||p.filter(q=>q.depot).length>8||(p.filter(q=>!q.depot).length<1||p.filter(q=>!q.depot).length>100)||!p[0].depot||p[0].demand!==0||new Set(p.map(x=>x.id)).size!==p.length||p.some((x,i)=>!x.id||!Number.isFinite(x.x)||!Number.isFinite(x.y)||!pointValid(x.x,x.y)||!Number.isFinite(x.demand)||(x.depot?x.demand!==0:x.demand<=0)))throw new Error('Use 1–100 unique customers, valid coordinates, positive demands and a first-row depot with demand 0.');if(haveTime&&p.some((q,i)=>!Number.isFinite(q.early)||!Number.isFinite(q.late)||q.early>q.late||!Number.isFinite(q.service)||q.service<0||q.service>1439||(q.depot&&q.service!==0)))throw new Error('Invalid time-window columns: use HH:MM, opening ≤ closing, and nonnegative service minutes (zero at depot).');if(haveAccess&&p.some(q=>q.depot&&q.blockedTypes.length))throw Error('All vehicle types must be permitted at the depot.');pts=p;$('multiEnabled').checked=haveMD||p.filter(q=>q.depot).length>1;if(haveTime)$('windowsEnabled').checked=true;if(haveAccess){$('fleetEnabled').checked=true;$('siteEnabled').checked=true;updateNetworkUI();renderFleetTypes();}if(road())invalidateNetwork();updateNetworkUI();renderFleetTypes();fitPending=true;selected=-1;$('instance').value='custom';updateInstance();status('Imported '+customerCount()+' customers. '+(road()?'Road distances will be looked up when you run.':''));}catch(e){status(e.message,'error');}finally{$('importFile').value='';}};
 // Live matrix consent includes optional post-solve routing. Location edits invalidate consent.
 const osrm='https://router.project-osrm.org';
 let networkQueue=Promise.resolve(),lastOSRM=0;
@@ -462,12 +504,12 @@ function drawGeoArrows(){
 function drawGeo(){
  if(!pts.length)return;
  if(!geo){
-   geo=L.map('geoMap',{zoomControl:true,preferCanvas:true}).setView([37.6872,-97.3375],12);
+   geo=L.map('geoMap',{zoomControl:true,preferCanvas:true,scrollWheelZoom:false,doubleClickZoom:false}).setView([37.6872,-97.3375],12);
    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Routes: <a href="https://project-osrm.org/">OSRM</a>'}).addTo(geo);
    tiles.on('tileerror',()=>{tileFailure=true;updateGeometryInfo();});
    geoLayers=L.layerGroup().addTo(geo);geoArrows=L.layerGroup().addTo(geo);
    geo.on('zoomend moveend resize',drawGeoArrows);
-   geo.on('click',e=>{if(placement==='customer'){addPoint(e.latlng.lng,e.latlng.lat);setPlacement(null);}else if(placement==='depot')placeDepot(e.latlng.lng,e.latlng.lat);else if(placement==='addDepot'){addDepot(e.latlng.lng,e.latlng.lat);setPlacement(null);}});
+   geo.on('click',e=>{mapClick(e.latlng.lng,e.latlng.lat);});
  }
  geoLayers.clearLayers();geoArrows.clearLayers();geoPaths=[];
  const routeBy=new Map();
@@ -475,10 +517,10 @@ function drawGeo(){
  pts.forEach((p,i)=>{
    const c=isDepot(i)?'#17394d':routeBy.has(i)?colors[routeBy.get(i)%colors.length]:'#16877d';
    const div=document.createElement('div');div.textContent=isDepot(i)?(i===0?'D1':p.id):p.id;
-   const size=isDepot(i)?29:23;const marker=L.marker([p.y,p.x],{icon:L.divIcon({className:'geo-pin'+(isDepot(i)?' depot':''),html:div,iconSize:[size,size],iconAnchor:[size/2,size/2]}),opacity:selectedRoute<0||isDepot(i)||routeBy.get(i)===selectedRoute?1:.35,zIndexOffset:i===selected?1000:0});
+   const size=isDepot(i)?29:23;const marker=L.marker([p.y,p.x],{draggable:true,icon:L.divIcon({className:'geo-pin'+(isDepot(i)?' depot':''),html:div,iconSize:[size,size],iconAnchor:[size/2,size/2]}),opacity:selectedRoute<0||isDepot(i)||routeBy.get(i)===selectedRoute?1:.35,zIndexOffset:i===selected?1000:0});
    marker.on('add',()=>{const el=marker.getElement();el.style.background=c;if(i===selected)el.style.outline='3px solid #17394d';});
    const label=document.createElement('span');label.textContent=p.id+(p.name?' · '+p.name:'')+(!isDepot(i)?' · Demand '+p.demand:'')+(timed()?' · '+minuteText(p.early)+'–'+minuteText(p.late)+(!isDepot(i)?' · '+p.service+' min service':''):'');
-   marker.bindTooltip(label,{direction:'top',offset:[0,-12]});marker.on('click',()=>{if(placement==='depot')placeDepot(p.x,p.y);else if(placement==='addDepot'){addDepot(p.x,p.y);setPlacement(null);}else selectCustomer(i);});marker.addTo(geoLayers);
+   marker.bindTooltip(label,{direction:'top',offset:[0,-12]});marker.on('click',()=>{if(placement==='depot')placeDepot(p.x,p.y);else if(placement==='addDepot'){addDepot(p.x,p.y);setPlacement(null);}else selectCustomer(i);});marker.on('dragend',()=>{const q=marker.getLatLng();movePoint(i,q.lng,q.lat);});marker.addTo(geoLayers);
  });
  if(fitPending){fitPending=false;geo.invalidateSize();geo.fitBounds(L.latLngBounds(pts.map(p=>[p.y,p.x])),{padding:[42,42],maxZoom:15});}
  drawGeoArrows();updateGeometryInfo();
@@ -498,22 +540,23 @@ function updateGeometryInfo(){
  $('geometryInfo').textContent=message+(tileFailure?' Basemap tiles may be unavailable.':'');
  $('geometryInfo').classList.toggle('geometry-loading',!!geometryJob);
  const btn=$('fetchGeometry');btn.textContent=geometryJob?'Loading…':geometryFailure?'Retry road paths':!authorizedGeometry()?'Allow road paths':'Fetch road paths';
- btn.hidden=!!total&&!missing;btn.disabled=!road()||running||!!geometryJob||!total||!missing;
+ btn.hidden=!total||!missing;btn.disabled=!road()||running||!!geometryJob||!total||!missing;
 }
-$('buildMatrix').onclick=async()=>{
- if(!road()||fetching)return;if(pts.length<2||pts.length>25){status('Live road matrices support 2–25 total stops. Import a matrix for larger instances.','error');return;}
- if(pts.some(p=>!pointValid(p.x,p.y))){status('Check geographic coordinates.','error');return;}
- if(!confirm('Send these '+pts.length+' locations to the public OSRM demonstration service for road costs and, when enabled, automatically draw optimized driving paths after each solve? Use public, non-sensitive locations only.'))return;
- const epoch=++networkEpoch,key=coordsKey();fetching=true;clearResult();network=null;updateNetworkUI();status('Retrieving road-network distance and duration…');
+// Returns true once road costs match the stops on screen.
+async function buildMatrix(){
+ if(!road()||fetching)return false;if(pts.length<2||pts.length>25){status('Live road matrices support 2–25 total stops. Import a matrix for larger instances.','error');return false;}
+ if(pts.some(p=>!pointValid(p.x,p.y))){status('Check geographic coordinates.','error');return false;}
+ const epoch=++networkEpoch,key=coordsKey();fetching=true;clearResult();network=null;updateNetworkUI();status('Looking up road distances…');
  try{const query=pts.map(p=>p.x+','+p.y).join(';'),j=await osrmRequest('/table/v1/driving/'+query+'?annotations=distance,duration&generate_hints=false');
-   if(!road()||epoch!==networkEpoch||key!==coordsKey())return;
+   if(!road()||epoch!==networkEpoch||key!==coordsKey())return false;
    const cv=(rows,den)=>rows.map(r=>r.map(v=>v===null?null:v/den)),d=cv(j.distances,1609.344),t=cv(j.durations,60);
    const err=matrixError(d,pts.length)||matrixError(t,pts.length);if(err)throw Error(err);
    // Retain entered locations; the road engine snaps them to the routable network.
    network={distance:d,duration:t,provider:'OSRM · OpenStreetMap',retrieved:new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),geometries:{},source:'live'};
-   status('Directed road costs ready. Run optimization.','good');
- }catch(e){if(epoch===networkEpoch)status('Could not retrieve road costs: '+e.message+'. Try later or import a matrix.','error');}finally{fetching=false;updateNetworkUI();drawMap();}
-};
+   status('Road distances ready.','good');return true;
+ }catch(e){if(epoch===networkEpoch)status('Road distances are unavailable right now ('+e.message+'). Try again in a moment, or switch to the open plane.','error');return false;}finally{fetching=false;updateNetworkUI();drawMap();}
+}
+$('buildMatrix').onclick=()=>void buildMatrix();
 $('fetchGeometry').onclick=()=>void fetchRoadShapes({manual:true});
 $('autoGeometry').onchange=()=>{if($('autoGeometry').checked)autoRoadShapes();else cancelGeometry();updateGeometryInfo();};
 $('exportMatrix').onclick=()=>{if(network)download('routeopt-road-matrix.json',JSON.stringify({version:1,coordinates:pts.map(p=>[p.x,p.y]),distance:network.distance,duration:network.duration,provider:network.provider,retrieved:network.retrieved,units:{distance:'mi',duration:'min'}},null,2),'application/json');};
@@ -531,7 +574,7 @@ $('searchAddress').onclick=async()=>{
  await new Promise(r=>setTimeout(r,Math.max(0,2500-(Date.now()-lastSearch))));lastSearch=Date.now();
  const response=await fetch(publicPlaceSearchUrl(q),{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Address service HTTP '+response.status);hits=parsePublicPlaces(await response.json());addressCache.set(q.toLowerCase(),hits);}
  root.replaceChildren();if(!hits.length)root.textContent='No matching places. Try another search or use the map.';
- for(const h of hits){const b=document.createElement('button');b.className='address-result';b.textContent=h.display_name;b.onclick=()=>{if(!road())return;const x=Number(h.lon),y=Number(h.lat);if(target==='depot')placeDepot(x,y,h.name||q);else if(target==='addDepot')addDepot(x,y,h.name||q);else addPoint(x,y,h.name||q);fitPending=true;drawMap();root.textContent='Location added; rebuild the road matrix.';};root.append(b);}
+ for(const h of hits){const b=document.createElement('button');b.className='address-result';b.textContent=h.display_name;b.onclick=()=>{if(!road())return;const x=Number(h.lon),y=Number(h.lat);if(target==='depot')placeDepot(x,y,h.name||q);else if(target==='addDepot')addDepot(x,y,h.name||q);else addPoint(x,y,h.name||q);fitPending=true;drawMap();root.textContent='Location added.';};root.append(b);}
  }catch(e){root.textContent='Address lookup unavailable. Enter coordinates or click the map.';}finally{searching=false;$('searchAddress').disabled=false;}
 };
 $('modelInfo').onclick=$('quickGuide').onclick=()=>$('infoDialog').showModal();$('closeDialog').onclick=()=>$('infoDialog').close();

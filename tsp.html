@@ -81,7 +81,7 @@
     <p>Exact uses the open-source <a href="https://highs.dev/">HiGHS</a> solver. Local search uses 2-opt and or-opt moves. With time windows it first reduces lateness, then distance.</p>
   </details>
 </main>
-<script type="module" src="lab/tsp-app.mjs?v=2"></script>
+<script type="module" src="lab/tsp-app.mjs?v=3"></script>
 <script>
 const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
 function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}

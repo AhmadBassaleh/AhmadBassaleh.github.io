@@ -106,3 +106,18 @@ dialog::backdrop{background:#14232c99}
 .run-area{position:sticky;bottom:0;background:var(--paper-raised);padding:.8rem 0 .3rem;border-top:1px solid var(--line);z-index:2}
 .tw-key{display:none;margin-bottom:.8rem}.tw-mode .tw-key{display:flex}
 @media(max-width:900px){.work{display:contents}.work>*{order:3;margin-block:0;min-width:0}.work>.stage{order:1}.bass .controls{order:2}.run-area{position:static}}
+/* Selected stop */
+.stop-card{position:absolute;top:10px;right:10px;z-index:500;width:200px;background:var(--paper-raised);border:1px solid var(--line);border-radius:6px;padding:.65rem .75rem;font-size:.88rem;box-shadow:0 3px 12px #14232c26}
+.stop-card-top{display:flex;justify-content:space-between;align-items:start;gap:.5rem}
+.lab .stop-card-top button{border:0;background:none;padding:0 .2rem;font-size:1.15rem;line-height:1.1}
+.stop-card label{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+.stop-card input{width:84px;font:400 .92rem var(--font-body);padding:.3rem .45rem;border:1px solid #858b85;border-radius:4px;background:#fff;color:var(--ink)}
+.stop-card-actions{display:flex;gap:.45rem;margin-top:.6rem}
+.lab .stop-card-actions button{flex:1;padding:.35rem .3rem;font-size:.82rem;white-space:nowrap}
+#geoMap.crosshair,#geoMap.crosshair .leaflet-grab{cursor:crosshair}.geo-pin{cursor:grab}
+@media(max-width:700px){.stop-card{width:176px}.stop-card input{font-size:16px}}
+@media(max-width:700px){
+ .map-body:has(.stop-card:not([hidden])){margin-bottom:92px}
+ .stop-card{top:100%;left:0;right:0;width:auto;height:92px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;padding:.5rem 1rem}
+ .stop-card-top{grid-column:1/-1}.stop-card label,.stop-card-actions{margin:0}.stop-card label{justify-content:start;gap:.6rem}.stop-card-actions{grid-column:2}
+}
