@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fit a shipment into the fewest trucks. Enter or paste your boxes, choose a truck, container or pallet, and get a 3D loading plan with weight, stacking and delivery order.">
+<title>Load Planner — Ahmad Bassaleh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="lab/lab.css">
+<link rel="stylesheet" href="lab/load.css?v=1">
+<link rel="canonical" href="https://ahmadbassaleh.github.io/load-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmad Bassaleh">
+<meta property="og:title" content="Load Planner — Ahmad Bassaleh">
+<meta property="og:description" content="Fit a shipment into the fewest trucks. Enter or paste your boxes, choose a truck, container or pallet, and get a 3D loading plan with weight, stacking and delivery order.">
+<meta property="og:url" content="https://ahmadbassaleh.github.io/load-planner.html">
+<meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
+<meta property="og:image:alt" content="Ahmad Bassaleh">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="p-projects lab">
+<a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html" class="here">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header>
+<main id="content">
+  <div class="crumb"><a href="projects.html">← Optimization Lab</a></div>
+  <h1>Load Planner</h1>
+  <p class="lede">Fit a shipment into the fewest trucks. Enter your boxes, pick a truck, container or pallet, and get a loading plan your crew can follow.</p>
+  <div class="bench">
+    <div class="stage">
+      <div class="stage-top"><strong id="title"></strong><div id="trucks" hidden><select id="truck" aria-label="Load to show"></select></div><div class="views"><button type="button" id="v3d">3D</button><button type="button" id="vtop">Top</button><button type="button" id="vside">Side</button><button type="button" id="vrear">Rear</button></div></div>
+      <canvas id="scene" tabindex="0" role="img" aria-label="3D view of the load. Use the arrow keys to turn it."></canvas>
+      <div class="info" id="info"></div>
+      <div class="player" id="player" hidden><button type="button" id="play">Load box by box</button><input type="range" id="step" min="0" value="0" aria-label="Boxes loaded"><output id="stepText"></output></div>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <label class="lab-label" for="space">Load into</label>
+        <select id="space"><option value="box26">26 ft box truck</option><option value="van53">53 ft trailer</option><option value="c20">20 ft container</option><option value="c40">40 ft high-cube container</option><option value="pallet">48 × 40 pallet</option><option value="custom">My own size</option></select>
+        <div class="size-grid"><label>Length (<span class="len">in</span>)<input type="number" id="sl" min="0" step="any"></label><label>Width (<span class="len">in</span>)<input type="number" id="sw" min="0" step="any"></label><label>Height (<span class="len">in</span>)<input type="number" id="sh" min="0" step="any"></label><label class="wide">Weight limit (<span class="wt">lb</span>)<input type="number" id="smax" min="0" step="any"></label></div>
+        <p class="hint">Typical inside sizes. Doors are often smaller, so check yours.</p>
+      </fieldset>
+      <fieldset>
+        <label class="lab-label" for="set">Shipment</label>
+        <select id="set"><option value="example">Example, mixed delivery</option><option value="random">Random boxes</option><option value="empty">Start empty</option><option value="own">My shipment</option></select>
+        <button type="button" id="shuffle" style="width:100%;margin-top:.6rem" hidden>New boxes</button>
+        <label class="choice" style="margin-top:.5rem"><input type="checkbox" id="byStop"><span>Load in delivery order<small>Last stop goes in first, so nothing is in the way</small></span></label>
+      </fieldset>
+      <fieldset>
+        <div class="size-grid" style="grid-template-columns:1fr 1fr;margin-top:0"><div><label class="lab-label" for="units">Units</label><select id="units"><option value="us">in, lb</option><option value="metric">cm, kg</option></select></div><div><label class="lab-label" for="seconds">Search for</label><select id="seconds"><option value="3">3 seconds</option><option value="10" selected>10 seconds</option><option value="30">30 seconds</option></select></div></div>
+      </fieldset>
+      <button type="button" class="go" id="go">Plan the load</button>
+      <p class="status-line" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="readout">
+    <div><b id="rTrucks">–</b><span id="rTrucksText"></span></div>
+    <div><b id="rSaved">–</b><span id="rSavedText"></span></div>
+    <div><b id="rSpace">–</b><span id="rSpaceText"></span></div>
+    <div><b id="rWeight">–</b><span id="rWeightText"></span></div>
+  </div>
+  <section class="box"><h2>Boxes</h2><p id="boxCount"></p>
+    <div class="box-scroll"><table><thead><tr><th>Name</th><th>Length</th><th>Width</th><th>Height</th><th>Weight</th><th>Quantity</th><th>Keep upright</th><th>Nothing on top</th><th class="stop" hidden>Stop</th><th></th></tr></thead><tbody id="boxes"></tbody></table></div>
+    <div class="row-actions"><button type="button" id="add">Add a box</button></div>
+    <details id="pasteBox" class="paste-box"><summary>Paste a list from Excel</summary><label for="paste">One kind of box per line: name, length, width, height, weight, quantity. You can add keep upright (yes or no), nothing on top (yes or no) and stop number. This replaces the current list.</label><textarea id="paste" rows="6" placeholder="Large carton, 24, 24, 24, 45, 36, no, no, 2&#10;Appliance, 36, 30, 70, 240, 6, yes, yes, 1"></textarea><button type="button" id="usePaste">Use this list</button> <span id="pasteText" class="status-line bad" role="alert"></span></details>
+  </section>
+  <section class="box"><h2>Loading plan</h2><div class="scroll"><table><thead><tr><th>Load</th><th>Boxes</th><th>Weight</th><th>Space used</th></tr></thead><tbody id="trucksTable"></tbody></table></div><div class="row-actions"><button type="button" id="download">Download loading plan</button></div></section>
+  <details class="box"><summary>See the math</summary>
+    <p>This is the three-dimensional bin packing problem. Each box <i>i</i> has a position (<i>x<sub>i</sub></i>, <i>y<sub>i</sub></i>, <i>z<sub>i</sub></i>), a size after turning (<i>l<sub>i</sub></i>, <i>w<sub>i</sub></i>, <i>h<sub>i</sub></i>) and a weight <i>m<sub>i</sub></i>. A vehicle has size <i>L</i> × <i>W</i> × <i>H</i> and weight limit <i>M</i>.</p>
+    <div class="math"><div>minimize &nbsp; number of vehicles used</div><div>x<sub>i</sub> + l<sub>i</sub> ≤ L, &nbsp; y<sub>i</sub> + w<sub>i</sub> ≤ W, &nbsp; z<sub>i</sub> + h<sub>i</sub> ≤ H</div><div>two boxes in one vehicle must be apart in at least one direction: x, y or z</div><div>Σ<sub>i in vehicle</sub> m<sub>i</sub> ≤ M</div></div>
+    <p>Every box must also rest on the floor or have at least 75% of its base on boxes below, stay clear if marked “nothing on top”, and be reachable from the rear door when it is loaded.</p>
+    <p>The problem is NP-hard, so proving the best answer is out of reach for real shipments. The planner places boxes one by one, trying the corners left by earlier boxes, then uses simulated annealing to improve the loading order, how boxes are turned and how it chooses positions. A separate check verifies every rule before a finished plan is shown.</p>
+    <p>The minimum number of vehicles comes from total volume and total weight. When a plan matches it, no plan can use fewer.</p>
+    <p>This is a planning aid. It does not check axle weights, load securing or crush strength.</p>
+  </details>
+</main>
+<script type="module" src="lab/load-app.mjs?v=1"></script>
+<script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script>
+<script
+  data-goatcounter="https://ahmadbassaleh.goatcounter.com/count"
+  async src="https://gc.zgo.at/count.js">
+</script>
+</body>
+</html>
