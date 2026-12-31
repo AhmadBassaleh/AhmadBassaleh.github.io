@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan routes for electric delivery vans in your browser. See where the battery runs out, then find the charging stops, times and new charger locations that fix it.">
+<title>EV Fleet Planner — Ahmad Bassaleh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="lab/lab.css">
+<link rel="stylesheet" href="lab/ev.css?v=1">
+<link rel="canonical" href="https://ahmadbassaleh.github.io/ev-fleet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmad Bassaleh">
+<meta property="og:title" content="EV Fleet Planner — Ahmad Bassaleh">
+<meta property="og:description" content="Plan routes for electric delivery vans in your browser. See where the battery runs out, then find the charging stops, times and new charger locations that fix it.">
+<meta property="og:url" content="https://ahmadbassaleh.github.io/ev-fleet.html">
+<meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
+<meta property="og:image:alt" content="Ahmad Bassaleh">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="p-projects lab ev">
+<a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html" class="here">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header>
+<main id="content">
+  <div class="crumb"><a href="projects.html">← Optimization Lab</a></div>
+  <h1>EV Fleet Planner</h1>
+  <p class="lede">Can electric vans run your routes? See where the battery runs out, then find the charging stops that keep every van moving. Click the map to add a stop or a charger, or drag one to move it.</p>
+  <div class="bench">
+    <div class="stage">
+      <div class="stage-top"><div class="seg" role="group" aria-label="Plan to show"><button type="button" id="vPlain" aria-pressed="true">Without charging</button><button type="button" id="vPlan" aria-pressed="false" disabled>With charging</button></div><span id="mapNote"></span><div class="seg" id="adding" role="group" aria-label="What a click on the map adds"><button type="button" data-add="stop" aria-pressed="true">+ Stop</button><button type="button" data-add="charger" aria-pressed="false">+ Charger</button></div></div>
+      <div id="roadMap" aria-label="Map of the depot, stops, chargers and van routes"></div>
+      <div class="player"><button type="button" id="play">Play the day</button><input type="range" id="clock" min="0" max="1" value="0" aria-label="Time of day"><output id="clockText"></output></div>
+      <div class="info" id="info"></div>
+      <div class="packs" id="packBox" hidden><h2>Battery through the day (kWh)</h2><div class="pack-key"><span style="--k:#e0a800">Charging</span><span style="--k:#b23a24">Energy deficit</span><span style="--k:repeating-linear-gradient(90deg,#b87a16 0 3px,transparent 3px 5px)">Reserve</span></div><div id="packs"></div></div>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <label class="battery-label" for="battery"><span class="lab-label">Battery</span><output id="batteryText"></output></label>
+        <input type="range" id="battery" min="40" max="200" step="1" value="89">
+        <label class="choice"><input type="checkbox" id="cold"><span>Cold day<small>Uses 35% more energy per mile</small></span></label>
+      </fieldset>
+      <fieldset><legend>Fleet</legend>
+        <div class="duo"><label>Vans<input type="number" id="vans" min="1" max="8" step="1" value="3"></label><label>Load limit (lb)<input type="number" id="capacity" min="1" value="3000"></label><label>Depot opens<input type="time" id="open" value="06:30"></label><label>Depot closes<input type="time" id="close" value="19:30"></label></div>
+      </fieldset>
+      <details class="more-set"><summary>Energy and costs</summary>
+        <div class="duo"><label>kWh per mile<input type="number" id="perMile" min="0.01" step="any" value="0.56"></label><label>Keep in reserve (%)<input type="number" id="reserve" min="0" max="70" step="any" value="10"></label><label>Van’s fastest charge (kW)<input type="number" id="vanKw" min="1" step="any" value="120"></label><label>Depot power ($/kWh)<input type="number" id="depotPrice" min="0" step="any" value="0.13"></label><label>Driver ($/hour)<input type="number" id="wage" min="0" step="any" value="25"></label><label>Diesel ($/gallon)<input type="number" id="diesel" min="0" step="any" value="3.7"></label><label>Diesel van (mpg)<input type="number" id="mpg" min="1" step="any" value="17"></label><label>Search time<select id="seconds"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="20">20 seconds</option></select></label></div>
+      </details>
+      <button type="button" class="go" id="solve">Plan the charging</button>
+      <p class="status-line" id="status" role="status" aria-live="polite"></p>
+      <p class="hint">Locations are sent to the public OSRM service to look up roads.</p>
+    </div>
+  </div>
+  <div class="reach" id="reach" hidden><p><strong>Out of reach: <span id="reachText"></span></strong><span id="reachWhy"></span></p><button type="button" id="find">Find the best place for a charger</button></div>
+  <div class="readout">
+    <div><b id="rServed">–</b><span id="rServedText"></span></div>
+    <div><b id="rOut">–</b><span id="rOutText"></span></div>
+    <div><b id="rEnergy">–</b><span id="rEnergyText"></span></div>
+    <div><b id="rCost">–</b><span id="rCostText"></span></div>
+  </div>
+  <section class="box"><h2>The same day, three ways</h2><div class="scroll"><table class="same"><thead><tr><th></th><th>Diesel vans</th><th>Electric, no charging plan</th><th>Electric, with charging</th></tr></thead><tbody id="same"></tbody></table></div></section>
+  <section class="box" id="planBox" hidden><h2>Driver plan</h2><div class="row-actions" style="margin:0 0 .6rem"><select id="dayPick" aria-label="Van"></select><button type="button" id="download">Download for Excel</button></div><div class="scroll"><table><thead><tr><th>Time</th><th>Place</th><th>What to do</th><th>Battery</th></tr></thead><tbody id="planRows"></tbody></table></div></section>
+  <details class="box"><summary>Edit stops and chargers</summary>
+    <div class="edit-scroll"><table><thead><tr><th>Stop</th><th>Opens</th><th>Closes</th><th>Service (min)</th><th>Load (lb)</th><th></th></tr></thead><tbody id="stopRows"></tbody></table></div>
+    <div class="edit-scroll" style="margin-top:1.2rem"><table><thead><tr><th>Charger</th><th>Power (kW)</th><th>Price ($/kWh)</th><th></th></tr></thead><tbody id="chargerRows"></tbody></table></div>
+    <div class="row-actions"><button type="button" id="reset">Restore the example</button></div>
+  </details>
+  <details class="box"><summary>See the math</summary>
+    <p>This is the electric vehicle routing problem with time windows and partial recharging. Let <i>x<sub>ij</sub></i> be 1 if a van drives from <i>i</i> to <i>j</i>, <i>d<sub>ij</sub></i> the miles, <i>τ<sub>ij</sub></i> the travel time, <i>t<sub>i</sub></i> the time service starts, <i>y<sub>i</sub></i> the battery on arrival and <i>q<sub>i</sub></i> the energy added at a charger. <i>B</i> is the battery, <i>R</i> the reserve and <i>h</i> the energy used per mile.</p>
+    <div class="math"><div>minimize &nbsp; driver time cost + depot energy cost + public charging cost</div><div>Σ<sub>j</sub> x<sub>ij</sub> = 1 &nbsp;&nbsp; for every stop i that is served</div><div>y<sub>j</sub> ≤ y<sub>i</sub> + q<sub>i</sub> − h d<sub>ij</sub> + M (1 − x<sub>ij</sub>)</div><div>y<sub>i</sub> ≥ R, &nbsp;&nbsp; y<sub>i</sub> + q<sub>i</sub> ≤ 0.8 B &nbsp; when charging at i</div><div>t<sub>i</sub> + s<sub>i</sub> + 5 + q<sub>i</sub> / power<sub>i</sub> + τ<sub>ij</sub> ≤ t<sub>j</sub> + M (1 − x<sub>ij</sub>) &nbsp;&nbsp; at a charger</div><div>open<sub>i</sub> ≤ t<sub>i</sub> ≤ close<sub>i</sub>, &nbsp;&nbsp; Σ load ≤ van limit</div></div>
+    <p>Serving a stop always comes before saving money. The planner removes groups of stops and puts them back where they cost least, sometimes keeping a worse plan to escape dead ends. For each order of stops, a labeling search picks the chargers and how much to charge. A separate check verifies every rule before a finished plan is shown. The answer is very good but not proven to be the best possible.</p>
+    <p>“Without charging” plans the same day as if the vans were diesel, then follows the battery along those routes. Vans leave the depot full, public charging stops at 80%, and each charging stop adds 5 minutes to plug in.</p>
+    <p>The example uses 89 kWh, the usable battery of a <a href="https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2025/specs/2025-Transit-Technical-Specs.pdf">2025 Ford E-Transit</a>, and public fast chargers named in the <a href="https://www.ksdot.gov/home/showpublisheddocument/13905/638943902515354033">Kansas DOT charging plan</a>. Charger positions are approximate, the deliveries are invented, and prices and charging speeds are assumptions you can change. It does not model queues at chargers, hills, wind or cargo weight. Check a charger’s status before relying on it.</p>
+  </details>
+</main>
+<script type="module" src="lab/ev-app.mjs?v=1"></script>
+<script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script>
+<script
+  data-goatcounter="https://ahmadbassaleh.goatcounter.com/count"
+  async src="https://gc.zgo.at/count.js">
+</script>
+</body>
+</html>
