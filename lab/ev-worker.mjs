@@ -1,4 +1,4 @@
-import {planFleet,checkFleet,placeCharger,evError} from './ev-engine.mjs?v=1';
+import {planFleet,checkFleet,placeCharger,evError} from './ev-engine.mjs?v=2';
 import {seeded} from '../routeopt/engine.mjs';
 self.onmessage=({data})=>{
   const {problem,run,seconds,want,plan:now}=data;

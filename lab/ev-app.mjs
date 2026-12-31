@@ -1,5 +1,5 @@
-import {MAX_STOPS,MAX_CHARGERS,evError,drive,timeline,stranded} from './ev-engine.mjs?v=1';
-import {DEPOT,STOPS,CHARGERS,estimate} from './ev-demo.mjs?v=1';
+import {MAX_STOPS,MAX_CHARGERS,evError,drive,timeline,stranded} from './ev-engine.mjs?v=2';
+import {DEPOT,STOPS,CHARGERS,estimate} from './ev-demo.mjs?v=2';
 import {legRequest,readLegs} from './road-legs.mjs';
 
 const $=id=>document.getElementById(id),OSRM='https://router.project-osrm.org',COLORS=['#196357','#b87a16','#5a57b0','#2f6fa8','#8a4f86','#5d7a1f','#3c4a52','#94543a'],COLD=1.35;
@@ -55,7 +55,7 @@ async function start(want){
   if(!net){say('Looking up the roads…');if(!await roads()||mine!==run)return;}
   const p=problem(),error=evError(p);if(error){busy='';drawAll();return say(error,true);}
   if(want!=='plain')$('solve').textContent='Stop';say(want==='plain'?'Planning routes…':'Finding the best charging stops…');
-  worker=new Worker('lab/ev-worker.mjs?v=1',{type:'module'});
+  worker=new Worker('lab/ev-worker.mjs?v=2',{type:'module'});
   worker.onmessage=({data:d})=>{
     if(d.run!==run)return;
     if(d.kind==='plain'){plain=d.plan;if(want==='plain'){stopWork();view='plain';finish();}}
@@ -75,11 +75,11 @@ function finish(){
   loadLegs();T=view==='plain'?endTime():startTime();drawAll();if(view==='plan'&&!calm)play();
 }
 function placed(best){
-  stopWork();if(!best)return say('No single new charger reaches more stops. Try another van, a longer day or a smaller reserve.',true);
+  stopWork();if(!best.stop){plan=best.now;view='plan';finish();return say(plan.missed.length?'No single new charger reaches more stops. Try another van, a longer day or a smaller reserve.':'No new charger would save more than a few dollars on this day.');}
   const i=best.stop,s=stops[i-1],grow=m=>{const r=m.map(x=>[...x,x[i]]);r.push([...m[i],0]);return r;};
   chargers.push({name:'New charger, '+s.name,x:+(s.x+.012).toFixed(5),y:+(s.y+.012).toFixed(5),kw:150,price:.5});
   net={...net,miles:grow(net.miles),minutes:grow(net.minutes)};plan=best.plan;view='plan';finish();
-  say('Best place found: '+s.name+'. '+(best.plan.missed.length?best.plan.missed.length+' stop'+(best.plan.missed.length>1?'s are':' is')+' still out of reach.':'Every stop is now served.'));
+  say('Best place found: '+s.name+'. '+(!best.gain?'It saves about '+money(best.saves)+' a day.':best.plan.missed.length?best.plan.missed.length+' stop'+(best.plan.missed.length>1?'s are':' is')+' still out of reach.':'Every stop is now served.'));
 }
 
 /* ---------- the day as a clock ---------- */
@@ -136,7 +136,7 @@ function drawMoment(){
 const NS='http://www.w3.org/2000/svg',node=(to,tag,a,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;to.append(e);return e;};
 function drawPacks(){
   const root=$('packs'),p=problem(),ds=days();root.replaceChildren();$('packBox').hidden=!ds.length;if(!ds.length)return;
-  const W=Math.max(280,root.clientWidth||700),left=34,right=10,a=Math.floor(startTime()/60)*60,b=Math.ceil(endTime()/60)*60,unit=Math.min(.75,78/p.battery),top=13,zero=top+p.battery*unit,X=t=>left+(t-a)/(b-a)*(W-left-right),Y=e=>zero-e*unit;
+  const W=Math.max(280,root.clientWidth||700),left=34,right=10,a=Math.floor(startTime()/60)*60,b=Math.ceil(endTime()/60)*60,unit=Math.min(96/p.battery,190/(p.battery-Math.min(0,...ds.map(d=>d.low)))),top=13,zero=top+p.battery*unit,X=t=>left+(t-a)/(b-a)*(W-left-right),Y=e=>zero-e*unit;
   ds.forEach((d,v)=>{
     const low=Math.min(0,d.low),H=zero-low*unit+(low<0?16:8),color=COLORS[v%COLORS.length],dead=stranded(p,d),box=el('div','pack'),head=el('p'),title=el('b');title.style.setProperty('--c',color);title.append(el('i'),'Van '+(v+1));head.append(title);
     const n=d.events.filter(e=>e.type==='charge').length;
@@ -144,7 +144,7 @@ function drawPacks(){
     else head.append(el('span','',num(d.miles)+' miles · '+(n?n+' charging stop'+(n>1?'s':'')+', +'+num(d.charged)+' kWh':'no charging needed')+' · back with '+num(d.events.at(-1).in)+' kWh'));
     const last=v===ds.length-1,h=H+(last?17:0),svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${h}`);svg.style.height=h+'px';svg.setAttribute('role','img');svg.setAttribute('aria-label','Battery of van '+(v+1)+' through the day. '+head.textContent);svg.scale=X;
     if(low<0)node(svg,'rect',{x:left,y:zero,width:W-left-right,height:-low*unit+10,fill:'#fbe9e4'});
-    for(let t=a;t<=b;t+=60){node(svg,'line',{x1:X(t),x2:X(t),y1:top,y2:H-4,stroke:'#e6e3d9'});if(last&&(t-a)%(W<520?180:120)===0)node(svg,'text',{x:X(t),y:h-3,'text-anchor':t===a?'start':'middle',fill:'#5b676b'},clock(t));}
+    for(let t=a;t<=b;t+=60){node(svg,'line',{x1:X(t),x2:X(t),y1:top,y2:H-4,stroke:'#e6e3d9'});if(last&&(t-a)%(W<520?180:120)===0)node(svg,'text',{x:X(t),y:h-3,'text-anchor':t===a?'start':t===b?'end':'middle',fill:'#5b676b'},clock(t));}
     node(svg,'line',{x1:left,x2:W-right,y1:Y(p.reserve),y2:Y(p.reserve),stroke:'#b87a16','stroke-dasharray':'4 4'});node(svg,'line',{x1:left,x2:W-right,y1:zero,y2:zero,stroke:'#14232c','stroke-width':1.4});
     node(svg,'text',{x:left-5,y:Y(p.battery)+4,'text-anchor':'end',fill:'#5b676b'},num(p.battery));node(svg,'text',{x:left-5,y:zero+4,'text-anchor':'end',fill:'#5b676b'},'0');
     const tl=timeline(p,d);let good=`M${X(d.start)} ${Y(p.battery)}`,bad='',area=`M${X(d.start)} ${zero}L${X(d.start)} ${Y(p.battery)}`,under='';
@@ -172,7 +172,7 @@ function drawNumbers(){
   set('rServed',t?t.served+' / '+stops.length:'–','stops served');set('rOut',t?String(t.out):'–',t?.out===1?'van runs out of battery':'vans run out of battery');
   if(view==='plan'&&t){set('rEnergy','+'+num(t.charged)+' kWh','added at '+t.n+' charging stop'+(t.n===1?'':'s')+', '+num(t.min)+' min in total');set('rCost',money(t.cost),'driver time and charging');}
   else{set('rEnergy',t?num(t.short)+' kWh':'–','energy deficit');set('rCost',t?num(t.miles):'–','miles planned');}
-  const far=view==='plan'&&plan&&!busy.match(/plan/)?plan.missed:[];$('reach').hidden=!far.length;
+  const far=view==='plan'&&plan&&!busy.match(/plan/)?plan.missed:[];$('reach').hidden=!(plan&&view==='plan'&&!busy);$('reachHead').textContent=far.length?'Out of reach: ':'Would another charger help?';$('reachText').textContent='';if(!far.length){$('reachWhy').textContent='Test a new 150 kW charger in each town and see which one saves the most.';$('find').hidden=chargers.length>=MAX_CHARGERS;}
   if(far.length){const names=far.map(name),slow=far.filter(i=>plain?.missed.includes(i)).length;$('reachText').textContent=names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0];$('reachWhy').textContent=slow===far.length?'There is not enough time or space in these vans, even without charging. Try another van or longer hours.':'The planner found no way to serve this with the chargers on the map. See where one new 150 kW charger would help most.';$('find').hidden=slow===far.length||chargers.length>=MAX_CHARGERS;}
   const body=$('same');body.replaceChildren();if(!plain||!net)return;
   const a=totals(plain.days.map(d=>drive(p,d.seq)),plain,p),z=plan?totals(plan.days,plan,p):null,dies=stops.length-plain.missed.length,row=(k,x,y,w)=>{const tr=el('tr');[k,x,y,w].forEach((v,i)=>tr.append(el(i?'td':'th',i===3?'on':'',v)));body.append(tr);};
