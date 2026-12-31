@@ -1,5 +1,6 @@
 import {seeded,distance} from '../routeopt/engine.mjs';
-import {loadRoadShapes,validRoadShape} from '../routeopt/road-shapes.mjs';
+import {routeArrowPositions} from '../routeopt/route-arrows.mjs';
+import {legsFromRoutes,legsOf,legRequest,readLegs} from './road-legs.mjs';
 import {MAX_CUSTOMERS,tspError,tourCost,looseSchedule,sampleWindows} from './tsp-engine.mjs';
 
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
@@ -8,7 +9,7 @@ const COLORS=['#196357','#b87a16','#5a57b0','#b23a24','#2f6fa8','#8a4f86','#5d7a
 const NAMES={local:'Local search',sa:'Simulated annealing',exact:'Exact'};
 const LIMITS={local:15,sa:3,exact:30};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-let pts=[],windows=null,net=null,demo=null,seed=31,worker=null,frames=[],at=-1,result=null,compared={},timer=0,map=null,layer=null,shape=null,epoch=0,shapeJob=null;
+let pts=[],windows=null,net=null,demo=null,seed=31,worker=null,frames=[],at=-1,result=null,compared={},timer=0,map=null,layer=null,arrows=null,arrowLines=[],legs={},legState='',epoch=0,legJob=null,lastCall=0;
 
 const road=()=>$('place').value==='road';
 const timed=()=>$('useWindows').checked;
@@ -37,7 +38,7 @@ async function loadPlace(){
       demo??=await (await fetch('routeopt/wichita-demo.json')).json();
       await loadLeaflet();
       if(!road())return;
-      pts=demo.points.map(p=>({x:p.x,y:p.y,name:p.name}));net={distance:demo.distance,duration:demo.duration,shapes:{}};
+      pts=demo.points.map(p=>({x:p.x,y:p.y,name:p.name}));net={distance:demo.distance,duration:demo.duration};legs=legsFromRoutes(demo.geometries,demo.points);
     }catch{say('The road map could not be loaded. Try the open plane instead.',true);$('place').value='plane';return loadPlace();}
   }else{net=null;randomMap();}
   changed(true);if(road())fit();
@@ -49,19 +50,23 @@ function makeWindows(){
 }
 // Call after any edit. Old results no longer describe the problem on screen.
 function changed(newWindows=false){
-  stopWorker();stopPlay();epoch++;shapeJob?.abort();shape=null;result=null;frames=[];at=-1;compared={};
+  stopWorker();stopPlay();epoch++;legJob?.abort();legState='';result=null;frames=[];at=-1;compared={};
   if(newWindows)makeWindows();
   if(timed()&&windows)while(windows.length<pts.length)windows.push({early:windows[0].early,late:windows[0].late,service:road()?10:5});
   say(road()&&!net?'Stops changed. Road distances will be looked up when you solve.':'');
   drawAll();
 }
-function movePoint(i,x,y){pts[i]={...pts[i],x,y};if(road())net=null;changed();}
+function movePoint(i,x,y){
+  const p={...pts[i],x,y};delete p.name;pts[i]=p;
+  for(const k in legs)if(k.split(',').includes(String(i)))delete legs[k];
+  if(road())net=null;changed();
+}
 function addPoint(x,y){
   const max=road()?ROAD_MAX:MAX_CUSTOMERS;
   if(pts.length>max)return say('This map supports up to '+max+' stops.',true);
   pts.push({x,y});if(road())net=null;changed();
 }
-function removePoint(i){pts.splice(i,1);windows?.splice(i,1);if(road())net=null;changed();}
+function removePoint(i){pts.splice(i,1);windows?.splice(i,1);legs={};if(road())net=null;changed();}
 
 /* ---------- roads ---------- */
 function loadLeaflet(){
@@ -73,6 +78,8 @@ function loadLeaflet(){
   });
 }
 async function osrm(path,signal){
+  // The public service asks for at most one request per second.
+  const pause=lastCall+1100-Date.now();lastCall=Date.now()+Math.max(0,pause);if(pause>0)await new Promise(ok=>setTimeout(ok,pause));signal?.throwIfAborted();
   const wait=AbortSignal.timeout(20000),r=await fetch(OSRM+path,{signal:signal?AbortSignal.any([signal,wait]):wait});
   if(!r.ok)throw Error('Road service returned '+r.status);
   const j=await r.json();if(j.code!=='Ok')throw Error('Road service could not connect these stops');return j;
@@ -81,15 +88,22 @@ async function buildMatrix(){
   const mine=epoch,j=await osrm('/table/v1/driving/'+pts.map(p=>p.x+','+p.y).join(';')+'?annotations=distance,duration');
   if(mine!==epoch)return false;
   const scale=(m,k)=>m.map((r,a)=>r.map((v,b)=>{if(a===b)return 0;if(!Number.isFinite(v))throw Error('Some stops cannot be reached by road');return v/k;}));
-  net={distance:scale(j.distances,1609.344),duration:scale(j.durations,60),shapes:{}};return true;
+  net={distance:scale(j.distances,1609.344),duration:scale(j.durations,60)};return true;
 }
-async function loadShape(tour){
-  const seq=[0,...tour,0],key=seq.join(','),mine=epoch;if(!net)return;
-  shapeJob?.abort();shapeJob=new AbortController();
+// Fetch any missing street paths, final tour first. Costs never depend on this.
+async function loadLegs(){
+  const mine=epoch,wanted=[...new Set([...frames].reverse().flatMap(f=>f.cycles.flatMap(legsOf)))].filter(k=>!legs[k]);
+  legJob?.abort();if(!wanted.length){legState='';return;}
+  const job=legJob=new AbortController();legState='loading';
   try{
-    if(!validRoadShape(net.shapes[key]))await loadRoadShapes({sequences:[seq],points:pts,geometries:net.shapes,request:osrm,signal:shapeJob.signal});
-    if(mine===epoch&&result?.tour===tour){shape=net.shapes[key];draw();}
-  }catch(e){if(e.name!=='AbortError'&&mine===epoch)$('mapNote').textContent='Straight lines shown; distances are still by road';}
+    for(let k=0;k<wanted.length;k+=40){
+      const part=wanted.slice(k,k+40),got=readLegs(part,await osrm(legRequest(part,pts),job.signal));
+      if(mine!==epoch||job.signal.aborted)return;
+      Object.assign(legs,got);if(!timer)draw();
+    }
+    legState=wanted.every(k=>legs[k])?'':'failed';
+  }catch(e){if(mine!==epoch||job.signal.aborted)return;legState='failed';}
+  draw();
 }
 
 /* ---------- solving ---------- */
@@ -110,7 +124,7 @@ async function solve(){
   }
   const error=tspError(pts,matrix(),timing());if(error)return say(error,true);
   const m=method(),seconds=Number($('limit').value),started=performance.now();
-  frames=[];at=-1;result=null;shape=null;shapeJob?.abort();$('solve').textContent='Stop';say('Solving…');
+  frames=[];at=-1;result=null;legJob?.abort();$('solve').textContent='Stop';say('Solving…');
   worker=new Worker('lab/tsp-worker.mjs',{type:'module'});
   worker.onmessage=({data})=>{
     if(data.type==='frame'){frames.push(data.frame);if(performance.now()-started>1200){at=frames.length-1;draw();}}
@@ -120,14 +134,19 @@ async function solve(){
   worker.onerror=()=>{stopWorker();say('The solver could not start in this browser.',true);};
   worker.postMessage({pts:pts.map(({x,y})=>({x,y})),method:m,seconds,seed:42,matrix:matrix(),timing:timing()});
 }
-function finish(r,replay){
+async function finish(r,replay){
   result=r;
   if(r.tour){const last=frames.at(-1);if(!last||last.relaxed||last.cycles.length>1||Math.abs(last.cost-r.cost)>1e-6)frames.push({cycles:[[0,...r.tour]],cost:r.cost,late:r.late,note:'Best tour'});}
   say(r.status+(r.runtime==null?'.':' ('+(r.runtime<.1?'under 0.1':num(r.runtime))+' s).'),!r.feasible);
   at=frames.length-1;
-  if(replay&&!calm.matches)play();
+  const animate=replay&&!calm.matches,mine=epoch;
+  if(road()&&frames.length){
+    const ready=loadLegs();
+    // Give the street paths a moment to arrive so the replay follows the roads.
+    if(animate){at=0;drawAll();await Promise.race([ready,new Promise(ok=>setTimeout(ok,6000))]);if(mine!==epoch||result!==r)return;}
+  }
+  if(animate)play();
   drawAll();
-  if(road()&&r.feasible)loadShape(r.tour);
 }
 
 /* ---------- playback ---------- */
@@ -135,7 +154,7 @@ function stopPlay(){clearTimeout(timer);timer=0;$('play').textContent='Replay';}
 function play(){
   stopPlay();at=0;$('play').textContent='Pause';
   const pace=Math.max(90,Math.min(900,4200/frames.length)),tick=()=>{
-    draw();if(at>=frames.length-1)return stopPlay();
+    draw();if(at>=frames.length-1){stopPlay();if(road())drawArrows();return;}
     timer=setTimeout(()=>{at++;tick();},pace);
   };
   tick();
@@ -150,7 +169,7 @@ function geometry(){const r=$('plot').getBoundingClientRect(),w=r.width||700,h=r
 function draw(){
   const f=current(),late=lateStops(f);
   $('mapTitle').textContent=f.note;
-  $('mapNote').textContent=f.cost==null?'':num(f.cost)+' '+unitName()+(f.relaxed?' (lower bound)':'')+(f.late>1e-6?' · '+num(f.late,0)+' min late in total':'');
+  $('mapNote').textContent=f.cost==null?'':num(f.cost)+' '+unitName()+(f.relaxed?' (lower bound)':'')+(f.late>1e-6?' · '+num(f.late,0)+' min late in total':'')+(road()&&legState&&f.cycles.some(c=>legsOf(c).some(k=>!legs[k]))?(legState==='loading'?' · loading streets…':' · dashed: street path unavailable'):'');
   $('player').hidden=frames.length<2;$('step').max=Math.max(0,frames.length-1);$('step').value=Math.max(0,at);$('stepText').textContent='Step '+(at+1)+' of '+frames.length;
   road()?drawRoad(f,late):drawPlane(f,late);
 }
@@ -175,19 +194,38 @@ function initMap(){
   if(map)return;
   map=L.map('roadMap',{scrollWheelZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Routes: <a href="https://project-osrm.org/">OSRM</a>'}).addTo(map);
-  layer=L.layerGroup().addTo(map);map.setView([37.6872,-97.3375],11);
+  layer=L.layerGroup().addTo(map);arrows=L.layerGroup().addTo(map);map.on('zoomend moveend resize',drawArrows);map.setView([37.6872,-97.3375],11);
   map.on('click',e=>addPoint(Math.round(e.latlng.lng*1e6)/1e6,Math.round(e.latlng.lat*1e6)/1e6));
 }
 function fit(){map.invalidateSize();map.fitBounds(pts.map(p=>[p.y,p.x]),{padding:[36,36]});}
 function drawRoad(f,late){
   initMap();layer.clearLayers();
-  if(shape&&at===frames.length-1)L.polyline(shape.coordinates.map(([x,y])=>[y,x]),{color:COLORS[0],weight:5,opacity:.85,interactive:false}).addTo(layer);
-  else f.cycles.forEach((c,k)=>{if(c.length>1)L.polyline([...c,c[0]].map(i=>[pts[i].y,pts[i].x]),{color:f.start?'#77837f':COLORS[f.cycles.length>1?k%COLORS.length:0],weight:f.start?2:4,interactive:false}).addTo(layer);});
+  arrowLines=[];
+  f.cycles.forEach((c,k)=>{
+    const color=f.start?'#5f6d69':COLORS[f.cycles.length>1?k%COLORS.length:0],whole=[];
+    for(const key of legsOf(c)){
+      const [a,b]=key.split(',').map(Number),line=(legs[key]??[[pts[a].x,pts[a].y],[pts[b].x,pts[b].y]]).map(([x,y])=>[y,x]);
+      L.polyline(line,{color,weight:f.start?3:5,opacity:.85,dashArray:legs[key]?null:'7 8',interactive:false}).addTo(layer);whole.push(...line);
+    }
+    if(whole.length)arrowLines.push({line:whole,color});
+  });
+  if(!timer)drawArrows();else arrows.clearLayers();
   pts.forEach((p,i)=>{
     const bg=i?(late.has(i)?'#b23a24':'#fffefa'):'#b87a16',fg=i&&!late.has(i)?'#14232c':'#fff';
     const icon=L.divIcon({className:'',iconSize:[26,26],html:`<div style="width:26px;height:26px;border-radius:${i?'50%':'4px'};background:${bg};color:${fg};border:1.6px solid #14232c;font:600 12px/23px Inter,sans-serif;text-align:center;box-sizing:border-box">${i||'S'}</div>`});
     L.marker([p.y,p.x],{icon,draggable:true,title:i?'Stop '+i:'Start'}).on('dragend',e=>{const q=e.target.getLatLng();movePoint(i,Math.round(q.lng*1e6)/1e6,Math.round(q.lat*1e6)/1e6);}).addTo(layer);
   });
+}
+// Same arrow spacing as BassRouting.
+function drawArrows(){
+  if(!arrows||!road())return;arrows.clearLayers();
+  const size=map.getSize(),stops=pts.map(p=>map.latLngToContainerPoint([p.y,p.x])),used=[],close=(p,q,d)=>Math.hypot(p.x-q.x,p.y-q.y)<d;
+  for(const {line,color} of arrowLines)for(const p of routeArrowPositions(line.map(q=>map.latLngToContainerPoint(q)),size.x,size.y,{spacing:64,phase:24,padding:12})){
+    if(stops.some(q=>close(p,q,20))||used.some(q=>close(p,q,19)))continue;used.push(p);
+    const path=(c,w)=>`<path d="M5 4 13 10 5 16" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const html=`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" style="display:block;transform:rotate(${p.angle}deg)">${path('#fff',6)}${path(color,3)}</svg>`;
+    L.marker(map.containerPointToLatLng([p.x,p.y]),{icon:L.divIcon({className:'',html,iconSize:[20,20],iconAnchor:[10,10]}),interactive:false,keyboard:false,zIndexOffset:-2000}).addTo(arrows);
+  }
 }
 function drawReadout(){
   const r=result?.tour?result:null,base=listed().cost,u=unitName();

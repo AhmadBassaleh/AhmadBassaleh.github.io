@@ -327,17 +327,31 @@ function drawChart(){const {ctx,w,h}=canvasSetup($('chart'));if(w<10||h<10)retur
  for(let i=0;i<3;i++){const x=left+i*pw/2;ctx.fillText(fmt(xt*i/2,1)+'s',x-8,h-8);}
  ctx.beginPath();ctx.moveTo(px(data[0].t),py(data[0].cost));for(let i=1;i<data.length;i++){ctx.lineTo(px(data[i].t),py(data[i-1].cost));ctx.lineTo(px(data[i].t),py(data[i].cost));}ctx.lineTo(px(xt),py(data.at(-1).cost));ctx.strokeStyle='#15877d';ctx.lineWidth=2.2;ctx.stroke();ctx.beginPath();ctx.arc(px(data.at(-1).t),py(data.at(-1).cost),4,0,2*Math.PI);ctx.fillStyle='#15877d';ctx.fill();
 }
+// Same schedule strip as the Traveling Salesman tool.
+function scheduleStrip(schedule,timing,i){
+ const hours=timing.windows[home(i)],from=hours.early,span=Math.max(1,hours.late-from),root=document.createElement('div');root.className='gantt';
+ const bar=(track,cls,a,b)=>{a=Math.max(from,a);b=Math.min(hours.late,b);if(b<a)return;const el=document.createElement('i');el.className=cls;el.style.left=100*(a-from)/span+'%';el.style.width=100*(b-a)/span+'%';track.append(el);};
+ for(const stop of schedule.stops.slice(1,-1)){
+  const w=timing.windows[stop.id],line=document.createElement('div'),name=document.createElement('span'),track=document.createElement('div'),time=document.createElement('span');
+  line.className='g-row';track.className='g-track';name.textContent=pts[stop.id].id;time.textContent=minuteText(stop.start)+(stop.wait>.5?' waited':'');
+  bar(track,'g-win',w.early,w.late);if(stop.wait>.01)bar(track,'g-wait',stop.arrival,stop.start);bar(track,'g-serve',stop.start,stop.start+stop.service);
+  line.append(name,track,time);root.append(line);
+ }
+ return root;
+}
 function appendSchedule(row,r,timing,i){
  if(!timing)return;const schedule=routeSchedule(r,timing,home(i));if(!schedule?.ok)return;
  const details=document.createElement('div');details.className='vehicle-schedule';
  const info=document.createElement('div');info.className='schedule-summary';info.textContent='Shift '+minuteText(schedule.departure)+'–'+minuteText(schedule.returnTime)+' · Driving '+fmt(schedule.drive,1)+' min · Waiting '+fmt(schedule.wait,1)+' min · Service '+fmt(schedule.service,0)+' min';details.append(info);
+ details.append(scheduleStrip(schedule,timing,i));details.onclick=e=>e.stopPropagation();details.onkeydown=e=>e.stopPropagation();
+ const times=document.createElement('details'),caption=document.createElement('summary');caption.textContent='Exact times';times.append(caption);
  const wrap=document.createElement('div');wrap.className='schedule-scroll';const table=document.createElement('table');table.className='schedule-table';table.innerHTML='<thead><tr><th>Stop</th><th>Time window</th><th>Arrival</th><th>Service start</th><th>Departure</th><th>Wait (min)</th></tr></thead>';
  const tbody=document.createElement('tbody');schedule.stops.forEach((stop,k)=>{
    const tr=document.createElement('tr'),p=pts[stop.id],w=timing.windows[stop.id],depot=isDepot(stop.id);
    const label=depot?(p.id+(k===0?' · depart':' · return')):p.id+(p.name?' · '+p.name:'');
    const cells=[label,minuteText(w.early)+'–'+minuteText(w.late),minuteText(stop.arrival,true),depot?'—':minuteText(stop.start,true),k===schedule.stops.length-1?'—':minuteText(stop.departure,true),fmt(stop.wait,1)];
    for(const [i,value] of cells.entries()){const td=document.createElement('td');td.textContent=value;if(i===5&&stop.wait>1e-6)td.className='wait-value';tr.append(td);}tbody.append(tr);
- });table.append(tbody);wrap.append(table);details.append(wrap);row.append(details);
+ });table.append(tbody);wrap.append(table);times.append(wrap);details.append(times);row.append(details);
 }
 function renderRouteTable(){const root=$('routeTable'),legend=$('routeLegend');root.replaceChildren();legend.replaceChildren();if(!result?.routes){root.className='route-table empty';root.textContent='Run optimization to generate a route plan.';$('routesCount').textContent='No routes';return;}root.className='route-table';$('routesCount').textContent=result.routes.length+' routes';const timing=timeData();result.routes.forEach((r,i)=>{
  const c=colors[i%colors.length],q=r.reduce((a,j)=>a+pts[j].demand,0),d=routeDistance(r,pts,costMatrix(),home(i)),f=heterogeneous()?fleetTypes[result.routeTypes[i]]:null,cap=f?.capacity??config().capacity,displayCost=f?money(mdCost(r,home(i),f,pts,costMatrix())):fmt(d,1)+' '+units();

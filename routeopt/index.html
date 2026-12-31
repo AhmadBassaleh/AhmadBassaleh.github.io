@@ -1,127 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BassRouting | Vehicle Routing Optimization</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive operations research portfolio by Ahmad Bassaleh. Optimize distribution routes on real roads with vehicle capacities, time windows, mixed fleets, site accessibility and multiple depots.">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#102a3e">
-<meta property="og:title" content="BassRouting — Vehicle Routing Optimization">
-<meta property="og:description" content="Explore real-road vehicle routing using mixed-integer programming and simulated annealing. A free operations research portfolio demo by Ahmad Bassaleh.">
+<title>BassRouting — Ahmad Bassaleh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="../lab/lab.css">
+<link rel="canonical" href="https://ahmadbassaleh.github.io/routeopt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmad Bassaleh">
+<meta property="og:title" content="BassRouting — Ahmad Bassaleh">
+<meta property="og:description" content="Interactive operations research portfolio by Ahmad Bassaleh. Optimize distribution routes on real roads with vehicle capacities, time windows, mixed fleets, site accessibility and multiple depots.">
+<meta property="og:url" content="https://ahmadbassaleh.github.io/routeopt/">
+<meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
+<meta property="og:image:alt" content="Ahmad Bassaleh">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="bass.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="styles.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="vendor/leaflet/leaflet.js"></script>
 </head>
-<body>
-<header class="topbar">
- <div class="brand"><span class="logo">B<span>↗</span></span><div><strong>Bass<span class="brand-light">Routing</span></strong><small>Operations research · Ahmad Bassaleh</small></div></div>
- <div class="header-status"><span class="dot"></span> Browser-local optimization <span class="version">V1.8.1 · Portfolio release</span></div>
-</header>
-<main class="app">
- <aside class="sidebar">
-  <div class="side-title"><h2>Problem setup</h2><span class="tag" id="modelTag">CVRP</span></div>
-  <div class="section tw-section">
-   <label class="section-label">Routing constraints</label>
-   <label class="switch-row" for="multiEnabled"><span><strong>Multiple depots</strong><small>Optimize assignment across depot fleets</small></span><input id="multiEnabled" type="checkbox" role="switch"></label>
-   <div id="multiControls" hidden><button id="loadMultiDemo" class="secondary full">Load two-depot example</button><p class="subtle">Every route returns to its own depot. Edit depot locations in the stops table and set vehicle quantities below.</p></div>
-   <label class="switch-row" for="windowsEnabled"><span><strong>Time windows</strong><small>Customer hours and service times</small></span><input id="windowsEnabled" type="checkbox" role="switch"></label>
-   <div id="timeControls" hidden>
-    <p class="subtle" id="depotHours">Depot: 08:00–17:00</p>
-    <div id="syntheticSpeed" hidden><label class="subtle" for="minutesPerUnit">Travel time (minutes per distance unit)</label><input id="minutesPerUnit" type="number" min="0.01" step="0.01" value="1"></div>
-    <button id="editWindows" class="secondary full">Edit time windows &amp; service</button>
-    <p class="subtle">Service starts within each window; early arrivals wait. Return before depot closes. Same-day plans only.</p>
-   </div>
-   <label class="switch-row access-switch" for="siteEnabled"><span><strong>Site accessibility</strong><small>Allowed vehicle types by customer</small></span><input id="siteEnabled" type="checkbox" role="switch"></label>
-   <div id="siteControls" hidden>
-    <p class="subtle">Requires heterogeneous fleet. Checked types can serve the customer; uncheck to prohibit access.</p>
-    <p id="accessCount" class="subtle">All customers allow all vehicle types.</p>
-    <button id="editAccess" class="secondary full">Edit vehicle accessibility</button>
-    <button id="resetAccess" class="secondary full">Allow all vehicle types</button>
-   </div>
-  </div>
-  <div class="section">
-   <label class="section-label" for="mode">Distance model</label>
-   <select id="mode"><option value="road">Geographic · road network</option><option value="euclidean">Academic · Euclidean</option></select>
-   <label class="section-label instance-label" for="instance">Instance</label>
-   <select id="instance"><option value="cluster">Clustered · 16 customers</option><option value="random">Random · 20 customers</option><option value="small">Small · 7 customers</option><option value="custom">Custom instance</option></select>
-   <div class="small-buttons"><button id="randomize" class="secondary">Regenerate</button><button id="importButton" class="secondary">Import CSV</button></div>
-   <input type="file" id="importFile" accept=".csv,text/csv" hidden>
-   <div id="instanceInfo" class="subtle"></div>
-   <div id="roadControls">
-    <label id="objectiveLabel" class="section-label instance-label" for="objective">Minimize</label>
-    <select id="objective"><option value="distance">Total road distance (mi)</option><option value="duration">Total driving time (min)</option></select>
-    <div class="matrix-box"><strong id="matrixLabel">Road costs</strong><p id="matrixInfo" class="subtle">Loading demo…</p><button id="buildMatrix" class="secondary full">Build road matrix</button><div class="small-buttons"><button id="importMatrix" class="secondary">Import JSON</button><button id="exportMatrix" class="secondary">Export JSON</button></div><input id="matrixFile" type="file" accept=".json,application/json" hidden></div>
-    <details class="location-tools"><summary>Search a public address</summary><label for="addressSearch" class="subtle">Address or place</label><input id="addressSearch" class="address-input" placeholder="e.g. Wichita State University" maxlength="200" autocomplete="off"><select id="searchTarget"><option value="customer">Add customer</option><option value="depot">Set primary depot</option><option value="addDepot" id="addressAddDepot" hidden disabled>Add depot</option></select><button id="searchAddress" class="secondary full">Find address</button><div id="searchResults" aria-live="polite"></div><p class="subtle">Occasional public-place searches via Photon (OpenStreetMap). No private addresses. <a href="https://github.com/komoot/photon#demo-server" target="_blank" rel="noopener noreferrer">Service details</a>.</p></details>
-    <label class="switch-row geometry-switch" for="autoGeometry"><span><strong>Draw real road paths automatically</strong><small>After optimization</small></span><input id="autoGeometry" type="checkbox" role="switch" checked></label>
-    <p class="subtle">Live matrices and route paths use the shared OSRM demo service. Use public locations only; 25 total stops per live matrix. <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">Usage &amp; privacy</a>.</p>
-   </div>
-  </div>
-  <div class="section">
-   <label class="section-label">Fleet</label>
-   <label class="switch-row" for="fleetEnabled"><span><strong>Heterogeneous fleet</strong><small>Vehicle types, quantities and costs</small></span><input id="fleetEnabled" type="checkbox" role="switch"></label>
-   <div id="homogeneousControls" class="field-grid" style="margin-top:10px"><label>Vehicle capacity<input type="number" id="capacity" min="1" max="100000" value="35" step="1"></label><label id="homogeneousQuantity">Max vehicles<input type="number" id="vehicles" min="1" max="60" value="4" step="1"></label></div>
-   <div id="fleetControls" hidden>
-    <div class="fleet-objective">Minimize total operating cost</div>
-    <div id="fleetTypes"></div>
-    <button id="addFleetType" class="secondary full">+ Vehicle type</button>
-    <div class="small-buttons"><button id="importFleet" class="secondary">Import fleet</button><button id="exportFleet" class="secondary">Export fleet</button></div>
-    <input id="fleetFile" type="file" accept=".json,application/json" hidden>
-    <p class="subtle">Fixed cost per dispatched vehicle + distance-based cost. Every type uses the same road network and estimated speeds.</p>
-   </div>
-   <div id="depotFleetControls" hidden><div class="fleet-objective">Vehicles stationed at each depot</div><div id="depotFleet"></div><p class="subtle">Enter the number of available vehicles at each location. Unused vehicles remain at their home depot.</p></div>
-   <div class="capacity-row"><span>Demand / available capacity</span><strong id="capacityPct">–</strong></div><div class="meter"><div id="capacityBar"></div></div>
-  </div>
-  <div class="section">
-   <label class="section-label">Solution method</label>
-   <div class="method-options">
-    <label class="method"><input type="radio" name="method" value="sa"><span><strong>Simulated annealing</strong><small>Heuristic search · no optimality proof</small></span><span class="method-icon">≈</span></label>
-    <label class="method"><input type="radio" name="method" value="mip" checked><span><strong>Mixed-integer programming</strong><small>HiGHS · optimality bounds</small></span><span class="method-icon">∑</span></label>
-   </div>
-   <label class="section-label" for="runtimePreset" style="margin-top:15px">Computational budget</label>
-   <select id="runtimePreset"><option value="10">Quick · 10 seconds</option><option value="60">Standard · 1 minute</option><option value="300">Detailed · 5 minutes</option><option value="1800">Extended · 30 minutes</option><option value="custom">Custom runtime</option></select>
-   <div class="field-grid runtime-fields"><label>Time limit (s)<input type="number" id="seconds" min="1" step="1" value="10"></label><label>Random seed<input type="number" autocomplete="off" id="seed" min="0" max="1000000000" value="42"></label></div>
-   <div id="runProgress" class="run-progress" hidden><div><span id="runElapsed">0.0 s elapsed</span><span id="runBudget">10 s budget</span></div><div class="meter"><div id="runBar"></div></div></div>
-   <button class="run" id="solve">Run optimization</button>
-   <button class="stop" id="stop" hidden>Stop &amp; keep best solution</button>
-   <p id="status" role="status" aria-live="polite" class="status">Ready to optimize.</p>
-  </div>
-  <div class="section roadmap"><label class="section-label">Model features</label>
-    <div class="extension active"><span class="check">✓</span> Vehicle capacity <span>Enabled</span></div>
-    <div class="extension" id="multiExtension"><span class="lock">○</span> Multiple depots <span>Optional</span></div>
-    <div class="extension" id="windowExtension"><span class="lock">○</span> Time windows <span>Optional</span></div>
-    <div class="extension" id="fleetExtension"><span class="lock">○</span> Heterogeneous fleet <span>Optional</span></div>
-    <div class="extension" id="siteExtension"><span class="lock">○</span> Site accessibility <span>Optional</span></div>
-  </div>
-  <div class="sidebar-foot">Research and educational demonstration. No commercial dispatch or confidential data.</div>
- </aside>
- <section class="workspace">
-  <div class="workspace-heading"><div><p class="eyebrow">VEHICLE ROUTING LAB</p><h1 id="problemTitle">Capacitated vehicle routing</h1><p>Optimize vehicle routes on real roads or academic instances.</p></div><div class="workspace-actions"><button id="quickGuide" class="secondary">Quick guide</button><button id="exportInstance" class="secondary top-export">Export instance</button><button class="run top-run" id="topSolve">Run optimization</button></div></div>
-  <div class="metrics">
-   <article><span id="metricCostLabel">Total road distance</span><strong id="metricDistance">—</strong><small id="metricCostUnit">miles</small></article>
-   <article><span>Vehicles used</span><strong id="metricVehicles">—</strong><small id="metricVehiclesSub">of available fleet</small></article>
-   <article><span>Customers served</span><strong id="metricServed">—</strong><small id="servedSub">verified coverage</small></article>
-   <article><span>Optimality gap</span><strong id="metricGap">—</strong><small id="metricGapSub">MIP only</small></article>
+<body class="p-projects lab bass">
+<a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="../index.html">Home</a><a href="../projects.html" class="here">Optimization Lab</a><a href="../work-experience.html">Industry</a><a href="../teaching.html">Teaching</a><a href="../publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="../education.html">Education</a><a href="../skills.html">Skills</a><a href="../service-awards.html">Service &amp; Awards</a><a href="../certificates.html">Certificates</a></div></details></nav></div></header>
+<main id="content" class="workspace">
+  <div class="crumb"><a href="../projects.html">← Optimization Lab</a></div>
+  <h1>BassRouting</h1>
+  <p class="lede">Plan delivery routes for a whole fleet. Change the customers, vehicles and rules, then find the routes that cost the least.</p>
+  <div class="bench">
+   <div class="work">
+    <div class="stage">
+      <div class="stage-top"><div><strong id="problemTitle">Capacitated vehicle routing</strong><span class="tag" id="modelTag">CVRP</span></div>
+        <div class="map-actions"><button type="button" id="addMode">+ Add stop</button><button type="button" id="addDepot" hidden>+ Depot</button><button type="button" id="depotMode">Set depot</button><button type="button" id="resetView">Fit</button></div></div>
+      <div class="map-body"><div id="geoMap" aria-label="Geographic customer locations and routes"></div><canvas id="map" aria-label="Customer locations and optimized routes"></canvas><div id="mapHint" class="map-hint">Click a customer to edit information</div><div class="map-key"><span class="legend-depot">◆</span> Depot <span class="legend-customer">●</span> Customer</div></div>
+      <div id="geoStatus" class="geo-status"><span id="geometryInfo" role="status" aria-live="polite">Road paths appear automatically after optimization.</span><button type="button" class="text-button" id="fetchGeometry" disabled>Fetch road paths</button></div>
+      <div id="routeLegend" class="route-legend"></div>
+    </div>
+  <div class="readout">
+    <div><b id="metricDistance">–</b><span id="metricCostLabel">Total road distance</span><small id="metricCostUnit">miles</small></div>
+    <div><b id="metricVehicles">–</b>Vehicles used<small id="metricVehiclesSub">of available fleet</small></div>
+    <div><b id="metricServed">–</b>Customers served<small id="servedSub">verified coverage</small></div>
+    <div><b id="metricGap">–</b>Optimality gap<small id="metricGapSub">MIP only</small></div>
   </div>
   <div id="depotUsage" class="depot-usage" hidden aria-label="Depot vehicle utilization"></div>
-  <div id="fleetSummary" class="fleet-summary" hidden><div><span>Total fixed cost</span><strong id="fleetFixed">—</strong></div><div><span>Total distance-based cost</span><strong id="fleetVariable">—</strong></div><div><span>Total distance</span><strong id="fleetDistance">—</strong></div><div><span>Fleet allocation</span><div id="fleetAllocation">—</div></div></div>
-  <div class="main-grid">
-   <article class="panel map-panel"><div class="panel-head"><div><h2>Route network</h2><p id="mapSubtitle">Road network · OpenStreetMap</p></div><div class="map-actions"><button id="addMode" class="secondary">+ Add stop</button><button id="addDepot" class="secondary" hidden>+ Depot</button><button id="depotMode" class="secondary">Set depot</button><button id="resetView" class="secondary">Fit</button></div></div>
-    <div class="map-body"><div id="geoMap" aria-label="Geographic customer locations and routes"></div><canvas id="map" aria-label="Customer locations and optimized routes"></canvas><div id="mapHint" class="map-hint">Click a customer to edit information</div><div class="map-key"><span class="legend-depot">◆</span> Depot <span class="legend-customer">●</span> Customer</div></div>
-    <div id="geoStatus" class="geo-status"><span id="geometryInfo" role="status" aria-live="polite">Road paths appear automatically after optimization.</span><button class="text-button" id="fetchGeometry" disabled>Fetch road paths</button></div><div id="routeLegend" class="route-legend"></div>
-   </article>
-   <article class="panel convergence-panel"><div class="panel-head"><div><h2>Optimization results</h2><p id="algorithmLabel">Run a solver to display results</p></div><span id="verifiedBadge" class="badge neutral">Not solved</span></div>
-    <div class="result-details"><div><label>Termination</label><strong id="termination">—</strong></div><div><label>Runtime</label><strong id="runtime">—</strong></div><div><label>Lower bound</label><strong id="bound">—</strong></div><div><label>Initial SA objective</label><strong id="baseline">—</strong></div></div>
-    <div class="chart-title">Best incumbent <small id="chartNote">Incumbent improvement history</small></div>
-    <div class="chart-wrap"><canvas id="chart" aria-label="Best objective over elapsed time"></canvas></div>
-    <div class="result-footer"><button id="exportSolution" class="secondary" disabled>Export solution</button><button id="exportLP" class="secondary">Download MILP</button></div>
-   </article>
+  <div id="fleetSummary" class="box fleet-summary" hidden><div>Total fixed cost<strong id="fleetFixed">–</strong></div><div>Total distance-based cost<strong id="fleetVariable">–</strong></div><div>Total distance<strong id="fleetDistance">–</strong></div><div>Fleet allocation<div id="fleetAllocation">–</div></div></div>
+  <section class="box"><div class="box-head"><div><h2>Route plan</h2><p id="routeSubtitle">Stop sequences and vehicle loads</p></div><small id="routesCount">No routes</small></div><div class="g-key tw-key"><span style="--c:#a9cfc3">Open hours</span><span style="--c:repeating-linear-gradient(135deg,#b87a16 0 2px,#fff 2px 5px)">Waiting</span><span style="--c:#14232c">Service</span></div><div id="routeTable" class="route-table empty">Run optimization to generate a route plan.</div></section>
+   </div>
+    <div class="controls">
+      <fieldset>
+        <label class="lab-label" for="mode">Map</label>
+        <select id="mode"><option value="road">Real roads</option><option value="euclidean">Open plane, straight lines</option></select>
+        <label class="lab-label" for="instance" style="margin-top:.7rem">Example</label>
+        <select id="instance"><option value="cluster">Clustered · 16 customers</option><option value="random">Random · 20 customers</option><option value="small">Small · 7 customers</option><option value="custom">Custom instance</option></select>
+        <div class="small-buttons"><button type="button" id="randomize">Regenerate</button><button type="button" id="importButton">Import CSV</button></div>
+        <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+        <div id="instanceInfo" class="subtle"></div>
+        <div id="roadControls">
+          <label id="objectiveLabel" class="lab-label" for="objective" style="margin-top:.7rem">Minimize</label>
+          <select id="objective"><option value="distance">Total road distance (mi)</option><option value="duration">Total driving time (min)</option></select>
+          <div class="matrix-box"><strong id="matrixLabel">Road costs</strong><p id="matrixInfo" class="subtle">Loading demo…</p><button type="button" id="buildMatrix" class="full">Build road matrix</button></div>
+          <details class="more-options"><summary>Addresses and road data</summary>
+            <label for="addressSearch" class="subtle">Find a public address or place</label><input type="text" id="addressSearch" class="address-input" placeholder="e.g. Wichita State University" maxlength="200" autocomplete="off">
+            <div style="margin-top:.5rem"><select aria-label="Use the address as" id="searchTarget"><option value="customer">Add customer</option><option value="depot">Set primary depot</option><option value="addDepot" id="addressAddDepot" hidden disabled>Add depot</option></select></div>
+            <button type="button" id="searchAddress" class="full">Find address</button><div id="searchResults" aria-live="polite"></div>
+            <div class="small-buttons"><button type="button" id="importMatrix">Import JSON</button><button type="button" id="exportMatrix">Export JSON</button></div><input id="matrixFile" type="file" accept=".json,application/json" hidden>
+            <label class="choice"><input id="autoGeometry" type="checkbox" checked><span>Draw street paths<small>After each optimization</small></span></label>
+            <p class="subtle">Searches use <a href="https://github.com/komoot/photon#demo-server" target="_blank" rel="noopener noreferrer">Photon</a> and roads use the shared <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM demo service</a>. Use public locations only, up to 25 stops.</p>
+          </details>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Fleet</legend>
+        <label class="choice"><input id="fleetEnabled" type="checkbox"><span>Mixed fleet<small>Vehicle types with their own size and cost</small></span></label>
+        <div id="homogeneousControls" class="field-grid" style="margin-top:0"><label>Vehicle capacity<input type="number" id="capacity" min="1" max="100000" value="35" step="1"></label><label id="homogeneousQuantity">Max vehicles<input type="number" id="vehicles" min="1" max="60" value="4" step="1"></label></div>
+        <div id="fleetControls" hidden><div class="fleet-objective" style="margin-top:0">Minimize total operating cost</div><div id="fleetTypes"></div><button type="button" id="addFleetType" class="full">+ Vehicle type</button><div class="small-buttons"><button type="button" id="importFleet">Import fleet</button><button type="button" id="exportFleet">Export fleet</button></div><input id="fleetFile" type="file" accept=".json,application/json" hidden><p class="subtle">Each vehicle used has a fixed cost plus a cost per mile. All types share the same roads and speeds.</p></div>
+        <div id="depotFleetControls" hidden><div class="fleet-objective">Vehicles at each depot</div><div id="depotFleet"></div></div>
+        <div class="capacity-row"><span>Demand / fleet capacity</span><strong id="capacityPct">–</strong></div><div class="meter"><div id="capacityBar"></div></div>
+      </fieldset>
+      <fieldset>
+        <legend>Add real-world rules</legend>
+        <label class="choice"><input id="windowsEnabled" type="checkbox"><span>Time windows<small>Customer hours and service times</small></span></label>
+        <div id="timeControls" class="sub" hidden><p class="subtle" id="depotHours">Depot: 08:00–17:00</p><div id="syntheticSpeed" hidden><label class="subtle" for="minutesPerUnit">Minutes per distance unit</label><input id="minutesPerUnit" type="number" min="0.01" step="0.01" value="1"></div><button type="button" id="editWindows" class="full">Edit hours and service</button><p class="subtle">Vehicles that arrive early wait. All must be back before the depot closes.</p></div>
+        <label class="choice"><input id="siteEnabled" type="checkbox"><span>Site access<small>Limit which vehicles can serve a customer</small></span></label>
+        <div id="siteControls" class="sub" hidden><p id="accessCount" class="subtle">All customers allow all vehicle types.</p><button type="button" id="editAccess" class="full">Edit site access</button><button type="button" id="resetAccess" class="full">Allow all vehicle types</button></div>
+        <label class="choice"><input id="multiEnabled" type="checkbox"><span>Multiple depots<small>Decide which depot serves each customer</small></span></label>
+        <div id="multiControls" class="sub" hidden><button type="button" id="loadMultiDemo" class="full">Load two-depot example</button><p class="subtle">Every vehicle returns to its own depot.</p></div>
+      </fieldset>
+      <fieldset>
+        <legend>Method</legend>
+        <label class="choice"><input type="radio" name="method" value="sa"><span>Simulated annealing<small>Accept some worse moves to escape dead ends</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="mip" checked><span>Exact<small>Integer programming, can prove the answer is optimal</small></span></label>
+        <label class="lab-label" for="runtimePreset" style="margin-top:.7rem">Time limit</label>
+        <select id="runtimePreset"><option value="10">Quick · 10 seconds</option><option value="60">Standard · 1 minute</option><option value="300">Detailed · 5 minutes</option><option value="1800">Extended · 30 minutes</option><option value="custom">Custom runtime</option></select>
+        <div class="field-grid"><label>Seconds<input type="number" id="seconds" min="1" step="1" value="10"></label><label>Random seed<input type="number" autocomplete="off" id="seed" min="0" max="1000000000" value="42"></label></div>
+      </fieldset>
+      <div class="run-area">
+      <div id="runProgress" class="run-progress" hidden><div><span id="runElapsed">0.0 s elapsed</span><span id="runBudget">10 s budget</span></div><div class="meter"><div id="runBar"></div></div></div>
+      <button type="button" class="go" id="topSolve">Run optimization</button>
+      <p id="status" role="status" aria-live="polite" class="status">Ready to optimize.</p>
+      </div>
+      <!-- Kept for app.mjs: the button above both runs and stops. -->
+      <div hidden><button id="solve"></button><button id="stop"></button><span id="multiExtension"></span><span id="windowExtension"></span><span id="fleetExtension"></span><span id="siteExtension"></span><span id="mapSubtitle"></span></div>
+    </div>
   </div>
-  <div class="bottom-grid">
-   <article class="panel"><div class="panel-head"><div><h2>Route plan</h2><p id="routeSubtitle">Stop sequences and vehicle loads</p></div><small id="routesCount">No routes</small></div><div id="routeTable" class="route-table empty">Run optimization to generate a route plan.</div></article>
-   <article class="panel customers-panel"><div class="panel-head"><div><h2 id="stopsTitle">Customers</h2><p id="customersSubtitle">Edit coordinates and demand</p></div><button id="addRow" class="secondary">+ Customer</button></div><div id="accessHint" class="access-hint" hidden><span class="access-check-example">✓</span> Allowed vehicle type <span class="access-denied-example">–</span> Prohibited type. Depots accept all types.</div><div class="table-scroll"><table><thead><tr id="customerHeader"><th>Stop</th><th id="colX">Lon</th><th id="colY">Lat</th><th>Demand</th><th class="time-col" hidden>Window opens</th><th class="time-col" hidden>Latest start / depot close</th><th class="time-col" hidden>Service (min)</th><th></th></tr></thead><tbody id="customers"></tbody></table></div></article>
+  <div class="cols wide-table">
+    <section class="box"><div class="box-head"><div><h2>Solver results</h2><p id="algorithmLabel">Run a solver to display results</p></div><span id="verifiedBadge" class="badge neutral">Not solved</span></div>
+      <div class="result-details"><div><label>Status</label><strong id="termination">–</strong></div><div><label>Runtime</label><strong id="runtime">–</strong></div><div><label>Lower bound</label><strong id="bound">–</strong></div><div><label>First annealing solution</label><strong id="baseline">–</strong></div></div>
+      <div class="chart-title">Best solution over time <small id="chartNote"></small></div><div class="chart-wrap"><canvas id="chart" aria-label="Best objective over elapsed time"></canvas></div>
+      <div class="result-footer"><button type="button" id="exportSolution" disabled>Export solution</button><button type="button" id="exportInstance">Export instance</button><button type="button" id="exportLP">Download MILP</button></div></section>
+    <section class="box customers-panel"><div class="box-head"><div><h2 id="stopsTitle">Customers</h2><p id="customersSubtitle">Edit coordinates and demand</p></div><button type="button" id="addRow">+ Customer</button></div>
+      <div id="accessHint" class="access-hint" hidden><span class="access-check-example">✓</span> Allowed &nbsp; <span class="access-denied-example">–</span> Not allowed. Depots accept all types.</div>
+      <div class="table-scroll"><table><thead><tr id="customerHeader"><th>Stop</th><th id="colX">Lon</th><th id="colY">Lat</th><th>Demand</th><th class="time-col" hidden>Window opens</th><th class="time-col" hidden>Latest start / depot close</th><th class="time-col" hidden>Service (min)</th><th></th></tr></thead><tbody id="customers"></tbody></table></div></section>
   </div>
-  <footer>BassRouting · Research portfolio by Ahmad Bassaleh. <span class="footer-links"><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report map issue</a><button id="modelInfo" class="text-button">Models, limits &amp; privacy</button></span></footer>
- </section>
+  <details class="box math-block"><summary>See the math</summary>
+    <p>Let <i>x<sub>ij</sub></i> be 1 if a vehicle drives directly from <i>i</i> to <i>j</i>, and <i>c<sub>ij</sub></i> the distance or driving time. Location 0 is the depot, <i>q<sub>i</sub></i> is the demand of customer <i>i</i>, <i>Q</i> the vehicle capacity and <i>K</i> the number of vehicles. <i>u<sub>i</sub></i> tracks the load delivered up to and including customer <i>i</i>.</p>
+    <div class="math"><div>minimize &nbsp; Σ<sub>i≠j</sub> c<sub>ij</sub> x<sub>ij</sub></div><div>Σ<sub>j</sub> x<sub>ij</sub> = 1 &nbsp; and &nbsp; Σ<sub>j</sub> x<sub>ji</sub> = 1 &nbsp;&nbsp; for every customer i</div><div>Σ<sub>j</sub> x<sub>0j</sub> ≤ K &nbsp; and &nbsp; Σ<sub>j</sub> x<sub>0j</sub> = Σ<sub>j</sub> x<sub>j0</sub></div><div>u<sub>i</sub> − u<sub>j</sub> + Q x<sub>ij</sub> ≤ Q − q<sub>j</sub> &nbsp;&nbsp; for customers i ≠ j</div><div>q<sub>i</sub> ≤ u<sub>i</sub> ≤ Q</div></div>
+    <p>The first two lines after the objective send one vehicle to each customer and bring every vehicle home. The load constraints do two jobs: they respect capacity and rule out loops that never visit the depot (Miller–Tucker–Zemlin constraints).</p>
+    <h3>Time windows</h3>
+    <p><i>t<sub>i</sub></i> is when service starts, <i>s<sub>i</sub></i> the service time and <i>τ<sub>ij</sub></i> the travel time. Similar constraints cover leaving the depot and returning before it closes.</p>
+    <div class="math"><div>t<sub>i</sub> + s<sub>i</sub> + τ<sub>ij</sub> ≤ t<sub>j</sub> + M<sub>ij</sub> (1 − x<sub>ij</sub>) &nbsp;&nbsp; for customers i ≠ j</div><div>open<sub>i</sub> ≤ t<sub>i</sub> ≤ close<sub>i</sub></div></div>
+    <h3>Mixed fleet and site access</h3>
+    <p>Each arc also gets a vehicle type <i>k</i>, with capacity <i>Q<sub>k</sub></i>, fixed cost <i>F<sub>k</sub></i>, cost per mile <i>r<sub>k</sub></i> and <i>n<sub>k</sub></i> vehicles available. A vehicle keeps its type along the whole route.</p>
+    <div class="math"><div>minimize &nbsp; Σ<sub>k</sub> ( F<sub>k</sub> Σ<sub>j</sub> x<sub>0jk</sub> + r<sub>k</sub> Σ<sub>i≠j</sub> d<sub>ij</sub> x<sub>ijk</sub> )</div><div>Σ<sub>j</sub> x<sub>jik</sub> = Σ<sub>j</sub> x<sub>ijk</sub> &nbsp;&nbsp; for every customer i and type k</div><div>Σ<sub>j</sub> x<sub>0jk</sub> ≤ n<sub>k</sub> &nbsp;&nbsp; for every type k</div><div>u<sub>i</sub> ≤ Σ<sub>k</sub> Q<sub>k</sub> Σ<sub>j</sub> x<sub>jik</sub> &nbsp;&nbsp; for every customer i</div><div>Σ<sub>j</sub> x<sub>jik</sub> = 0 &nbsp;&nbsp; if type k is not allowed at customer i</div></div>
+    <h3>Multiple depots</h3>
+    <p>Arcs are indexed by home depot as well as vehicle type. Each depot has its own vehicle limits, and every vehicle ends where it started, so the model decides customer assignments and routes together.</p>
+    <h3>How it is solved</h3>
+    <p>Exact builds this model and solves it with the open-source <a href="https://highs.dev/">HiGHS</a> solver. If it finishes, the answer is proven optimal. If it hits the time limit, the gap shows how far the best routes could be from the lower bound. Simulated annealing builds a feasible plan, then relocates, swaps and reverses stops while a falling temperature makes worse moves less likely. Every plan is checked separately before it is shown.</p>
+    <p>Use <strong>Download MILP</strong> to get the full model for your current data.</p>
+  </details>
+  <p class="foot-note">For research and teaching, not commercial dispatch. Do not enter confidential data. <button type="button" class="text-button" id="quickGuide">Quick guide</button> · <button type="button" id="modelInfo" class="text-button">Limits and privacy</button> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue</a></p>
 </main>
 <dialog id="infoDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">BassRouting guide</h2><button id="closeDialog" class="secondary">Close</button></div>
 <section class="guide-section"><h3>Try it in three steps</h3>
@@ -130,5 +140,18 @@
 <section class="guide-section"><h3>Scope and limitations</h3><div class="guide-limits"><div><strong>100</strong><span>customers · SA</span></div><div><strong>40</strong><span>customers · MIP</span></div><div><strong>8</strong><span>depots</span></div><div><strong>60</strong><span>vehicles</span></div><div><strong>12</strong><span>vehicle types</span></div><div><strong>25</strong><span>stops · live matrix</span></div></div><p>Limits are input caps, not guaranteed solve sizes. Runtime and solution quality depend on the instance and your device. All routes are closed and serve each customer once; no split deliveries, overnight shifts, live traffic, road restrictions by vehicle, EV charging or trailer routing.</p></section>
 <section class="guide-section"><h3>Privacy and data sources</h3><p>Optimization runs in your own browser. The application does not upload your model or store your instance on an application server. Map tiles, optional public-place lookups, and live route requests contact external services; those providers may receive coordinates, search terms and network metadata. Use public, illustrative data only. Export your work before leaving.</p><p>Public map services are for light, noncommercial demonstrations and may throttle or become unavailable. Use an authorized routing provider or imported cost matrix for other use.</p><p class="provider-links"><a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener noreferrer">OpenStreetMap tiles</a> · <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM routing</a> · <a href="https://github.com/komoot/photon#demo-server" target="_blank" rel="noopener noreferrer">Photon geocoding</a> · <a href="vendor/LICENSE" target="_blank" rel="noopener noreferrer">HiGHS license</a> · <a href="vendor/leaflet/LICENSE" target="_blank" rel="noopener noreferrer">Leaflet license</a></p></section>
 <h3>Optimization models and algorithms</h3><p><strong>CVRP.</strong> Minimize the selected directed travel cost (road distance, estimated drive time, or Euclidean distance) while serving each customer exactly once, respecting vehicle capacity and the maximum number of vehicles. Routes begin and end at the depot.</p><p><strong>VRPTW (optional).</strong> Fixed depot opening departure, same-day service-start time windows, nonnegative service durations, waiting permitted, and return by depot closing. Both methods use estimated directed travel durations even when minimizing distance. The MILP adds service-start variables and arc-specific big-M timing constraints; SA rejects time-infeasible insertions and moves. Exported arrival and departure schedules are independently forward-calculated, not separately optimized to minimize waiting.</p><p><strong>Heterogeneous fleet (optional).</strong> Specify finite quantities, capacities, fixed dispatch costs and variable distance costs by vehicle type. The objective minimizes total operating cost in USD (per mile in road mode, per distance unit in academic mode). Each used vehicle performs one closed route. Type-specific arc variables preserve type continuity and enforce fleet availability; accumulated loads respect the assigned vehicle capacity. SA uses finite vehicle slots, feasible insertions, relocation, swap, reversal and whole-route vehicle reassignment. All vehicle types share the same travel-time and distance matrices; truck-specific road restrictions are not yet modeled.</p><p><strong>Site-dependent accessibility (optional).</strong> Requires a heterogeneous fleet. Each customer has a binary permission for every vehicle type. The MILP forbids incoming arcs for prohibited types and type continuity forbids departure by those types; SA rejects incompatible insertions and all affected-route moves, including whole-route vehicle exchanges. All returned solutions are independently checked for compatibility. Permissions concern customer sites only, not road, bridge, height or weight restrictions.</p><p><strong>Multi-depot routing (optional).</strong> Optimizes customer allocation and route sequences simultaneously. Every vehicle starts and returns at its assigned home depot, with independent vehicle availability at each depot and optional depot operating hours. The MIP indexes arcs by depot and vehicle type; SA includes cross-depot relocations, swaps and complete route reassignments. No inter-depot transfers or open routes. Up to 8 depots, 60 vehicles, 100 customers for SA and 40 customers for MIP, subject to browser resources.</p><p><strong>MIP.</strong> Directed binary arc variables, customer flow constraints, depot balance, fleet limit and capacity-based MTZ subtour elimination. HiGHS solves the model locally through WebAssembly. Time-limited solutions are not reported as proved optimal.</p><p><strong>SA.</strong> Multiple constructive initializations and capacity-feasible relocation, swap and reversal neighborhoods with a cooling schedule. This is a standalone demonstration engine, not the original dissertation solver.</p><p><strong>Computational budget.</strong> Choose a preset or enter a custom number of seconds. SA searches until the time limit; MIP may finish early when optimality or infeasibility is proved. Stop retains the most recent independently validated incumbent, if one exists. Solver initialization and reporting may add overhead. Keep the browser tab open while solving.</p><p>Geographic mode uses OSRM driving distances along fastest paths and estimated drive times (not shortest-distance paths, live traffic or commercial truck navigation). The bundled Wichita instance contains cached network costs and route shapes; custom coordinates require a live matrix or matching imported JSON. Actual road geometry is loaded automatically for final solutions (including a retained incumbent when stopped), with a manual retry if the public service is unavailable. Directional arrows follow the route from depot to customers and back. Dashed lines indicate temporary sequence previews, not road paths. Imported matrices retain their own costs; permission is required before sending their locations to OSRM to draw geometry. The OpenStreetMap basemap and optional Photon geocoding are external.</p></dialog>
-<script type="module" src="app.mjs"></script>
-</body></html>
+<script type="module" src="app.mjs?v=2"></script>
+
+<script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script>
+<script
+  data-goatcounter="https://ahmadbassaleh.goatcounter.com/count"
+  async src="https://gc.zgo.at/count.js">
+</script>
+</body>
+</html>

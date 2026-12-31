@@ -36,9 +36,9 @@
     <div class="controls">
       <fieldset>
         <label class="lab-label" for="place">Map</label>
-        <select id="place"><option value="plane">Open plane, straight lines</option><option value="road">Wichita, real roads</option></select>
+        <select id="place"><option value="road">Wichita, real roads</option><option value="plane">Open plane, straight lines</option></select>
         <div id="planeFields" class="pair-fields"><select id="count" aria-label="Number of stops"><option value="10">10 stops</option><option value="20" selected>20 stops</option><option value="30">30 stops</option><option value="40">40 stops</option></select><button type="button" id="shuffle">New map</button></div>
-        <div id="roadFields" hidden><select id="goal" aria-label="What to minimize" style="margin-top:.6rem"><option value="distance">Minimize miles</option><option value="duration">Minimize driving time</option></select><p class="hint">After you change stops, their coordinates are sent to the public OSRM service to look up roads. Up to 24 stops.</p></div>
+        <div id="roadFields" hidden><select id="goal" aria-label="What to minimize" style="margin-top:.6rem"><option value="distance">Minimize miles</option><option value="duration">Minimize driving time</option></select><p class="hint">Stop locations are sent to the public OSRM service to look up streets. Up to 24 stops.</p></div>
       </fieldset>
       <fieldset>
         <label class="choice"><input type="checkbox" id="useWindows"><span>Time windows<small>Each stop has opening hours</small></span></label>
@@ -81,7 +81,7 @@
     <p>Exact uses the open-source <a href="https://highs.dev/">HiGHS</a> solver. Local search uses 2-opt and or-opt moves. With time windows it first reduces lateness, then distance.</p>
   </details>
 </main>
-<script type="module" src="lab/tsp-app.mjs"></script>
+<script type="module" src="lab/tsp-app.mjs?v=2"></script>
 <script>
 const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
 function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
