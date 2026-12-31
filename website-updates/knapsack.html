@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find the most valuable load you can carry. Enter or paste your packages, set the capacity and get a proven best packing in your browser.">
+<title>Knapsack — Ahmad Bassaleh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="lab/lab.css">
+<link rel="stylesheet" href="lab/knapsack.css?v=3">
+<link rel="canonical" href="https://ahmadbassaleh.github.io/knapsack.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmad Bassaleh">
+<meta property="og:title" content="Knapsack — Ahmad Bassaleh">
+<meta property="og:description" content="Find the most valuable load you can carry. Enter or paste your packages, set the capacity and get a proven best packing in your browser.">
+<meta property="og:url" content="https://ahmadbassaleh.github.io/knapsack.html">
+<meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
+<meta property="og:image:alt" content="Ahmad Bassaleh">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="p-projects lab">
+<a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html" class="here">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header>
+<main id="content">
+  <div class="crumb"><a href="projects.html">← Optimization Lab</a></div>
+  <h1>Knapsack</h1>
+  <p class="lede">Enter your packages and how much you can carry, and get the most valuable load. Click or tap a package to move it yourself.</p>
+  <div class="bench">
+    <div class="stage">
+      <div class="stage-top"><strong id="title"></strong><span id="titleValue"></span></div>
+      <div class="yard-wrap"><div class="yard" id="yard"><div class="yard-head">Packages</div><div id="vanText"></div><div id="van"><span id="free"></span></div></div></div>
+      <div class="player" id="player" hidden><button type="button" id="play">Replay</button><input type="range" id="step" min="0" value="0" aria-label="Solution step"><output id="stepText"></output></div>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <label class="lab-label" for="set">Packages</label>
+        <select id="set"><option value="van">Example, 12 packages</option><option value="20">Random, 20 packages</option><option value="40">Random, 40 packages</option><option value="empty">Start empty</option><option value="own">My packages</option></select>
+        <button type="button" id="shuffle" style="width:100%;margin-top:.6rem" hidden>New packages</button>
+        <p class="hint">Edit, add or paste packages below.</p>
+      </fieldset>
+      <fieldset>
+        <label class="lab-label" for="capNumber">Capacity (kg)</label>
+        <input type="number" id="capNumber" min="0" step="any" value="23">
+        <input type="range" id="cap" min="0" max="40" value="23" aria-label="Capacity slider">
+      </fieldset>
+      <fieldset>
+        <legend>Method</legend>
+        <label class="choice"><input type="radio" name="method" value="greedy"><span>Greedy<small>Quick estimate, not always the best</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="dp" checked><span>Dynamic programming<small>Exact, best for whole-number weights</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="bnb"><span>Branch and bound<small>Exact, best for large capacities</small></span></label>
+      </fieldset>
+      <button type="button" id="solve" style="width:100%">Show the steps</button>
+      <p class="status-line" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="readout">
+    <div><b id="rValue">–</b>value packed</div>
+    <div><b id="rWeight">–</b><span id="rWeightText">packed</span></div>
+    <div><b id="rCount">–</b>packages loaded</div>
+    <div><b id="rGap">–</b><span id="rGapText">below the best possible</span></div>
+  </div>
+  <section class="box"><h2>Packages</h2><p id="itemCount"></p>
+    <div class="scroll item-scroll"><table><thead><tr><th>Name</th><th>Weight (kg)</th><th>Value ($)</th><th>Packed</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+    <div class="row-actions"><button type="button" id="add">Add a package</button><button type="button" id="download">Download packing list</button></div>
+    <details id="pasteBox" class="paste-box"><summary>Paste a list from Excel</summary><label for="paste">One package per line: name, weight, value. This replaces the current list.</label><textarea id="paste" rows="6" placeholder="Laptops, 5, 95&#10;Coffee, 4, 52"></textarea><button type="button" id="usePaste">Use this list</button> <span id="pasteText" class="status-line bad" role="alert"></span></details>
+  </section>
+  <section class="box"><h2>Compare the methods</h2><div class="scroll"><table><thead><tr><th>Method</th><th>Value</th><th>Gap</th><th>Work</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+  <details class="box"><summary>See the math</summary>
+    <p>Let <i>x<sub>i</sub></i> be 1 if package <i>i</i> goes in the van, with value <i>v<sub>i</sub></i> and weight <i>w<sub>i</sub></i>. <i>W</i> is the capacity.</p>
+    <div class="math"><div>maximize &nbsp; Σ<sub>i</sub> v<sub>i</sub> x<sub>i</sub></div><div>Σ<sub>i</sub> w<sub>i</sub> x<sub>i</sub> ≤ W</div><div>x<sub>i</sub> ∈ {0, 1}</div></div>
+    <p><strong>Greedy</strong> sorts by v<sub>i</sub> / w<sub>i</sub> and packs whatever still fits. It is fast but can miss the best packing, because it never looks back.</p>
+    <p><strong>Dynamic programming</strong> stores the best value f(k, c) using only the first k packages and capacity c:</p>
+    <div class="math"><div>f(k, c) = max { f(k−1, c), &nbsp; v<sub>k</sub> + f(k−1, c − w<sub>k</sub>) } &nbsp;&nbsp; if w<sub>k</sub> ≤ c</div><div>f(k, c) = f(k−1, c) &nbsp;&nbsp; otherwise</div></div>
+    <p>It fills about n × W cells, so it is exact and quick when the capacity is a modest whole number. Weights with decimals are scaled up to whole numbers first, and very large tables switch to branch and bound.</p>
+    <p><strong>Branch and bound</strong> tries packing or leaving each package. At each point it computes an upper bound by letting packages be split (0 ≤ x<sub>i</sub> ≤ 1). If that bound cannot beat the best packing found so far, the whole branch is dropped.</p>
+  </details>
+</main>
+<script type="module" src="lab/knapsack-app.mjs?v=3"></script>
+<script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script>
+<script
+  data-goatcounter="https://ahmadbassaleh.goatcounter.com/count"
+  async src="https://gc.zgo.at/count.js">
+</script>
+</body>
+</html>

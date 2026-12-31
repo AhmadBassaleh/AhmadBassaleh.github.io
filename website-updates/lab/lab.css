@@ -1,0 +1,85 @@
+/* Shared by every Optimization Lab page. Colours and fonts come from portfolio.css. */
+body.lab main{max-width:1170px;padding-top:2.2rem}
+.lab h1{font-size:clamp(2.1rem,4.4vw,3rem);letter-spacing:-.035em;margin:0 0 .6rem}
+.lab .lede{max-width:44rem;color:#39494d;margin:0 0 1.6rem}
+.lab [hidden]{display:none!important}
+.crumb{font-size:.88rem;margin-bottom:.8rem}
+/* Tool cards */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.tool{display:flex;flex-direction:column;background:var(--paper-raised);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink)}
+.tool:hover,.tool:focus-visible{border-color:var(--teal);color:var(--ink)}
+.tool svg{display:block;width:100%;background:var(--ink)}
+.tool-body{padding:1.2rem 1.35rem 1.35rem;display:flex;flex-direction:column;flex:1}
+.tool h2{margin:0 0 .3rem;font-size:1.5rem}
+.tool .ask{font:500 1.05rem/1.4 var(--font-display);color:var(--teal);margin:0 0 .6rem}
+.tool p{margin:0 0 .9rem;font-size:.95rem;color:#39494d}
+.tool .open{margin-top:auto;font-weight:600;font-size:.93rem;color:var(--teal)}
+.tool:hover .open{text-decoration:underline}
+/* Tool workspace */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:1.25rem;align-items:start}
+.stage,.controls,.box{background:var(--paper-raised);border:1px solid var(--line);border-radius:8px}
+.stage{overflow:hidden}
+.stage-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-size:.88rem;min-height:3.1rem}
+.stage-top strong{font-weight:600}
+.stage-top span{color:var(--muted)}
+.plot{display:block;width:100%;height:clamp(250px,46vw,520px);touch-action:pan-y;cursor:crosshair}
+#roadMap{height:clamp(300px,46vw,520px);z-index:0}
+.player{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;border-top:1px solid var(--line);font-size:.84rem}
+.player input{flex:1;min-width:60px;accent-color:var(--teal)}
+.player output{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.controls{padding:1.1rem}
+.controls fieldset{border:0;padding:0;margin:0 0 1.1rem}
+.controls legend,.controls .lab-label{font-weight:600;font-size:.9rem;padding:0;margin:0 0 .4rem;display:block}
+.controls select,.lab table input{width:100%;font:400 .92rem var(--font-body);padding:.5rem .55rem;color:var(--ink);background:#fff;border:1px solid #858b85;border-radius:4px}
+.pair-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.choice{display:flex;gap:.6rem;padding:.5rem 0;cursor:pointer;font-size:.93rem;line-height:1.35}
+.choice input{accent-color:var(--teal);margin:.2rem 0 0;flex:none;width:1rem;height:1rem}
+.choice small{display:block;color:var(--muted);font-size:.81rem}
+.hint{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.4rem 0 0}
+.lab button{font:500 .9rem var(--font-body);border-radius:4px;padding:.55rem .85rem;cursor:pointer;background:#fff;color:var(--ink);border:1px solid #a9b2ac}
+.lab button:hover{border-color:var(--teal)}
+.lab button:focus-visible,.lab select:focus-visible,.lab input:focus-visible,.lab summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lab button:disabled{opacity:.5;cursor:default}
+.lab .mast .menu{background:none;color:#faf9f1;border-color:#ffffff60}
+.lab button.go{width:100%;background:var(--teal);color:#fff;border-color:var(--teal);padding:.75rem;font-weight:600;font-size:1rem}
+.lab button.go:hover{background:var(--ink)}
+.status-line{font-size:.87rem;line-height:1.45;margin:.7rem 0 0;min-height:1.3rem}
+.status-line.bad{color:#a3321f}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #b3beb6;padding:1.1rem 0;margin:1.5rem 0}
+.readout div{padding:0 1.1rem;font-size:.86rem;color:#34464b}
+.readout div+div{border-left:1px solid var(--line)}
+.readout div:first-child{padding-left:0}
+.readout b{display:block;font:600 1.65rem/1.3 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.box{padding:1.2rem 1.3rem;margin-bottom:1.25rem}
+.box h2{font-size:1.25rem;margin:0 0 .3rem}
+.box>p{font-size:.92rem;color:#39494d}
+.scroll{overflow-x:auto}
+.lab table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+.lab th,.lab td{padding:.5rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.lab th:first-child,.lab td:first-child{padding-left:0}
+.lab thead th{font-weight:600;font-size:.84rem}
+.lab td input{min-width:5.2rem;padding:.35rem .4rem}
+.lab td button{padding:.3rem .6rem}
+.lab details.box summary{cursor:pointer;font:600 1.25rem var(--font-display)}
+.lab details.box[open] summary{margin-bottom:.8rem}
+.math{overflow-x:auto;font:400 1.02rem/2 "STIX Two Math","Cambria Math",Georgia,serif;padding:.4rem 1rem;background:var(--paper);border-radius:6px;margin:.7rem 0 1rem}
+.math div{white-space:nowrap}
+/* Schedule strip */
+.gantt{display:grid;gap:3px;margin-top:.8rem;font-size:.8rem;font-variant-numeric:tabular-nums}
+.g-row{display:grid;grid-template-columns:3.2rem 1fr 6.6rem;gap:.6rem;align-items:center}
+.g-track{position:relative;height:16px;background:#e9e6dc;border-radius:3px}
+.g-track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.g-win{background:#a9cfc3}.g-wait{background:repeating-linear-gradient(135deg,#b87a16 0 2px,transparent 2px 5px)}
+.g-serve{background:var(--ink);min-width:4px}.g-late{background:#b23a24;min-width:4px}
+.g-row span:last-child{text-align:right}
+.g-key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.82rem;color:#39494d}
+.g-key span:before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:.4rem;background:var(--c)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+@media(max-width:900px){.bench,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:0}}
+@media(max-width:700px){
+ .tools{grid-template-columns:1fr}
+ .readout{grid-template-columns:1fr 1fr;gap:1rem 0}
+ .readout div:nth-child(odd){padding-left:0;border-left:0}
+ .controls select,.lab table input{font-size:16px}
+ .g-row{grid-template-columns:2.4rem 1fr 5.6rem;gap:.4rem}
+}

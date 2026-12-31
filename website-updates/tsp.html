@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Solve the traveling salesman problem in your browser. Watch local search, simulated annealing and exact integer programming find the shortest tour, with optional time windows and real roads.">
+<title>Traveling Salesman — Ahmad Bassaleh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="lab/lab.css">
+<link rel="canonical" href="https://ahmadbassaleh.github.io/tsp.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmad Bassaleh">
+<meta property="og:title" content="Traveling Salesman — Ahmad Bassaleh">
+<meta property="og:description" content="Solve the traveling salesman problem in your browser. Watch local search, simulated annealing and exact integer programming find the shortest tour, with optional time windows and real roads.">
+<meta property="og:url" content="https://ahmadbassaleh.github.io/tsp.html">
+<meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
+<meta property="og:image:alt" content="Ahmad Bassaleh">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="p-projects lab">
+<a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="projects.html" class="here">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header>
+<main id="content">
+  <div class="crumb"><a href="projects.html">← Optimization Lab</a></div>
+  <h1>Traveling Salesman</h1>
+  <p class="lede">Visit every stop once, return to the start and travel as little as possible. Click or tap the map to add a stop, or drag one to move it.</p>
+  <div class="bench">
+    <div class="stage">
+      <div class="stage-top"><strong id="mapTitle"></strong><span id="mapNote"></span></div>
+      <svg id="plot" class="plot" role="img" aria-label="Map of stops and the current tour"></svg>
+      <div id="roadMap" hidden aria-label="Road map of stops and the current tour"></div>
+      <div class="player" id="player" hidden><button type="button" id="play">Replay</button><input type="range" id="step" min="0" value="0" aria-label="Solution step"><output id="stepText"></output></div>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <label class="lab-label" for="place">Map</label>
+        <select id="place"><option value="road">Wichita, real roads</option><option value="plane">Open plane, straight lines</option></select>
+        <div id="planeFields" class="pair-fields"><select id="count" aria-label="Number of stops"><option value="10">10 stops</option><option value="20" selected>20 stops</option><option value="30">30 stops</option><option value="40">40 stops</option></select><button type="button" id="shuffle">New map</button></div>
+        <div id="roadFields" hidden><select id="goal" aria-label="What to minimize" style="margin-top:.6rem"><option value="distance">Minimize miles</option><option value="duration">Minimize driving time</option></select><p class="hint">Stop locations are sent to the public OSRM service to look up streets. Up to 24 stops.</p></div>
+      </fieldset>
+      <fieldset>
+        <label class="choice"><input type="checkbox" id="useWindows"><span>Time windows<small>Each stop has opening hours</small></span></label>
+        <p class="hint" id="windowHint" hidden>Sample hours are filled in. Edit them in the stops table. Arriving early means waiting; late stops turn red.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Method</legend>
+        <label class="choice"><input type="radio" name="method" value="local" checked><span>Local search<small>Fix the tour one move at a time</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="sa"><span>Simulated annealing<small>Accept some worse moves to escape dead ends</small></span></label>
+        <label class="choice"><input type="radio" name="method" value="exact"><span>Exact<small>Integer programming, proves the answer is optimal</small></span></label>
+        <label class="lab-label" for="limit" style="margin-top:.7rem">Time limit</label>
+        <select id="limit"><option value="3">3 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="120">2 minutes</option></select>
+      </fieldset>
+      <button type="button" class="go" id="solve">Solve</button>
+      <p class="status-line" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="readout">
+    <div><b id="rLength">–</b>tour length</div>
+    <div><b id="rSaved">–</b>shorter than the listed order</div>
+    <div><b id="rGap">–</b><span id="rGapText"></span></div>
+    <div><b id="rStops">–</b><span id="rStopsText"></span></div>
+  </div>
+  <section class="box" id="scheduleBox" hidden>
+    <h2>Schedule</h2><p id="scheduleText"></p>
+    <div class="g-key"><span style="--c:#a9cfc3">Open hours</span><span style="--c:repeating-linear-gradient(135deg,#b87a16 0 2px,#fff 2px 5px)">Waiting</span><span style="--c:#14232c">Service</span><span style="--c:#b23a24">Late</span></div>
+    <div class="gantt" id="gantt"></div>
+  </section>
+  <div class="cols">
+    <section class="box"><h2>Compare the methods</h2><p>Run more than one on the same map. The gap appears after Exact has run.</p><div class="scroll"><table><thead><tr><th>Method</th><th>Length</th><th>Gap</th><th>Time</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+    <details class="box" id="stopsBox"><summary>Edit stops</summary><p id="stopCount"></p><div class="scroll"><table><thead><tr><th>Stop</th><th>Location</th><th class="tw" hidden>Opens</th><th class="tw" hidden>Closes</th><th class="tw" hidden>Service (min)</th><th></th></tr></thead><tbody id="stops"></tbody></table></div></details>
+  </div>
+  <details class="box"><summary>See the math</summary>
+    <p>Let <i>x<sub>ij</sub></i> be 1 if the tour goes directly from stop <i>i</i> to stop <i>j</i>, and <i>c<sub>ij</sub></i> the distance or driving time between them. Stop 0 is the start.</p>
+    <div class="math"><div>minimize &nbsp; Σ<sub>i≠j</sub> c<sub>ij</sub> x<sub>ij</sub></div><div>Σ<sub>j</sub> x<sub>ij</sub> = 1 &nbsp; and &nbsp; Σ<sub>j</sub> x<sub>ji</sub> = 1 &nbsp;&nbsp; for every stop i</div><div>Σ<sub>i,j∈S</sub> x<sub>ij</sub> ≤ |S| − 1 &nbsp;&nbsp; for every subset S with 2 ≤ |S| &lt; n</div></div>
+    <p>The last line forbids separate loops. There are far too many subsets to write down, so Exact starts without them, finds the loops that appear, adds a cut for each and solves again. Each round gives a lower bound. When a single loop remains, it is the shortest tour. On the open plane, distances are symmetric, so the solver uses the smaller version with one variable per pair of stops.</p>
+    <p>With time windows, <i>t<sub>i</sub></i> is when service starts at stop <i>i</i>, <i>s<sub>i</sub></i> the service time and <i>τ<sub>ij</sub></i> the travel time:</p>
+    <div class="math"><div>t<sub>i</sub> + s<sub>i</sub> + τ<sub>ij</sub> ≤ t<sub>j</sub> + M<sub>ij</sub> (1 − x<sub>ij</sub>) &nbsp;&nbsp; for j ≠ 0</div><div>open<sub>i</sub> ≤ t<sub>i</sub> ≤ close<sub>i</sub></div></div>
+    <p>The vehicle leaves when the start opens and must be back before it closes. On the open plane, one unit of distance takes half a minute. Time windows make the proof much harder: about 10 stops usually works, and larger maps may stop at the time limit with a gap.</p>
+    <p>Exact uses the open-source <a href="https://highs.dev/">HiGHS</a> solver. Local search uses 2-opt and or-opt moves. With time windows it first reduces lateness, then distance.</p>
+  </details>
+</main>
+<script type="module" src="lab/tsp-app.mjs?v=3"></script>
+<script>
+const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
+function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
+menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
+document.addEventListener("click",e=>{if(!moreMenu.contains(e.target))moreMenu.open=false;if(!e.target.closest(".mast"))showMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(moreMenu.open){moreMenu.open=false;moreMenu.querySelector("summary").focus()}else if(navBar.classList.contains("show")){showMenu(false);menuButton.focus()}}});
+</script>
+<script
+  data-goatcounter="https://ahmadbassaleh.goatcounter.com/count"
+  async src="https://gc.zgo.at/count.js">
+</script>
+</body>
+</html>
