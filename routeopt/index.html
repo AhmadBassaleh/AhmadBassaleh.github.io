@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RouteOpt Studio | Vehicle Routing Optimization</title>
+<title>BassRouting | Vehicle Routing Optimization</title>
 <meta name="description" content="Interactive operations research portfolio by Ahmad Bassaleh. Optimize distribution routes on real roads with vehicle capacities, time windows, mixed fleets, site accessibility and multiple depots.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#102a3e">
-<meta property="og:title" content="RouteOpt Studio — Vehicle Routing Optimization">
+<meta property="og:title" content="BassRouting — Vehicle Routing Optimization">
 <meta property="og:description" content="Explore real-road vehicle routing using mixed-integer programming and simulated annealing. A free operations research portfolio demo by Ahmad Bassaleh.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
@@ -120,10 +120,10 @@
    <article class="panel"><div class="panel-head"><div><h2>Route plan</h2><p id="routeSubtitle">Stop sequences and vehicle loads</p></div><small id="routesCount">No routes</small></div><div id="routeTable" class="route-table empty">Run optimization to generate a route plan.</div></article>
    <article class="panel customers-panel"><div class="panel-head"><div><h2 id="stopsTitle">Customers</h2><p id="customersSubtitle">Edit coordinates and demand</p></div><button id="addRow" class="secondary">+ Customer</button></div><div id="accessHint" class="access-hint" hidden><span class="access-check-example">✓</span> Allowed vehicle type <span class="access-denied-example">–</span> Prohibited type. Depots accept all types.</div><div class="table-scroll"><table><thead><tr id="customerHeader"><th>Stop</th><th id="colX">Lon</th><th id="colY">Lat</th><th>Demand</th><th class="time-col" hidden>Window opens</th><th class="time-col" hidden>Latest start / depot close</th><th class="time-col" hidden>Service (min)</th><th></th></tr></thead><tbody id="customers"></tbody></table></div></article>
   </div>
-  <footer>RouteOpt Studio · Research portfolio by Ahmad Bassaleh. <span class="footer-links"><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report map issue</a><button id="modelInfo" class="text-button">Models, limits &amp; privacy</button></span></footer>
+  <footer>BassRouting · Research portfolio by Ahmad Bassaleh. <span class="footer-links"><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report map issue</a><button id="modelInfo" class="text-button">Models, limits &amp; privacy</button></span></footer>
  </section>
 </main>
-<dialog id="infoDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">RouteOpt Studio guide</h2><button id="closeDialog" class="secondary">Close</button></div>
+<dialog id="infoDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">BassRouting guide</h2><button id="closeDialog" class="secondary">Close</button></div>
 <section class="guide-section"><h3>Try it in three steps</h3>
 <ol><li><strong>Set up a problem.</strong> Start with the Wichita example, or select Start empty plan. Place customers and a depot on the map, or import coordinates and demand from CSV.</li><li><strong>Configure the fleet and constraints.</strong> Set capacity and vehicle count, then optionally enable time windows, vehicle types, accessibility or multiple depots. For edited geographic locations, build the road matrix before solving.</li><li><strong>Choose a solution method.</strong> Use HiGHS MIP for exact optimization and bounds, or simulated annealing for heuristic search. Run optimization and inspect routes, schedules, costs and exported solutions.</li></ol>
 <p>Try <strong>Multiple depots → Load two-depot example</strong> to see customer-to-depot assignments optimized jointly with route sequences.</p></section>

@@ -145,7 +145,9 @@ h2,h3{line-height:1.32}
 .gallery-title{margin-top:2.5rem}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .photos a{display:grid;border:0;background:#eceae2}
-.photos img{width:100%;height:100%;max-height:350px;object-fit:contain}
+.photos a{overflow:hidden;border-radius:6px}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photos .focus-speaker{object-position:50% 60%}
 .site-footer{border-top:1px solid var(--line);padding:1.75rem 1rem 2rem;text-align:center;font-size:.9rem;overflow-wrap:anywhere}
 .footer-links{margin-top:.45rem}.divider{padding:0 .7rem}
 .entry{border-color:#aabfb8}
