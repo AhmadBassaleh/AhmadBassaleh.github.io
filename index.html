@@ -7,7 +7,7 @@
 <meta name="description" content="Ahmad Bassaleh, Ph.D. student in industrial engineering at Wichita State University. Explore his operations research, optimization projects, teaching and industry experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="canonical" href="https://ahmadbassaleh.github.io/">
 <meta property="og:type" content="profile">
@@ -46,14 +46,39 @@
 }
 </script>
 <meta name="google-site-verification" content="2hP-qnUb2M0o2fgfZBwzOuXIKTUh1RjzJ2o7vE_Ijgw" />
+<style>
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin:0 0 3rem}
+.scenes a{display:flex;flex-direction:column;border:1px solid #d3d6cb;border-radius:10px;overflow:hidden;background:var(--paper-raised);color:#34464b;font-size:.92rem;transition:transform .2s,box-shadow .2s}
+.scenes a:hover,.scenes a:focus-visible{transform:translateY(-4px);box-shadow:0 12px 26px #15232b22;color:#34464b}
+.scenes svg{display:block;width:100%;height:auto;aspect-ratio:340/220}
+.scenes div{padding:1.05rem 1.25rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.scenes small{font:500 .78rem/1.45 var(--font-mono);color:var(--teal);letter-spacing:.09em;text-transform:uppercase}
+.scenes strong{font:600 2.15rem/1.25 var(--font-display);color:var(--ink);margin:.2rem 0}
+.scenes em{font-style:normal;font-weight:500;color:var(--teal);margin-top:auto;padding-top:.8rem}
+.scenes text{font-family:Caveat,"Segoe Print",cursive;font-weight:700}
+.scenes .code{font-family:var(--font-mono);font-weight:500}
+.scenes .typing.busy{animation:type .16s ease-in-out infinite alternate}@keyframes type{to{transform:translateY(-5px)}}
+.scenes .leg{transition:opacity .3s}.scenes .leg.off{opacity:0}
+.scenes .kid .arm{opacity:0;transform:translateY(9px);transition:.25s}.scenes .kid.up .arm{opacity:1;transform:none}
+.scenes .kid{transition:transform .3s}.scenes .kid.talk{transform:translateY(-6px)}
+.scenes .pop{opacity:0;transform:translateY(6px);transition:.3s}.scenes .pop.on{opacity:1;transform:none}
+.scenes .win,.scenes .smoke{transition:fill .5s,opacity .6s}
+.scenes .walk .l1,.scenes .walk .l2{animation:step .5s ease-in-out infinite alternate}.scenes .walk .l2{animation-direction:alternate-reverse}
+.scenes .l1{transform-origin:54px 206px}.scenes .l2{transform-origin:87px 206px}
+@keyframes step{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@media(max-width:900px){.scenes{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.scenes *{transition:none!important;animation:none!important}}
+</style>
 </head><body class="p-index"><a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Optimization Lab</a><a href="work-experience.html">Industry</a><a href="teaching.html">Teaching</a><a href="publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="service-awards.html">Service &amp; Awards</a><a href="certificates.html">Certificates</a></div></details></nav></div></header><main id="content"><div class="intro"><div><div class="kicker">Industrial engineering · Wichita State University</div><h1>Ahmad Bassaleh</h1>
 <p class="lead">I use data and optimization to cut miles, time, energy and cost.</p>
 <p>I’m a Ph.D. student in Industrial, Systems, and Manufacturing Engineering at <a href="https://www.wichita.edu/">Wichita State University</a>, advised by Prof. Mehmet Bayram Yildirim. My research focuses on electric vehicle routing, charging infrastructure planning, and developing mathematical models and algorithms for large-scale optimization problems. I teach Operations Research II and Engineering Economy and work with manufacturers to reduce energy costs.</p>
 <div class="actions"><a class="primary" href="projects.html">Explore the Optimization Lab →</a><a href="publications.html">View publications →</a></div></div>
 <div class="portrait"><img src="profile.jpg" width="200" height="200" alt="Ahmad Bassaleh"></div></div>
-<div class="paths"><a href="work-experience.html#itac"><small>Industry ↗</small><strong>$803,582</strong>Potential annual savings identified across eight ITAC assessments</a>
-<a href="teaching.html#evaluations"><small>Teaching ↗</small><strong>4.39 / 5</strong>Average instructor rating across six course sections</a>
-<a href="work-experience.html#systemoptima"><small>Logistics ↗</small><strong>5.13%</strong>Average cost reduction in routing work at SystemOptima</a></div>
+<div class="scenes" id="scenes">
+<a href="projects.html"><svg viewBox="0 0 340 220" aria-hidden="true"></svg><div><small>Optimization</small><strong>5.13%</strong><span>Average logistics cost reduction in my work at SystemOptima, across a fleet of 700 trucks</span><em>Open the Optimization Lab →</em></div></a>
+<a href="teaching.html"><svg viewBox="0 0 340 220" aria-hidden="true"></svg><div><small>Teaching</small><strong>4.39 / 5</strong><span>Average student rating across six classes and 154 students</span><em>Step into my classroom →</em></div></a>
+<a href="work-experience.html#itac"><svg viewBox="0 0 340 220" aria-hidden="true"></svg><div><small>Energy auditing</small><strong>$402,751</strong><span>Estimated yearly savings put in place after energy audits I led as lead student, with a team of eight. Five of eight plants have reported savings so far.</span><em>See the assessments →</em></div></a>
+</div>
 <h2>Research interests</h2><div class="tag-row">
     <span class="tag">Vehicle Routing Problems</span>
     <span class="tag">EV Charging Infrastructure</span>
@@ -69,6 +94,118 @@
     <a href="https://orcid.org/0009-0000-7100-8614">ORCID</a>
   </div>
 </footer><script>
+(()=>{
+const cards=[...document.querySelectorAll('#scenes a')],calm=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+const add=(to,tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;to.append(e);return e;};
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const run=(ms,f)=>new Promise(done=>{if(calm){f(1);return done();}const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms));f(p);p<1?requestAnimationFrame(go):done();};requestAnimationFrame(go);});
+
+/* ---------- the cartoon me ---------- */
+function me(to,x,y,s,job){
+  const audit=job==='audit',o='stroke="#14232c" stroke-width="2.5"',limb=(d,c,w)=>`<path d="${d}" stroke="#14232c" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,pants=audit?'#5b7db3':'#26323a',shoe=audit?'#a8703a':'#14232c';
+  const g=add(to,'g',{transform:`translate(${x} ${y}) scale(${s})`});
+  g.innerHTML=`${job==='code'?'':`<g class="l1"><path d="M52 206L48 318" stroke="${pants}" stroke-width="25" stroke-linecap="round"/><path d="M36 324h25" stroke="${shoe}" stroke-width="12" stroke-linecap="round"/></g><g class="l2"><path d="M88 206L92 318" stroke="${pants}" stroke-width="25" stroke-linecap="round"/><path d="M84 324h25" stroke="${shoe}" stroke-width="12" stroke-linecap="round"/></g>`}
+<path d="M33 130C31 110 48 101 70 101S109 110 107 130L103 214H37Z" fill="#fbfaf4" ${o}/>${audit?`<path d="M44 106L60 102L66 214H37L34 130C34 118 38 110 44 106ZM96 106L80 102L76 214H103L106 130C106 118 102 110 96 106Z" fill="#f08a3c" ${o}/><path d="M36 164H64M77 164H104" stroke="#f7e58a" stroke-width="9"/>`:`<path d="M58 102L70 121L82 102" fill="#e8b98f" ${o} stroke-linejoin="round"/>`}
+${limb('M37 128C24 152 24 172 34 196','#e8b98f',15)}${limb('M36 126C30 136 27 144 27 152','#fbfaf4',19)}
+${audit?`<path class="beam" d="M168 140L330 40V190Z" fill="#ffe9a0" opacity=".28"/>`+limb('M103 128L120 154L146 146','#e8b98f',15)+limb('M103 127L112 142','#fbfaf4',19)+`<rect x="140" y="132" width="28" height="15" rx="4" fill="#e0a02f" ${o}/>`:job==='code'?`<g class="typing">`+limb('M103 128L124 160L160 164','#e8b98f',15)+limb('M103 127L115 146','#fbfaf4',19)+`</g>`:limb('M103 126L124 100L132 62','#e8b98f',15)+limb('M102 127L116 110','#fbfaf4',19)+`<circle cx="133" cy="54" r="10" fill="#e8b98f" ${o}/><rect x="127" y="30" width="7" height="21" rx="2.5" fill="#fff" stroke="#14232c" stroke-width="1.8" transform="rotate(12 130 42)"/>`}
+<rect x="61" y="86" width="18" height="20" fill="#dba87c"/><path d="M41 60C36 20 104 20 99 60C106 64 100 76 97 74C93 98 47 98 43 74C40 76 34 64 41 60Z" fill="#e8b98f" ${o}/><path d="M43 66C45 100 95 100 97 66C92 78 82 77 70 77S48 78 43 66Z" fill="#241a16"/><path d="M60 84Q70 91 80 84" stroke="#f7e6d6" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M38 58C28 30 42 12 58 16C66 6 92 8 97 22C110 28 106 46 101 58C98 46 92 41 84 37C70 44 50 40 44 44C42 48 40 52 38 58Z" fill="#241a16"/>${audit?`<path d="M34 40C34 4 106 4 106 40Z" fill="#f5c542" ${o}/><path d="M63 13V32M77 13V32" stroke="#c9962a" stroke-width="3"/><path d="M28 41H116" stroke="#14232c" stroke-width="11" stroke-linecap="round"/><path d="M28 41H116" stroke="#f5c542" stroke-width="6.5" stroke-linecap="round"/>`:''}
+<path d="M50 51q6-4 12 0M78 51q6-4 12 0" stroke="#241a16" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="57" cy="60" r="5" fill="#fff"/><circle cx="83" cy="60" r="5" fill="#fff"/><circle cx="58.5" cy="60" r="3" fill="#241a16"/><circle cx="84.5" cy="60" r="3" fill="#241a16"/>`;
+  return g;
+}
+
+/* ---------- 1. a route that untangles itself (a real 2-opt search, checked against the true shortest route) ---------- */
+function optimization(svg){
+  const depot=[212,62],N=10,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let P,moves,start,lines,label,truck,note,rows,man,log,goal;
+  const len=t=>t.reduce((s,c,i)=>s+dist(P[c],P[t[(i+1)%N]]),0);
+  function best(){const m=N-1,D=Array.from({length:1<<m},()=>Array(m).fill(1e9));for(let i=0;i<m;i++)D[1<<i][i]=dist(P[0],P[i+1]);for(let S=1;S<1<<m;S++)for(let i=0;i<m;i++)if(D[S][i]<1e9)for(let j=0;j<m;j++)if(!(S>>j&1))D[S|1<<j][j]=Math.min(D[S|1<<j][j],D[S][i]+dist(P[i+1],P[j+1]));return Math.min(...D[(1<<m)-1].map((v,i)=>v+dist(P[i+1],P[0])));}
+  function improve(t){const out=[];for(;;){let gain=1e-6,to=null;for(let i=0;i<N-1;i++)for(let j=i+2;j<N;j++){if(i===0&&j===N-1)continue;const a=P[t[i]],b=P[t[i+1]],c=P[t[j]],d=P[t[(j+1)%N]],g=dist(a,b)+dist(c,d)-dist(a,c)-dist(b,d);if(g>gain){gain=g;to=[...t.slice(0,i+1),...t.slice(i+1,j+1).reverse(),...t.slice(j+1)];}}if(!to)return out;out.push(t=to);}}
+  function puzzle(){
+    for(;;){P=[depot];let tries=0;while(P.length<N&&tries++<900){const p=[112+Math.random()*204,26+Math.random()*72];if(P.every(q=>dist(p,q)>29))P.push(p);}if(P.length<N)continue;
+      const b=best();for(let k=0;k<60;k++){const t=[0,...Array.from({length:N-1},(_,i)=>i+1).sort(()=>Math.random()-.5)],m=improve(t);if(m.length>=5&&m.length<=8&&len(m[m.length-1])<b+1e-6&&len(t)>b*1.9){start=t;moves=m;return;}}}
+  }
+  const pairs=t=>new Set(t.map((c,i)=>[c,t[(i+1)%N]].sort((a,b)=>a-b).join())),show=t=>{const s=pairs(t);for(const k in lines)lines[k].classList.toggle('off',!s.has(k));const n=Math.round(len(t)/6),gap=100*(len(t)-goal)/len(t);label.textContent=n;log.push([n,Math.round(goal/6),gap<.005?'0.00%':gap.toFixed(1)+'%']);rows.forEach((row,i)=>{const v=log[Math.max(0,log.length-3)+i];row.forEach((c,j)=>{c.textContent=v?v[j]:'';c.setAttribute('fill',v&&v[2]==='0.00%'?'#6fd3a4':'#e9f1ee');});});};
+  function hand(){const g=document.createElementNS(NS,'g');g.setAttribute('transform','translate(5 96) scale(.55)');g.append(man.querySelector('.typing'));return g;}
+  function set(){
+    puzzle();goal=best();log=[];svg.replaceChildren();add(svg,'rect',{width:340,height:220,fill:'#dfeae3'});
+    add(svg,'rect',{x:93,y:9,width:239,height:105,rx:6,fill:'#fffdf5',stroke:'#8d6a3c','stroke-width':5});add(svg,'path',{d:'M96 92C140 76 160 104 210 92S290 98 329 82V111H96Z',fill:'#cfe3ea'});add(svg,'path',{d:'M262 12H329V48C302 56 272 44 262 12Z',fill:'#d5e6c9'});
+    label=add(svg,'text',{x:45,y:40,'font-size':40,'text-anchor':'middle',fill:'#196357'});add(svg,'text',{x:45,y:57,'font-size':17,'text-anchor':'middle',fill:'#196357'},'miles');note=add(svg,'text',{x:45,y:78,'font-size':15,'text-anchor':'middle',fill:'#5c6b6d'},'example route');
+    const g=add(svg,'g',{stroke:'#d0703c','stroke-width':3.2,'stroke-linecap':'round'});lines={};for(const t of [start,...moves])t.forEach((c,i)=>{const d=t[(i+1)%N],k=[c,d].sort((a,b)=>a-b).join();lines[k]??=add(g,'line',{class:'leg',x1:P[c][0],y1:P[c][1],x2:P[d][0],y2:P[d][1]});});lines.g=null;delete lines.g;
+    P.forEach((p,i)=>i?add(svg,'circle',{cx:p[0],cy:p[1],r:6,fill:'#fffdf5',stroke:'#14232c','stroke-width':2.6}):add(svg,'path',{d:`M${p[0]-9} ${p[1]+8}V${p[1]-3}L${p[0]} ${p[1]-11}L${p[0]+9} ${p[1]-3}V${p[1]+8}Z`,fill:'#e0a02f',stroke:'#14232c','stroke-width':2.4,'stroke-linejoin':'round'}));
+    truck=add(svg,'g',{opacity:0});truck.innerHTML='<path d="M-11 5V-7H3V-3H8L12 1V5Z" fill="#196357" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-5" cy="6" r="3" fill="#14232c"/><circle cx="6" cy="6" r="3" fill="#14232c"/>';
+    add(svg,'rect',{x:12,y:128,width:66,height:70,rx:14,fill:'#3f5a63',stroke:'#14232c','stroke-width':2});
+    man=me(svg,5,96,.55,'code');add(svg,'rect',{y:192,width:340,height:28,fill:'#b98350'});add(svg,'rect',{y:192,width:340,height:6,fill:'#d09a63'});
+    add(svg,'path',{d:'M100 189H276L284 197H92Z',fill:'#aebbbd',stroke:'#14232c','stroke-width':2,'stroke-linejoin':'round'});add(svg,'rect',{x:106,y:119,width:164,height:71,rx:5,fill:'#12242d',stroke:'#14232c','stroke-width':3});add(svg,'rect',{x:106,y:119,width:164,height:71,rx:5,fill:'none',stroke:'#aebbbd','stroke-width':1.4});
+    const code=(x,y,fill,t,end)=>add(svg,'text',{class:'code',x,y,fill,'font-size':10.5,'text-anchor':end?'end':'start'},t);
+    code(114,133,'#f5d27c','minimize');code(170,133,'#e9f1ee','total_miles');['miles','bound','gap'].forEach((t,k)=>code([148,200,261][k],147,'#86a9a4',t,1));rows=[160,172,184].map(y=>[148,200,261].map(x=>code(x,y,'#e9f1ee','',1)));
+    add(svg,'path',{d:'M312 176h7q6 0 6 6t-6 6h-7',fill:'none',stroke:'#14232c','stroke-width':3});add(svg,'path',{d:'M294 171H314V188Q314 194 308 194H300Q294 194 294 188Z',fill:'#efba55',stroke:'#14232c','stroke-width':2});add(svg,'path',{class:'steam',d:'M300 165q-4-5 0-10M308 165q-4-5 0-10',stroke:'#8fa39a','stroke-width':2,fill:'none','stroke-linecap':'round'});
+    svg.append(hand());show(start);svg.route=()=>({now:len(moves[moves.length-1]),best:best(),start:len(start)});
+  }
+  set();
+  return async again=>{
+    if(again){set();}await wait(600);const arm=svg.querySelector('.typing');arm.classList.add('busy');for(const m of moves){show(m);await wait(520);}arm.classList.remove('busy');
+    note.textContent='shortest route';const g=svg.querySelector('.leg').parentNode;g.setAttribute('stroke','#196357');
+    const t=moves[moves.length-1],L=len(t);truck.setAttribute('opacity',1);
+    await run(2600,p=>{let d=p*L;for(let i=0;i<N;i++){const a=P[t[i]],b=P[t[(i+1)%N]],e=dist(a,b);if(d<=e||i===N-1){const q=Math.min(1,d/e);truck.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*q} ${a[1]+(b[1]-a[1])*q-3}) scale(${b[0]<a[0]?-1:1} 1)`);break;}d-=e;}});
+    truck.setAttribute('opacity',0);
+  };
+}
+
+/* ---------- 2. my classroom ---------- */
+function teaching(svg){
+  const SKIN=['#f2d0b1','#e8b98f','#d19a6b','#b07a4e','#8a5a38','#5f3c26'],HAIR=['#2a1f1a','#3f2a1d','#6b4526','#a87a3d','#1c1c22','#8a3f22'],SAID=['Bro was awesome','amazing professor!! :)','He is the best instructor.'];
+  add(svg,'rect',{width:340,height:220,fill:'#f3ead8'});add(svg,'rect',{y:176,width:340,height:44,fill:'#dfcba8'});add(svg,'rect',{x:88,y:12,width:242,height:106,rx:4,fill:'#1f3b34',stroke:'#8d6238','stroke-width':6});
+  const chalk=add(svg,'text',{x:209,y:53,'font-size':31,'text-anchor':'middle',fill:'#f7f5ea'}),stars=add(svg,'g',{class:'pop'});
+  const star=x=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?5.6:13;d+=(k?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(42+r*Math.sin(a)).toFixed(1);}return d+'Z';};
+  const clip=add(add(svg,'clipPath',{id:'rated'}),'rect',{x:0,y:20,height:40,width:0});for(let i=0;i<5;i++){const x=145+i*32;add(stars,'path',{d:star(x),fill:'#f5d27c','clip-path':'url(#rated)'});add(stars,'path',{d:star(x),fill:'none',stroke:'#f5d27c','stroke-width':1.8,'stroke-linejoin':'round'});}
+  clip.setAttribute('width',145+4*32-13+26*.39);
+  me(svg,4,28,.5,'teach');const kids=[];let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+  [[8,153,1.05],[8,195,1.22]].forEach(([n,y,s],r)=>{for(let i=0;i<n;i++){const x=(r?22:40)+i*(r?42.3:37.5),g=add(add(svg,'g',{transform:`translate(${x} ${y}) scale(${s})`}),'g',{class:'kid'}),skin=SKIN[(i*2+r*3+(i>2))%6],hair=pick(HAIR),kind=(i*3+r*2)%7,shirt=pick(['#2f7568','#3b8a7a','#245e53','#4a6a9c','#5b7db3']);
+    const arm=add(g,'g',{class:'arm'});add(arm,'path',{d:'M10 12L13.5 0',stroke:shirt,'stroke-width':6,'stroke-linecap':'round'});add(arm,'path',{d:'M13.5 0L14 -14',stroke:skin,'stroke-width':4.8,'stroke-linecap':'round'});
+    if(kind===1)add(g,'path',{d:'M-11.5 8C-14 -21 14 -21 11.5 8Z',fill:hair});add(g,'path',{d:'M-15 26C-15 9 -8 6 0 6S15 9 15 26Z',fill:shirt});add(g,'rect',{x:-3.2,y:1,width:6.4,height:7,rx:3,fill:skin});
+    if(kind===4)add(g,'path',{d:'M-11.5 7C-14.5 -21 14.5 -21 11.5 7C6 12 -6 12 -11.5 7Z',fill:r?'#7a6aa8':'#c9a24a'});add(g,'ellipse',{cy:-5,rx:kind===4?7.2:8.8,ry:kind===4?8:9.4,fill:skin});
+    if([0,1,2,6].includes(kind)){if(kind===2)add(g,'circle',{cy:-16.5,r:4.4,fill:hair});add(g,'path',{d:'M-9.4 -4C-11 -18 11 -18 9.4 -4C7 -9.5 -3 -11.5 -9.4 -4Z',fill:hair});}
+    if(kind===3)for(const [a,b] of [[-7,-10],[-2.5,-13.5],[3,-13.5],[7.4,-10]])add(g,'circle',{cx:a,cy:b,r:4.6,fill:hair});if(kind===5){add(g,'path',{d:'M-9.6 -7C-10 -18 10 -18 9.6 -7Z',fill:'#c94f4f'});add(g,'rect',{x:-11,y:-8.6,width:22,height:2.6,rx:1.3,fill:'#14232c'});}
+    if(kind===6)add(g,'path',{d:'M-8.4 -3C-8 7.4 8 7.4 8.4 -3C5 1 -5 1 -8.4 -3Z',fill:hair});for(const a of [-3.2,3.2]){add(g,'circle',{cx:a,cy:-4.6,r:1.9,fill:'#fff'});add(g,'circle',{cx:a,cy:-5,r:1.15,fill:'#14232c'});}add(g,'path',{d:'M-2.4 .3Q0 2.6 2.4 .3',fill:'none',stroke:kind===6?'#f2d0b1':'#14232c','stroke-width':1.1,'stroke-linecap':'round'});kids.push({g,x,r});}});
+  const bubble=add(svg,'g',{class:'pop'}),box=add(bubble,'path',{fill:'#fff',stroke:'#14232c','stroke-width':2.2,'stroke-linejoin':'round'}),said=add(bubble,'text',{y:93,'font-size':20,'text-anchor':'middle',fill:'#14232c'});let turn=-1;
+  function set(){kids.forEach(k=>k.g.classList.remove('up','talk'));bubble.classList.remove('on');stars.classList.remove('on');chalk.textContent='Any questions?';}
+  set();
+  return async()=>{
+    set();turn=(turn+1)%SAID.length;await wait(600);for(const i of [10,2,13,5,8,0,15,3,11,6,14,1])  {kids[i].g.classList.add('up');await wait(110);}
+    await wait(350);const k=kids[[4,3,5][turn]];k.g.classList.add('up','talk');said.textContent='“'+SAID[turn]+'”';const w=said.getComputedTextLength()+24,cx=Math.max(w/2+86,Math.min(332-w/2,k.x)),l=cx-w/2,r=cx+w/2;said.setAttribute('x',cx);
+    box.setAttribute('d',`M${l+9} 71H${r-9}Q${r} 71 ${r} 80V95Q${r} 104 ${r-9} 104H${k.x+8}L${k.x} 116L${k.x-8} 104H${l+9}Q${l} 104 ${l} 95V80Q${l} 71 ${l+9} 71Z`);bubble.classList.add('on');await wait(900);chalk.textContent='';stars.classList.add('on');await wait(1500);kids.forEach(q=>q!==k&&q.g.classList.remove('up'));
+  };
+}
+
+/* ---------- 3. eight plants, and the savings reported so far ---------- */
+function energy(svg){
+  const SAVED=[0,0,29944,28794,137099,13351,0,193563],F=[];
+  add(svg,'rect',{width:340,height:220,fill:'#1b3340'});add(svg,'circle',{cx:310,cy:30,r:11,fill:'#f3e9c4'});for(const [x,y] of [[20,24],[62,60],[262,18],[284,62],[96,16],[40,84],[322,72]])add(svg,'circle',{cx:x,cy:y,r:1.3,fill:'#cfdde0'});add(svg,'rect',{y:192,width:340,height:28,fill:'#0f222c'});add(svg,'path',{d:'M0 207H340',stroke:'#e0a02f','stroke-width':1.6,'stroke-dasharray':'12 10',opacity:.6});
+  const total=add(svg,'text',{x:170,y:44,'font-size':36,'text-anchor':'middle',fill:'#f5d27c'}),sub=add(svg,'text',{x:170,y:63,'font-size':16,'text-anchor':'middle',fill:'#c3d5d6'},'saved a year, estimated');
+  SAVED.forEach((v,i)=>{const x=0,mid=34+i*34+15.5,h=[40,48,36,44,50,38,46,42][i],y=192-h,g=add(svg,'g',{transform:`translate(${34+i*34} 0) scale(.82 1)`}),c=['#5f7f8a','#6d8791','#56757f'][i%3];
+    const smoke=add(g,'g',{class:'smoke',fill:'#8fa3a8',opacity:.55});for(const [a,b,r] of [[31,-22,4],[34,-29,5]])add(smoke,'circle',{cx:x+a,cy:y+b,r});add(g,'rect',{x:x+27,y:y-17,width:7,height:20,fill:c});
+    add(g,'path',{d:i%2?`M${x} 192V${y}L${x+12} ${y-9}V${y}L${x+24} ${y-9}V${y}H${x+38}V192Z`:`M${x} 192V${y}Q${x+12} ${y-12} ${x+25} ${y}H${x+38}V192Z`,fill:c});
+    const wins=[];for(let a=0;a<3;a++)for(let b=0;b<2;b++)wins.push(add(g,'rect',{class:'win',x:x+5+a*10.5,y:y+7+b*13,width:7,height:8,rx:1}));const tag=add(svg,'text',{class:'pop',x:mid,y:i%2?100:116,'font-size':17,'text-anchor':'middle',fill:'#9fe3c3'},v?'$'+Math.round(v/1000)+'k':'');F.push({x:mid,v,wins,smoke,tag});});
+  const holder=add(svg,'g'),man=me(holder,0,0,.32,'audit');
+  const put=x=>holder.setAttribute('transform',`translate(${x} 101)`),fix=(f,on)=>{f.wins.forEach(w=>w.setAttribute('fill',on?'#6fd3a4':'#e9a24a'));f.smoke.setAttribute('opacity',on?0:.55);f.tag.classList.toggle('on',on);};
+  const money=n=>total.textContent='$'+Math.round(n).toLocaleString('en-US');function set(){F.forEach(f=>fix(f,false));money(0);put(-7);}
+  set();
+  return async()=>{
+    set();await wait(500);man.classList.add('walk');let shown=0,last=0;const done=new Set();
+    await run(6200,p=>{const x=-7+p*305;put(x);F.forEach(f=>{if(f.v&&!done.has(f)&&(x>f.x-10||p===1)){done.add(f);fix(f,true);}});const goal=[...done].reduce((s,f)=>s+f.v,0);shown+=(goal-shown)*.09;money(shown);});
+    man.classList.remove('walk');const from=shown;await run(500,p=>money(from+(402751-from)*p));
+  };
+}
+
+const plays=[optimization,teaching,energy].map((f,i)=>f(cards[i].querySelector('svg'))),busy=[false,false,false],played=[false,false,false],seen=[false,false,false];
+async function play(i){if(busy[i])return;busy[i]=true;const again=played[i];played[i]=true;await plays[i](again);busy[i]=false;}
+// Side by side they start one after another; stacked on a phone each plays as it scrolls into view.
+const stacked=matchMedia('(max-width:900px)');let turn=false;
+async function next(){if(turn)return;turn=true;for(let i=0;i<3;i++)if(seen[i]&&!played[i]){play(i);await wait(2800);}turn=false;if(seen.some((s,i)=>s&&!played[i]))next();}
+const ready=document.fonts?document.fonts.load('700 20px Caveat').catch(()=>{}):Promise.resolve();
+ready.then(()=>{if(calm)return plays.forEach((p,i)=>play(i));const eye=new IntersectionObserver(list=>list.forEach(e=>{if(!e.isIntersecting)return;const i=cards.indexOf(e.target.closest('a'));seen[i]=true;eye.unobserve(e.target);if(!played[i])stacked.matches?play(i):next();}),{threshold:.6});cards.forEach(c=>eye.observe(c.querySelector('svg')));
+  cards.forEach((c,i)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play(i);});c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))play(i);});});});
+})();
+</script><script>
 const menuButton=document.querySelector(".menu"),navBar=document.querySelector("#navigation"),moreMenu=navBar.querySelector("details");
 function showMenu(on){menuButton.setAttribute("aria-expanded",String(on));navBar.classList.toggle("show",on);if(!on)moreMenu.open=false;}
 menuButton.onclick=()=>showMenu(!navBar.classList.contains("show"));
