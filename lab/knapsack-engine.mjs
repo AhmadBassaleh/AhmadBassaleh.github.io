@@ -1,5 +1,5 @@
 // 0/1 knapsack: each item packed at most once. Weights may have two decimals.
-export const MAX_ITEMS=60,MAX_WEIGHT=100000,MAX_CELLS=2e7,MAX_NODES=1e6;
+export const MAX_ITEMS=60,MAX_WEIGHT=1e7,MAX_CELLS=2e7,MAX_NODES=1e6;
 const EPS=1e-7;
 export const validWeight=w=>Number.isFinite(w)&&w>0&&w<=MAX_WEIGHT&&Math.abs(w*100-Math.round(w*100))<1e-6;
 // Smallest whole-number scale for the weights and capacity (1, 10 or 100).
@@ -10,7 +10,7 @@ export const byRatio=items=>items.map((_,i)=>i).sort((a,b)=>items[b].value/items
 
 export function itemError(items){
   if(items.length>MAX_ITEMS)return 'This tool supports up to '+MAX_ITEMS+' items.';
-  if(items.some(t=>!validWeight(t.weight)))return 'Weights must be above zero, with at most two decimals.';
+  if(items.some(t=>!validWeight(t.weight)))return 'Costs or weights must be above zero, with at most two decimals.';
   if(items.some(t=>!Number.isFinite(t.value)||t.value<0||t.value>1e9))return 'Values must be zero or more.';
   return null;
 }
