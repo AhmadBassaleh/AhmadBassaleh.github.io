@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive operations research portfolio by Ahmad Bassaleh. Optimize distribution routes on real roads with vehicle capacities, time windows, mixed fleets, site accessibility and multiple depots.">
-<title>BassRouting — Ahmad Bassaleh</title>
+<title>Fleet Route Planner — Ahmad Bassaleh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://ahmadbassaleh.github.io/routeopt/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmad Bassaleh">
-<meta property="og:title" content="BassRouting — Ahmad Bassaleh">
+<meta property="og:title" content="Fleet Route Planner — Ahmad Bassaleh">
 <meta property="og:description" content="Interactive operations research portfolio by Ahmad Bassaleh. Optimize distribution routes on real roads with vehicle capacities, time windows, mixed fleets, site accessibility and multiple depots.">
 <meta property="og:url" content="https://ahmadbassaleh.github.io/routeopt/">
 <meta property="og:image" content="https://ahmadbassaleh.github.io/profile.jpg">
@@ -28,7 +28,8 @@
 <a class="skip" href="#content">Skip to content</a><header class="mast"><div><a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5 9 17M18 5.5 27 17M9 17 4 29M9 17 14 29M27 17 22 29M27 17 32 29" stroke="#91c7b8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5.5 27 17 22 29" stroke="#efba55" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><g fill="#91c7b8"><circle cx="9" cy="17" r="2.7"/><circle cx="4" cy="29" r="2.7"/><circle cx="14" cy="29" r="2.7"/><circle cx="32" cy="29" r="2.7"/></g><g fill="#efba55"><circle cx="18" cy="5.5" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="22" cy="29" r="3"/></g></svg> Ahmad Bassaleh</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation"><a href="../index.html">Home</a><a href="../projects.html" class="here">Optimization Lab</a><a href="../work-experience.html">Industry</a><a href="../teaching.html">Teaching</a><a href="../publications.html">Publications</a><details class="more"><summary>Background</summary><div><a href="../education.html">Education</a><a href="../skills.html">Skills</a><a href="../service-awards.html">Service &amp; Awards</a><a href="../certificates.html">Certificates</a></div></details></nav></div></header>
 <main id="content" class="workspace">
   <div class="crumb"><a href="../projects.html">← Optimization Lab</a></div>
-  <h1>BassRouting</h1>
+  <h1>Fleet Route Planner</h1>
+  <p style="margin:-.6rem 0 1rem;font-size:.9rem;color:#5b676b">Vehicle routing problem with time windows (VRPTW)</p>
   <p class="lede">Plan delivery routes for a whole fleet. Click or tap the map to add a customer, drag a stop to move it, or select one to change its demand.</p>
   <div class="bench">
    <div class="work">
@@ -134,7 +135,7 @@
   </details>
   <p class="foot-note">For research and teaching, not commercial dispatch. Do not enter confidential data. <button type="button" class="text-button" id="quickGuide">Quick guide</button> · <button type="button" id="modelInfo" class="text-button">Limits and privacy</button> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue</a></p>
 </main>
-<dialog id="infoDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">BassRouting guide</h2><button id="closeDialog" class="secondary">Close</button></div>
+<dialog id="infoDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">Fleet Route Planner guide</h2><button id="closeDialog" class="secondary">Close</button></div>
 <section class="guide-section"><h3>Try it in three steps</h3>
 <ol><li><strong>Set up a problem.</strong> Start with the Wichita example, or select Start empty plan. Click the map to add customers, drag stops to move them, or import coordinates and demand from CSV.</li><li><strong>Configure the fleet and constraints.</strong> Set capacity and vehicle count, then optionally enable time windows, vehicle types, accessibility or multiple depots. Road distances are looked up automatically when you run.</li><li><strong>Choose a solution method.</strong> Use HiGHS MIP for exact optimization and bounds, or simulated annealing for heuristic search. Run optimization and inspect routes, schedules, costs and exported solutions.</li></ol>
 <p>Try <strong>Multiple depots → Load two-depot example</strong> to see customer-to-depot assignments optimized jointly with route sequences.</p></section>
